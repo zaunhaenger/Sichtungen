@@ -1,0 +1,195 @@
+<html>
+<head>
+<title>zeigKategorien.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+zeigKategorien.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span>
+
+<span class="s1">import android</span><span class="s2">.</span><span class="s1">content</span><span class="s2">.</span><span class="s1">Context</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Arrangement</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">PaddingValues</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">fillMaxWidth</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">height</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">padding</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">lazy</span><span class="s2">.</span><span class="s1">grid</span><span class="s2">.</span><span class="s1">GridCells</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">lazy</span><span class="s2">.</span><span class="s1">grid</span><span class="s2">.</span><span class="s1">GridItemSpan</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">lazy</span><span class="s2">.</span><span class="s1">grid</span><span class="s2">.</span><span class="s1">LazyVerticalGrid</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Button</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">ButtonColors</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">ButtonDefaults</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">MaterialTheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Text</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">Composable</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">Modifier</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">graphics</span><span class="s2">.</span><span class="s1">Color</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">Dp</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">dp</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">datastore</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">DataStore</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">datastore</span><span class="s2">.</span><span class="s1">preferences</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">booleanPreferencesKey</span>
+<span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">coroutines</span><span class="s2">.</span><span class="s1">flow</span><span class="s2">.</span><span class="s1">first</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">datastore</span><span class="s2">.</span><span class="s1">preferences</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">Preferences</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">datastore</span><span class="s2">.</span><span class="s1">preferences</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">edit</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">datastore</span><span class="s2">.</span><span class="s1">preferences</span><span class="s2">.</span><span class="s1">preferencesDataStore</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">navigation</span><span class="s2">.</span><span class="s1">NavController</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">BrownButton</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">CornflowerButton</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">LavenderButton</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">OliveButton</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">OrangeButton</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">SandButton</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">SpacepurpleButton</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">TealButton</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">TrainRedButton</span>
+
+<span class="s0">val </span><span class="s1">allCategories </span><span class="s2">= </span><span class="s1">listOf</span><span class="s2">(</span>
+    <span class="s3">&quot;Starrflügler&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Drehflügler&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Passagierschiffe&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Frachtschiffe&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Arbeitsschiffe&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Passagierzüge&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Güterzüge&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Arbeitszüge&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Städtischer SPNV&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Individual&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Busse&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Lkw&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Spezialisten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Blaulicht&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Weltraum&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;Anderes&quot;</span>
+<span class="s2">)</span>
+
+<span class="s0">val </span><span class="s1">CATEGORY_KEY_PREFIX </span><span class="s2">= </span><span class="s3">&quot;category_visible_&quot;</span>
+
+<span class="s0">val </span><span class="s1">Context</span><span class="s2">.</span><span class="s1">dataStore: DataStore</span><span class="s2">&lt;</span><span class="s1">Preferences</span><span class="s2">&gt; </span><span class="s1">by preferencesDataStore</span><span class="s2">(</span><span class="s1">name </span><span class="s2">= </span><span class="s3">&quot;category_prefs&quot;</span><span class="s2">)</span>
+
+<span class="s1">suspend </span><span class="s0">fun </span><span class="s1">saveCategoryVisibility</span><span class="s2">(</span><span class="s1">context: Context</span><span class="s2">, </span><span class="s1">category: String</span><span class="s2">, </span><span class="s1">visible: Boolean</span><span class="s2">) {</span>
+    <span class="s1">context</span><span class="s2">.</span><span class="s1">dataStore</span><span class="s2">.</span><span class="s1">edit </span><span class="s2">{ </span><span class="s1">prefs </span><span class="s2">-&gt;</span>
+        <span class="s1">prefs</span><span class="s2">[</span><span class="s1">booleanPreferencesKey</span><span class="s2">(</span><span class="s1">CATEGORY_KEY_PREFIX </span><span class="s2">+ </span><span class="s1">category</span><span class="s2">)] = </span><span class="s1">visible</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">suspend </span><span class="s0">fun </span><span class="s1">loadCategoryVisibility</span><span class="s2">(</span><span class="s1">context: Context</span><span class="s2">)</span><span class="s1">: Map</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">, </span><span class="s1">Boolean</span><span class="s2">&gt; {</span>
+    <span class="s0">val </span><span class="s1">prefs </span><span class="s2">= </span><span class="s1">context</span><span class="s2">.</span><span class="s1">dataStore</span><span class="s2">.</span><span class="s1">data</span><span class="s2">.</span><span class="s1">first</span><span class="s2">()</span>
+    <span class="s0">return </span><span class="s1">allCategories</span><span class="s2">.</span><span class="s1">associateWith </span><span class="s2">{ </span><span class="s1">category </span><span class="s2">-&gt;</span>
+        <span class="s1">prefs</span><span class="s2">[</span><span class="s1">booleanPreferencesKey</span><span class="s2">(</span><span class="s1">CATEGORY_KEY_PREFIX </span><span class="s2">+ </span><span class="s1">category</span><span class="s2">)] </span><span class="s1">?: </span><span class="s0">true</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">visibleCategories</span><span class="s2">(</span>
+    <span class="s1">navController: NavController</span><span class="s2">,</span>
+    <span class="s1">visibilityMap: Map</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">, </span><span class="s1">Boolean</span><span class="s2">&gt;,</span>
+    <span class="s1">buttonColors: ButtonColors</span><span class="s2">,</span>
+    <span class="s1">goldButtonColors: ButtonColors</span><span class="s2">,</span>
+    <span class="s1">buttonHeight: Dp</span>
+<span class="s2">) {</span>
+    <span class="s0">val </span><span class="s1">kategorieButtonColors </span><span class="s2">= </span><span class="s1">mapOf</span><span class="s2">(</span>
+        <span class="s3">&quot;Starrflügler&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">CornflowerButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Drehflügler&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">CornflowerButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Passagierschiffe&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">TealButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Frachtschiffe&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">TealButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Arbeitsschiffe&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">TealButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Passagierzüge&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">TrainRedButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Güterzüge&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">TrainRedButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Arbeitszüge&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">TrainRedButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Städtischer SPNV&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">SandButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Busse&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">OliveButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Individual&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">OliveButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Lkw&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">BrownButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Spezialisten&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">BrownButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Blaulicht&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">OrangeButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Weltraum&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">SpacepurpleButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">),</span>
+        <span class="s3">&quot;Anderes&quot; </span><span class="s1">to ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span><span class="s1">containerColor </span><span class="s2">= </span><span class="s1">LavenderButton</span><span class="s2">, </span><span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">)</span>
+    <span class="s2">)</span>
+
+    <span class="s0">val </span><span class="s1">visibleCategories </span><span class="s2">= </span><span class="s1">allCategories</span><span class="s2">.</span><span class="s1">filter </span><span class="s2">{ </span><span class="s1">visibilityMap</span><span class="s2">[</span><span class="s1">it</span><span class="s2">] != </span><span class="s0">false </span><span class="s2">}</span>
+
+    <span class="s1">LazyVerticalGrid</span><span class="s2">(</span>
+        <span class="s1">columns </span><span class="s2">= </span><span class="s1">GridCells</span><span class="s2">.</span><span class="s1">Fixed</span><span class="s2">(</span><span class="s4">2</span><span class="s2">),</span>
+        <span class="s1">contentPadding </span><span class="s2">= </span><span class="s1">PaddingValues</span><span class="s2">(</span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+        <span class="s1">verticalArrangement </span><span class="s2">= </span><span class="s1">Arrangement</span><span class="s2">.</span><span class="s1">spacedBy</span><span class="s2">(</span><span class="s4">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+        <span class="s1">horizontalArrangement </span><span class="s2">= </span><span class="s1">Arrangement</span><span class="s2">.</span><span class="s1">spacedBy</span><span class="s2">(</span><span class="s4">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+            <span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">bottom </span><span class="s2">= </span><span class="s4">20</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">) </span><span class="s5">// Platz für Fußleiste</span>
+    <span class="s2">) {</span>
+        <span class="s1">items</span><span class="s2">(</span><span class="s1">visibleCategories</span><span class="s2">.</span><span class="s1">size</span><span class="s2">) { </span><span class="s1">index </span><span class="s2">-&gt;</span>
+            <span class="s0">val </span><span class="s1">category </span><span class="s2">= </span><span class="s1">visibleCategories</span><span class="s2">[</span><span class="s1">index</span><span class="s2">]</span>
+            <span class="s0">val </span><span class="s1">route </span><span class="s2">= </span><span class="s0">when </span><span class="s2">(</span><span class="s1">category</span><span class="s2">) {</span>
+                <span class="s3">&quot;Starrflügler&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Luftverkehr</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Drehflügler&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Drehfluegler</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Passagierschiffe&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Schiffe</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Frachtschiffe&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Frachtschiffe</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Arbeitsschiffe&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Arbeitsschiffe</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Passagierzüge&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Eisenbahn</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Güterzüge&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Gueterzuege</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Arbeitszüge&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Arbeitszuege</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Städtischer SPNV&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Stadtverkehr</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Individual&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Strasse</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Busse&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Busse</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Lkw&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Lkw</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Spezialisten&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Spezialisten</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Blaulicht&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Blaulicht</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Weltraum&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Weltraum</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s3">&quot;Anderes&quot; </span><span class="s2">-&gt; </span><span class="s1">NavRoute</span><span class="s2">.</span><span class="s1">Menu</span><span class="s2">.</span><span class="s1">Anderes</span><span class="s2">.</span><span class="s1">route</span>
+                <span class="s0">else </span><span class="s2">-&gt; </span><span class="s0">return</span><span class="s1">@items</span>
+            <span class="s2">}</span>
+
+            <span class="s0">val </span><span class="s1">categoryColors </span><span class="s2">= </span><span class="s1">kategorieButtonColors</span><span class="s2">[</span><span class="s1">category</span><span class="s2">] </span><span class="s1">?: buttonColors</span>
+
+            <span class="s1">CategoryButton</span><span class="s2">(</span>
+                <span class="s1">label </span><span class="s2">= </span><span class="s1">category</span><span class="s2">,</span>
+                <span class="s1">navController </span><span class="s2">= </span><span class="s1">navController</span><span class="s2">,</span>
+                <span class="s1">route </span><span class="s2">= </span><span class="s1">route</span><span class="s2">,</span>
+                <span class="s1">colors </span><span class="s2">= </span><span class="s1">categoryColors</span><span class="s2">,</span>
+                <span class="s1">height </span><span class="s2">= </span><span class="s1">buttonHeight</span>
+            <span class="s2">)</span>
+        <span class="s2">}</span>
+
+        <span class="s0">val </span><span class="s1">databaseButtonModifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+            <span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s1">buttonHeight</span><span class="s2">)</span>
+
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">visibleCategories</span><span class="s2">.</span><span class="s1">size </span><span class="s2">% </span><span class="s4">2 </span><span class="s2">== </span><span class="s4">0</span><span class="s2">) {</span>
+            <span class="s5">// Kategorieanzahl gerade → Datenbankbutton über 2 Spalten (breit)</span>
+            <span class="s1">item</span><span class="s2">(</span><span class="s1">span </span><span class="s2">= { </span><span class="s1">GridItemSpan</span><span class="s2">(</span><span class="s4">2</span><span class="s2">) }) {</span>
+                <span class="s1">Button</span><span class="s2">(</span>
+                    <span class="s1">onClick </span><span class="s2">= { </span><span class="s1">navController</span><span class="s2">.</span><span class="s1">navigate</span><span class="s2">(</span><span class="s3">&quot;database&quot;</span><span class="s2">) },</span>
+                    <span class="s1">colors </span><span class="s2">= </span><span class="s1">goldButtonColors</span><span class="s2">,</span>
+                    <span class="s1">modifier </span><span class="s2">= </span><span class="s1">databaseButtonModifier</span>
+                <span class="s2">) {</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;Datenbank&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">titleLarge</span><span class="s2">)</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+            <span class="s5">// Kategorieanzahl ungerade → Datenbankbutton normal breit (1 Spalte)</span>
+            <span class="s1">item </span><span class="s2">{</span>
+                <span class="s1">Button</span><span class="s2">(</span>
+                    <span class="s1">onClick </span><span class="s2">= { </span><span class="s1">navController</span><span class="s2">.</span><span class="s1">navigate</span><span class="s2">(</span><span class="s3">&quot;database&quot;</span><span class="s2">) },</span>
+                    <span class="s1">colors </span><span class="s2">= </span><span class="s1">goldButtonColors</span><span class="s2">,</span>
+                    <span class="s1">modifier </span><span class="s2">= </span><span class="s1">databaseButtonModifier</span>
+                <span class="s2">) {</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;Datenbank&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">titleLarge</span><span class="s2">)</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

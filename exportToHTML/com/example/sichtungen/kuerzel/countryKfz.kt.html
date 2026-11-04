@@ -1,0 +1,280 @@
+<html>
+<head>
+<title>countryKfz.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+countryKfz.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">kuerzel</span>
+
+<span class="s0">val </span><span class="s1">laenderKfz </span><span class="s2">= </span><span class="s1">mapOf</span><span class="s2">(</span>
+    <span class="s3">&quot;A&quot; </span><span class="s1">to </span><span class="s3">&quot;Österreich, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;AFG&quot; </span><span class="s1">to </span><span class="s3">&quot;Afghanisan, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;AG&quot; </span><span class="s1">to </span><span class="s3">&quot;Antigua und Barbuda, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;AL&quot; </span><span class="s1">to </span><span class="s3">&quot;Albanien, Südosteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;AND&quot; </span><span class="s1">to </span><span class="s3">&quot;Andorra, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ANG&quot; </span><span class="s1">to </span><span class="s3">&quot;Angola, Südafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ARM&quot; </span><span class="s1">to </span><span class="s3">&quot;Armenien, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ARU&quot; </span><span class="s1">to </span><span class="s3">&quot;Aruba (Niederlande), Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;AUS&quot; </span><span class="s1">to </span><span class="s3">&quot;Australien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;AX&quot; </span><span class="s1">to </span><span class="s3">&quot;Åland, Nordeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;AXA&quot; </span><span class="s1">to </span><span class="s3">&quot;Anguilla, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;AZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Aserbaidschan, Westasien&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;B&quot; </span><span class="s1">to </span><span class="s3">&quot;Belgien, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BD&quot; </span><span class="s1">to </span><span class="s3">&quot;Bangladesch, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BDS&quot; </span><span class="s1">to </span><span class="s3">&quot;Barbados, Atlantik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BF&quot; </span><span class="s1">to </span><span class="s3">&quot;Burkina Faso, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BG&quot; </span><span class="s1">to </span><span class="s3">&quot;Bulgarien, Südosteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BHT&quot; </span><span class="s1">to </span><span class="s3">&quot;Bhutan, Südasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BIH&quot; </span><span class="s1">to </span><span class="s3">&quot;Bosnien und Herzegowina, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BJ&quot; </span><span class="s1">to </span><span class="s3">&quot;Benin, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BOL&quot; </span><span class="s1">to </span><span class="s3">&quot;Bolivien, Südamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BR&quot; </span><span class="s1">to </span><span class="s3">&quot;Brasilien, Südmerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BRN&quot; </span><span class="s1">to </span><span class="s3">&quot;Bahrein, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BRU&quot; </span><span class="s1">to </span><span class="s3">&quot;Brunei, Südostasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BS&quot; </span><span class="s1">to </span><span class="s3">&quot;Bahamas, Atlantik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BVI&quot; </span><span class="s1">to </span><span class="s3">&quot;Britische Jungferninseln, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BW&quot; </span><span class="s1">to </span><span class="s3">&quot;Botswana, Südafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BY&quot; </span><span class="s1">to </span><span class="s3">&quot;Belarus, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;BZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Belize, Zentralamerika&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;C&quot; </span><span class="s1">to </span><span class="s3">&quot;Kuba, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CAM&quot; </span><span class="s1">to </span><span class="s3">&quot;Kamerun, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CDN&quot; </span><span class="s1">to </span><span class="s3">&quot;Kanada, Nordamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CGO&quot; </span><span class="s1">to </span><span class="s3">&quot;Demokratische Republik Kongo, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CH&quot; </span><span class="s1">to </span><span class="s3">&quot;Schweiz, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CHN&quot; </span><span class="s1">to </span><span class="s3">&quot;China, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CI&quot; </span><span class="s1">to </span><span class="s3">&quot;Elfenbeinküste, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CL&quot; </span><span class="s1">to </span><span class="s3">&quot;Sri Lanka, Indischer Ozean&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CO&quot; </span><span class="s1">to </span><span class="s3">&quot;Kolumbien, Südamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;COM&quot; </span><span class="s1">to </span><span class="s3">&quot;Komoren, Indischer Ozean&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CR&quot; </span><span class="s1">to </span><span class="s3">&quot;Costa Rica, Zentralamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CV&quot; </span><span class="s1">to </span><span class="s3">&quot;Kap Verde, Zentralatlantik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CY&quot; </span><span class="s1">to </span><span class="s3">&quot;Zypern, Mittelmeer&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;CZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Tschechien, Europa&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;D&quot; </span><span class="s1">to </span><span class="s3">&quot;Deutschland, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;DDR&quot; </span><span class="s1">to </span><span class="s3">&quot;Deutsche Demokratische Republik, Europa (historisch)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;DJI&quot; </span><span class="s1">to </span><span class="s3">&quot;Dschibuti, Ostafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;DK&quot; </span><span class="s1">to </span><span class="s3">&quot;Dänemark, Nordeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;DOM&quot; </span><span class="s1">to </span><span class="s3">&quot;Dominikanische Republik, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;DZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Algerien, Nordafrika&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;E&quot; </span><span class="s1">to </span><span class="s3">&quot;Spanien, Südeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;EAK&quot; </span><span class="s1">to </span><span class="s3">&quot;Kenia, Ostafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;EAU&quot; </span><span class="s1">to </span><span class="s3">&quot;Uganda, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;EC&quot; </span><span class="s1">to </span><span class="s3">&quot;Ecuador, Südamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;EG&quot; </span><span class="s1">to </span><span class="s3">&quot;Ägypten, Nordafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ER&quot; </span><span class="s1">to </span><span class="s3">&quot;Eritrea, Ostafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ES&quot; </span><span class="s1">to </span><span class="s3">&quot;El Salvador, Mittelamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;EST&quot; </span><span class="s1">to </span><span class="s3">&quot;Estland, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ETH&quot; </span><span class="s1">to </span><span class="s3">&quot;Äthiopien, Ostafrika&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;F&quot; </span><span class="s1">to </span><span class="s3">&quot;Frankreich, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;FIN&quot; </span><span class="s1">to </span><span class="s3">&quot;Finnland, Nordeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;FJI&quot; </span><span class="s1">to </span><span class="s3">&quot;Fidschi, Südpazifik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;FL&quot; </span><span class="s1">to </span><span class="s3">&quot;Liechtenstein, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;FO&quot; </span><span class="s1">to </span><span class="s3">&quot;Färöer, Nordeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;FSM&quot; </span><span class="s1">to </span><span class="s3">&quot;Föderierte Staaten von Mikronesien&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;G&quot; </span><span class="s1">to </span><span class="s3">&quot;Gabun, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GBA&quot; </span><span class="s1">to </span><span class="s3">&quot;Alderney, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GBG&quot; </span><span class="s1">to </span><span class="s3">&quot;Guernsey, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GBJ&quot; </span><span class="s1">to </span><span class="s3">&quot;Jersey, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GBM&quot; </span><span class="s1">to </span><span class="s3">&quot;Ile of Man, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GBZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Gibraltar, Südeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GCA&quot; </span><span class="s1">to </span><span class="s3">&quot;Guatemala, Zentralamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GT&quot; </span><span class="s1">to </span><span class="s3">&quot;Guatemala, Zentralamerika&quot;</span><span class="s2">, </span><span class="s4">// Ja, es ist wirklich 2x Guatemala!</span>
+    <span class="s3">&quot;GE&quot; </span><span class="s1">to </span><span class="s3">&quot;Georgien, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GH&quot; </span><span class="s1">to </span><span class="s3">&quot;Ghana, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GQT&quot; </span><span class="s1">to </span><span class="s3">&quot;Äquatorialguinea, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GR&quot; </span><span class="s1">to </span><span class="s3">&quot;Griechenland, Südeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GUB&quot; </span><span class="s1">to </span><span class="s3">&quot;Guinea-Bissau, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GUI&quot; </span><span class="s1">to </span><span class="s3">&quot;Guinea, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;GUY&quot; </span><span class="s1">to </span><span class="s3">&quot;Guyana, Südamerika&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;H&quot; </span><span class="s1">to </span><span class="s3">&quot;Ungarn, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;HK&quot; </span><span class="s1">to </span><span class="s3">&quot;Honk Kong, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;HKJ&quot; </span><span class="s1">to </span><span class="s3">&quot;Jordanien, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;HR&quot; </span><span class="s1">to </span><span class="s3">&quot;Kroatien, Osteuropa&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;I&quot; </span><span class="s1">to </span><span class="s3">&quot;Italien, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;IL&quot; </span><span class="s1">to </span><span class="s3">&quot;Israel, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;IND&quot; </span><span class="s1">to </span><span class="s3">&quot;Indien, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;IR&quot; </span><span class="s1">to </span><span class="s3">&quot;Iran, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;IRL&quot; </span><span class="s1">to </span><span class="s3">&quot;Irland, Westeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;IRQ&quot; </span><span class="s1">to </span><span class="s3">&quot;Irak, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;IS&quot; </span><span class="s1">to </span><span class="s3">&quot;Island, Nordeuropa&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;J&quot; </span><span class="s1">to </span><span class="s3">&quot;Japan, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;JA&quot; </span><span class="s1">to </span><span class="s3">&quot;Jamaika, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;JOR&quot; </span><span class="s1">to </span><span class="s3">&quot;Jordanien, Westasien&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;K&quot; </span><span class="s1">to </span><span class="s3">&quot;Kambodscha, Südostasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;KAN&quot; </span><span class="s1">to </span><span class="s3">&quot;St. Kitts und Nevis, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;KG&quot; </span><span class="s1">to </span><span class="s3">&quot;Kirgisistan, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;KIR&quot; </span><span class="s1">to </span><span class="s3">&quot;Kiribati, Pazifik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;KN&quot; </span><span class="s1">to </span><span class="s3">&quot;Grönland, Nordatlantik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;KP&quot; </span><span class="s1">to </span><span class="s3">&quot;Nordkorea, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;KSA&quot; </span><span class="s1">to </span><span class="s3">&quot;Saudi-Arabien, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;KWT&quot; </span><span class="s1">to </span><span class="s3">&quot;Kuwait, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;KZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Kasachstan, Asien&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;L&quot; </span><span class="s1">to </span><span class="s3">&quot;Luxemburg, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;LAO&quot; </span><span class="s1">to </span><span class="s3">&quot;Laos, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;LAR&quot; </span><span class="s1">to </span><span class="s3">&quot;Libyen, Nordafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;LB&quot; </span><span class="s1">to </span><span class="s3">&quot;Liberia, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;LR&quot; </span><span class="s1">to </span><span class="s3">&quot;Lettland, Osteuropa (historisch)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;LS&quot; </span><span class="s1">to </span><span class="s3">&quot;Lesotho, Südafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;LT&quot; </span><span class="s1">to </span><span class="s3">&quot;Litauen, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;LV&quot; </span><span class="s1">to </span><span class="s3">&quot;Lettland, Osteuropa&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;M&quot; </span><span class="s1">to </span><span class="s3">&quot;Malta, Mittelmeer&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MA&quot; </span><span class="s1">to </span><span class="s3">&quot;Marokko, Nordafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MAL&quot; </span><span class="s1">to </span><span class="s3">&quot;Malaysia, Südostasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MC&quot; </span><span class="s1">to </span><span class="s3">&quot;Monaco, Südeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MD&quot; </span><span class="s1">to </span><span class="s3">&quot;Moldau, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MEX&quot; </span><span class="s1">to </span><span class="s3">&quot;Mexiko, Nordamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MH&quot; </span><span class="s1">to </span><span class="s3">&quot;Marshallinseln, Pazifischer Ozean&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MNE&quot; </span><span class="s1">to </span><span class="s3">&quot;Montenegro, Südosteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MNG&quot; </span><span class="s1">to </span><span class="s3">&quot;Mongolei, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MOC&quot; </span><span class="s1">to </span><span class="s3">&quot;Mosambik, Südafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MS&quot; </span><span class="s1">to </span><span class="s3">&quot;Mauritius, Indischer Ozean&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MV&quot; </span><span class="s1">to </span><span class="s3">&quot;Malediven, Indischer Ozean&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MW&quot; </span><span class="s1">to </span><span class="s3">&quot;Malawi, Südostafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;MYA&quot; </span><span class="s1">to </span><span class="s3">&quot;Myanmar, Südostasien&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;N&quot; </span><span class="s1">to </span><span class="s3">&quot;Norwegen, Nordeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NA&quot; </span><span class="s1">to </span><span class="s3">&quot;Niederländische Antillen, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NAM&quot; </span><span class="s1">to </span><span class="s3">&quot;Namibia, Südafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NAU&quot; </span><span class="s1">to </span><span class="s3">&quot;Nauru, Pazifischer Ozean&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NCL&quot; </span><span class="s1">to </span><span class="s3">&quot;Neukaledonien, Pazifik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NEP&quot; </span><span class="s1">to </span><span class="s3">&quot;Nepal, Südasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NGR&quot; </span><span class="s1">to </span><span class="s3">&quot;Nigeria, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NI&quot; </span><span class="s1">to </span><span class="s3">&quot;Nordirland, Westeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NIC&quot; </span><span class="s1">to </span><span class="s3">&quot;Nicaragua, Zentralamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NL&quot; </span><span class="s1">to </span><span class="s3">&quot;Niederlande, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NMK&quot; </span><span class="s1">to </span><span class="s3">&quot;Nordmazedonien, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;NZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Neuseeland, Pazifik&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;OM&quot; </span><span class="s1">to </span><span class="s3">&quot;Oman, Westasien&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;P&quot; </span><span class="s1">to </span><span class="s3">&quot;Portugal, Südeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;PA&quot; </span><span class="s1">to </span><span class="s3">&quot;Panama, Zentralamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;PAL&quot; </span><span class="s1">to </span><span class="s3">&quot;Palau, Pazifischer Ozean&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;PE&quot; </span><span class="s1">to </span><span class="s3">&quot;Peru, Südamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;PK&quot; </span><span class="s1">to </span><span class="s3">&quot;Pakistan, Südostasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;PL&quot; </span><span class="s1">to </span><span class="s3">&quot;Polen, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;PMR&quot; </span><span class="s1">to </span><span class="s3">&quot;Transnistrien (Moldau), Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;PNG&quot; </span><span class="s1">to </span><span class="s3">&quot;Papua-Neuguinea, Pazifik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;PRI&quot; </span><span class="s1">to </span><span class="s3">&quot;Puerto Rico, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;PY&quot; </span><span class="s1">to </span><span class="s3">&quot;Paraguay, Südamerika&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;Q&quot; </span><span class="s1">to </span><span class="s3">&quot;Qatar, Westasien&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;RA&quot; </span><span class="s1">to </span><span class="s3">&quot;Argentinien, Südamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RB&quot; </span><span class="s1">to </span><span class="s3">&quot;Botswana, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RC&quot; </span><span class="s1">to </span><span class="s3">&quot;Taiwan, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RCA&quot; </span><span class="s1">to </span><span class="s3">&quot;Zentralafrikanische Republik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RCB&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Kongo, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RCH&quot; </span><span class="s1">to </span><span class="s3">&quot;Chile, Südamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RG&quot; </span><span class="s1">to </span><span class="s3">&quot;Guinea, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RH&quot; </span><span class="s1">to </span><span class="s3">&quot;Haiti, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RI&quot; </span><span class="s1">to </span><span class="s3">&quot;Indonesien, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RIM&quot; </span><span class="s1">to </span><span class="s3">&quot;Mauretanien, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RKS&quot; </span><span class="s1">to </span><span class="s3">&quot;Kosovo, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RL&quot; </span><span class="s1">to </span><span class="s3">&quot;Libanon, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RM&quot; </span><span class="s1">to </span><span class="s3">&quot;Madagaskar, Ostafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RMM&quot; </span><span class="s1">to </span><span class="s3">&quot;Mali, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RN&quot; </span><span class="s1">to </span><span class="s3">&quot;Niger, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RO&quot; </span><span class="s1">to </span><span class="s3">&quot;Rumänien, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ROK&quot; </span><span class="s1">to </span><span class="s3">&quot;Südkorea, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ROU&quot; </span><span class="s1">to </span><span class="s3">&quot;Uruguay, Südamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RP&quot; </span><span class="s1">to </span><span class="s3">&quot;Philippinen, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RSM&quot; </span><span class="s1">to </span><span class="s3">&quot;San Marino, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RT&quot; </span><span class="s1">to </span><span class="s3">&quot;Togo, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RU&quot; </span><span class="s1">to </span><span class="s3">&quot;Burundi, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RUS&quot; </span><span class="s1">to </span><span class="s3">&quot;Russland, Europa/Nordasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;RWA&quot; </span><span class="s1">to </span><span class="s3">&quot;Ruanda, Afrika&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;S&quot; </span><span class="s1">to </span><span class="s3">&quot;Schweden, Nordeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SA&quot; </span><span class="s1">to </span><span class="s3">&quot;Saudi-Arabien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SD&quot; </span><span class="s1">to </span><span class="s3">&quot;Eswatini, Südafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SGP&quot; </span><span class="s1">to </span><span class="s3">&quot;Singapur, Südostasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SK&quot; </span><span class="s1">to </span><span class="s3">&quot;Slowakei, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SLE&quot; </span><span class="s1">to </span><span class="s3">&quot;Sierra Leone, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SLO&quot; </span><span class="s1">to </span><span class="s3">&quot;Slowenien, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SME&quot; </span><span class="s1">to </span><span class="s3">&quot;Suriname, Südamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;S.M.O.M.&quot; </span><span class="s1">to </span><span class="s3">&quot;Souveräner Malteserorden&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SMOM&quot; </span><span class="s1">to </span><span class="s3">&quot;Souveräner Malteserorden&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SN&quot; </span><span class="s1">to </span><span class="s3">&quot;Senegal, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SO&quot; </span><span class="s1">to </span><span class="s3">&quot;Somalia, Ostafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SOL&quot; </span><span class="s1">to </span><span class="s3">&quot;Salomonen, Südsee&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SRB&quot; </span><span class="s1">to </span><span class="s3">&quot;Serbien, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SSD&quot; </span><span class="s1">to </span><span class="s3">&quot;Südsudan, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;STP&quot; </span><span class="s1">to </span><span class="s3">&quot;São Tomé und Príncipe, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SUD&quot; </span><span class="s1">to </span><span class="s3">&quot;Sudan, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SU&quot; </span><span class="s1">to </span><span class="s3">&quot;Sowjetunion (historisch)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SY&quot; </span><span class="s1">to </span><span class="s3">&quot;Seychellen, Indischer Ozean&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;SYR&quot; </span><span class="s1">to </span><span class="s3">&quot;Syrien, Westasien&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;T&quot; </span><span class="s1">to </span><span class="s3">&quot;Thailand, Südostasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;TD&quot; </span><span class="s1">to </span><span class="s3">&quot;Tschad, Afrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;TG&quot; </span><span class="s1">to </span><span class="s3">&quot;Togo, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;TJ&quot; </span><span class="s1">to </span><span class="s3">&quot;Tadschikistan, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;TL&quot; </span><span class="s1">to </span><span class="s3">&quot;Osttimor, Südostasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;TM&quot; </span><span class="s1">to </span><span class="s3">&quot;Turkmenistan, Asien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;TN&quot; </span><span class="s1">to </span><span class="s3">&quot;Tunesien, Nordafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;TON&quot; </span><span class="s1">to </span><span class="s3">&quot;Tonga, Polynesien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;TR&quot; </span><span class="s1">to </span><span class="s3">&quot;Türkei, Südeuropa/Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;TT&quot; </span><span class="s1">to </span><span class="s3">&quot;Trinidad und Tobago, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;TUV&quot; </span><span class="s1">to </span><span class="s3">&quot;Tuvalu, Pazifischer Ozean&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;UA&quot; </span><span class="s1">to </span><span class="s3">&quot;Ukraine, Osteuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;UAE&quot; </span><span class="s1">to </span><span class="s3">&quot;Vereinigte Arabische Emirate, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;UK&quot; </span><span class="s1">to </span><span class="s3">&quot;Vereinigtes Königreich, Europa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;USA&quot; </span><span class="s1">to </span><span class="s3">&quot;Vereinigte Staaten von Amerika, Nordamerika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;UZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Usbekistan, Asien&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;V&quot; </span><span class="s1">to </span><span class="s3">&quot;Vatikanstadt, Südeuropa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;VAN&quot; </span><span class="s1">to </span><span class="s3">&quot;Vanuatu, Südpfazifik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;VG&quot; </span><span class="s1">to </span><span class="s3">&quot;Britische Jungferninseln, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;VN&quot; </span><span class="s1">to </span><span class="s3">&quot;Vietnam, Südostasien&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;WAG&quot; </span><span class="s1">to </span><span class="s3">&quot;Gambia, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;WAL&quot; </span><span class="s1">to </span><span class="s3">&quot;Sierra Leone, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;WB&quot; </span><span class="s1">to </span><span class="s3">&quot;Palästina, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;WD&quot; </span><span class="s1">to </span><span class="s3">&quot;Dominica, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;WG&quot; </span><span class="s1">to </span><span class="s3">&quot;Grenada, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;WL&quot; </span><span class="s1">to </span><span class="s3">&quot;St. Lucia, Karibik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;WS&quot; </span><span class="s1">to </span><span class="s3">&quot;Samoa, Polynesien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;WSA&quot; </span><span class="s1">to </span><span class="s3">&quot;Westsahara, Westafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;WV&quot; </span><span class="s1">to </span><span class="s3">&quot;St. Vincent und die Grenadinen, Karibik&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;Y&quot; </span><span class="s1">to </span><span class="s3">&quot;Jugoslawien, Osteuropa (historisch)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;YEM&quot; </span><span class="s1">to </span><span class="s3">&quot;Jemen, Westasien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;YMN&quot; </span><span class="s1">to </span><span class="s3">&quot;Jemen, Westasien (historisch)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;YV&quot; </span><span class="s1">to </span><span class="s3">&quot;Venezuela, Südamerika&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;Z&quot; </span><span class="s1">to </span><span class="s3">&quot;Sambia, Südafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ZA&quot; </span><span class="s1">to </span><span class="s3">&quot;Südafrika&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ZRE&quot; </span><span class="s1">to </span><span class="s3">&quot;Zaire, Afrika (historisch)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ZR&quot; </span><span class="s1">to </span><span class="s3">&quot;Zaire, Afrika (historisch)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;ZW&quot; </span><span class="s1">to </span><span class="s3">&quot;Simbabwe, Südafrika&quot;</span>
+<span class="s2">)</span>
+
+</pre>
+</body>
+</html>

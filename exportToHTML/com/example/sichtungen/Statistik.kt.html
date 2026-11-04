@@ -1,0 +1,768 @@
+<html>
+<head>
+<title>Statistik.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #7a7e85;}
+.s4 { color: #2aacb8;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Statistik.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">@file:OptIn</span><span class="s1">(</span><span class="s0">ExperimentalMaterial3Api::</span><span class="s2">class</span><span class="s1">)</span>
+
+<span class="s2">package </span><span class="s0">com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span>
+
+<span class="s0">import android</span><span class="s1">.</span><span class="s0">content</span><span class="s1">.</span><span class="s0">Context</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">foundation</span><span class="s1">.</span><span class="s0">Canvas</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">foundation</span><span class="s1">.</span><span class="s0">background</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">foundation</span><span class="s1">.</span><span class="s0">layout</span><span class="s1">.*</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">foundation</span><span class="s1">.</span><span class="s0">rememberScrollState</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">foundation</span><span class="s1">.</span><span class="s0">shape</span><span class="s1">.</span><span class="s0">RoundedCornerShape</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">foundation</span><span class="s1">.</span><span class="s0">verticalScroll</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">material</span><span class="s1">.</span><span class="s0">icons</span><span class="s1">.</span><span class="s0">Icons</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">material</span><span class="s1">.</span><span class="s0">icons</span><span class="s1">.</span><span class="s0">automirrored</span><span class="s1">.</span><span class="s0">filled</span><span class="s1">.</span><span class="s0">ArrowBack</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">material3</span><span class="s1">.*</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">runtime</span><span class="s1">.*</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">Alignment</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">Modifier</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">geometry</span><span class="s1">.</span><span class="s0">Offset</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">geometry</span><span class="s1">.</span><span class="s0">Size</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">Color</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">StrokeCap</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">drawscope</span><span class="s1">.</span><span class="s0">Stroke</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">nativeCanvas</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">text</span><span class="s1">.</span><span class="s0">font</span><span class="s1">.</span><span class="s0">FontWeight</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">text</span><span class="s1">.</span><span class="s0">style</span><span class="s1">.</span><span class="s0">TextAlign</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">text</span><span class="s1">.</span><span class="s0">style</span><span class="s1">.</span><span class="s0">TextOverflow</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">unit</span><span class="s1">.</span><span class="s0">dp</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">navigation</span><span class="s1">.</span><span class="s0">NavController</span>
+<span class="s0">import kotlinx</span><span class="s1">.</span><span class="s0">coroutines</span><span class="s1">.</span><span class="s0">Dispatchers</span>
+<span class="s0">import kotlinx</span><span class="s1">.</span><span class="s0">coroutines</span><span class="s1">.</span><span class="s0">withContext</span>
+<span class="s0">import android</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">Bitmap</span>
+<span class="s0">import android</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">PixelFormat</span>
+<span class="s0">import android</span><span class="s1">.</span><span class="s0">net</span><span class="s1">.</span><span class="s0">Uri</span>
+<span class="s0">import android</span><span class="s1">.</span><span class="s0">view</span><span class="s1">.</span><span class="s0">View</span>
+<span class="s0">import android</span><span class="s1">.</span><span class="s0">view</span><span class="s1">.</span><span class="s0">WindowManager</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">platform</span><span class="s1">.</span><span class="s0">ComposeView</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">activity</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">rememberLauncherForActivityResult</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">activity</span><span class="s1">.</span><span class="s0">result</span><span class="s1">.</span><span class="s0">contract</span><span class="s1">.</span><span class="s0">ActivityResultContracts</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">platform</span><span class="s1">.</span><span class="s0">LocalContext</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">compose</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">unit</span><span class="s1">.</span><span class="s0">sp</span>
+<span class="s0">import kotlinx</span><span class="s1">.</span><span class="s0">coroutines</span><span class="s1">.</span><span class="s0">CompletableDeferred</span>
+<span class="s0">import java</span><span class="s1">.</span><span class="s0">time</span><span class="s1">.</span><span class="s0">LocalDate</span>
+<span class="s0">import java</span><span class="s1">.</span><span class="s0">time</span><span class="s1">.</span><span class="s0">format</span><span class="s1">.</span><span class="s0">DateTimeFormatter</span>
+<span class="s0">import androidx</span><span class="s1">.</span><span class="s0">core</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">createBitmap</span>
+<span class="s0">import java</span><span class="s1">.</span><span class="s0">util</span><span class="s1">.</span><span class="s0">Locale</span>
+
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">Brown</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">CornflowerBlue</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">DarkBrown</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">DarkCornflower</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">DarkOlive</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">Lavender</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">Olive</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">Orange</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">Sand</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">Spacepurple</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">Teal</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">TealDark</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">TealLight</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">TrainRed</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">TrainRedDark</span>
+<span class="s0">import com</span><span class="s1">.</span><span class="s0">example</span><span class="s1">.</span><span class="s0">sichtungen</span><span class="s1">.</span><span class="s0">ui</span><span class="s1">.</span><span class="s0">theme</span><span class="s1">.</span><span class="s0">TrainRedLight</span>
+
+
+<span class="s3">// Datenklasse für Statistik</span>
+<span class="s0">data </span><span class="s2">class </span><span class="s0">KategorieStatistik</span><span class="s1">(</span>
+    <span class="s2">val </span><span class="s0">name: String</span><span class="s1">,</span>
+    <span class="s2">val </span><span class="s0">anzahl: Int</span><span class="s1">,</span>
+    <span class="s2">val </span><span class="s0">prozentGesamt: Float</span><span class="s1">,</span>
+    <span class="s2">val </span><span class="s0">mitgefahren: Int</span><span class="s1">,</span>
+    <span class="s2">val </span><span class="s0">favorit: Int</span><span class="s1">,</span>
+    <span class="s2">val </span><span class="s0">mitgefahrenProzent: Float?</span><span class="s1">,</span>
+    <span class="s2">val </span><span class="s0">favoritProzent: Float?</span><span class="s1">,</span>
+    <span class="s2">val </span><span class="s0">autonom: Int </span><span class="s1">= </span><span class="s4">0</span><span class="s1">,</span>
+    <span class="s2">val </span><span class="s0">experimentell: Int </span><span class="s1">= </span><span class="s4">0</span><span class="s1">,</span>
+    <span class="s2">val </span><span class="s0">historisch: Int </span><span class="s1">= </span><span class="s4">0</span><span class="s1">,</span>
+    <span class="s2">val </span><span class="s0">gattungen: Map</span><span class="s1">&lt;</span><span class="s0">String</span><span class="s1">, </span><span class="s0">Int</span><span class="s1">&gt; = </span><span class="s0">emptyMap</span><span class="s1">()</span>
+<span class="s1">)</span>
+
+<span class="s0">@Composable</span>
+<span class="s2">fun </span><span class="s0">StatistikScreen</span><span class="s1">(</span>
+    <span class="s0">db: AppDatabase</span><span class="s1">,</span>
+    <span class="s0">navController: NavController</span>
+<span class="s1">) {</span>
+    <span class="s2">var </span><span class="s0">statistik by remember </span><span class="s1">{ </span><span class="s0">mutableStateOf</span><span class="s1">&lt;</span><span class="s0">List</span><span class="s1">&lt;</span><span class="s0">KategorieStatistik</span><span class="s1">&gt;&gt;(</span><span class="s0">emptyList</span><span class="s1">()) }</span>
+    <span class="s2">val </span><span class="s0">gesamtEintraege </span><span class="s1">= </span><span class="s0">remember </span><span class="s1">{ </span><span class="s0">mutableIntStateOf</span><span class="s1">(</span><span class="s4">0</span><span class="s1">) }</span>
+
+    <span class="s0">LaunchedEffect</span><span class="s1">(</span><span class="s0">Unit</span><span class="s1">) {</span>
+        <span class="s0">withContext</span><span class="s1">(</span><span class="s0">Dispatchers</span><span class="s1">.</span><span class="s0">IO</span><span class="s1">) {</span>
+            <span class="s2">val </span><span class="s0">luftverkehr </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">luftverkehrDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">drehfluegler </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">drehflueglerDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">schiffe </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">schiffeDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">frachtschiffe </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">frachtschiffeDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">arbeitsschiffe </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">arbeitsschiffeDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">eisenbahn </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">eisenbahnDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">gueterzuege </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">gueterzuegeDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">arbeitszuege </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">arbeitszuegeDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">stadtverkehr </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">stadtverkehrDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">strasse </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">strasseDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">busse </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">busseDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">lkw </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">lkwDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">anderes </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">anderesDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">spezialisten </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">spezialistenDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">weltraum </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">weltraumDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+            <span class="s2">val </span><span class="s0">blaulicht </span><span class="s1">= </span><span class="s0">db</span><span class="s1">.</span><span class="s0">blaulichtDao</span><span class="s1">().</span><span class="s0">getAll</span><span class="s1">()</span>
+
+            <span class="s2">val </span><span class="s0">daten </span><span class="s1">= </span><span class="s0">listOf</span><span class="s1">(</span>
+
+                <span class="s5">&quot;Starrflügler&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">luftverkehr</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{</span>
+                        <span class="s0">Triple</span><span class="s1">(</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">mitgefahren</span><span class="s1">,</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">,</span>
+                            <span class="s0">Pair</span><span class="s1">(</span><span class="s0">it</span><span class="s1">.</span><span class="s0">experimentell</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">historisch</span><span class="s1">),</span>
+                        <span class="s1">)</span>
+                    <span class="s1">},</span>
+                    <span class="s0">luftverkehr</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Drehflügler&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">drehfluegler</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{</span>
+                        <span class="s0">Triple</span><span class="s1">(</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">mitgefahren</span><span class="s1">,</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">,</span>
+                            <span class="s0">Pair</span><span class="s1">(</span><span class="s0">it</span><span class="s1">.</span><span class="s0">experimentell</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">historisch</span><span class="s1">),</span>
+                        <span class="s1">)</span>
+                    <span class="s1">},</span>
+                    <span class="s0">drehfluegler</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Passagierschiffe&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">schiffe</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{</span>
+                        <span class="s0">Triple</span><span class="s1">(</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">mitgefahren</span><span class="s1">,</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">,</span>
+                            <span class="s0">Pair</span><span class="s1">(</span><span class="s0">it</span><span class="s1">.</span><span class="s0">experimentell</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">historisch</span><span class="s1">),</span>
+                        <span class="s1">)</span>
+                    <span class="s1">},</span>
+                    <span class="s0">schiffe</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Frachtschiffe&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">frachtschiffe</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">Triple</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">, </span><span class="s0">Pair</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s2">false</span><span class="s1">)) },</span>
+                    <span class="s0">frachtschiffe</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Arbeitsschiffe&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">arbeitsschiffe</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">Triple</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">, </span><span class="s0">Pair</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s2">false</span><span class="s1">)) },</span>
+                    <span class="s0">arbeitsschiffe</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Passagierzüge&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">eisenbahn</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{</span>
+                        <span class="s0">Triple</span><span class="s1">(</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">mitgefahren</span><span class="s1">,</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">,</span>
+                            <span class="s0">Pair</span><span class="s1">(</span><span class="s0">it</span><span class="s1">.</span><span class="s0">experimentell</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">historisch</span><span class="s1">),</span>
+                        <span class="s1">)</span>
+                    <span class="s1">},</span>
+                    <span class="s0">eisenbahn</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Güterzüge&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">gueterzuege</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">Triple</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">, </span><span class="s0">Pair</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s2">false</span><span class="s1">)) },</span>
+                    <span class="s0">gueterzuege</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Arbeitszüge&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">arbeitszuege</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">Triple</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">, </span><span class="s0">Pair</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s2">false</span><span class="s1">)) },</span>
+                    <span class="s0">arbeitszuege</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Städtischer SPNV&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">stadtverkehr</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{</span>
+                        <span class="s0">Triple</span><span class="s1">(</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">mitgefahren</span><span class="s1">,</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">,</span>
+                            <span class="s0">Pair</span><span class="s1">(</span><span class="s0">it</span><span class="s1">.</span><span class="s0">experimentell</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">historisch</span><span class="s1">),</span>
+                        <span class="s1">)</span>
+                    <span class="s1">},</span>
+                    <span class="s0">stadtverkehr</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Individualverkehr&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">strasse</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{</span>
+                        <span class="s0">Triple</span><span class="s1">(</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">mitgefahren</span><span class="s1">,</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">,</span>
+                            <span class="s0">Pair</span><span class="s1">(</span><span class="s0">it</span><span class="s1">.</span><span class="s0">experimentell</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">historisch</span><span class="s1">),</span>
+                        <span class="s1">)</span>
+                    <span class="s1">},</span>
+                    <span class="s0">strasse</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Busse&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">busse</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{</span>
+                        <span class="s0">Triple</span><span class="s1">(</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">mitgefahren</span><span class="s1">,</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">,</span>
+                            <span class="s0">Pair</span><span class="s1">(</span><span class="s0">it</span><span class="s1">.</span><span class="s0">experimentell</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">historisch</span><span class="s1">),</span>
+                        <span class="s1">)</span>
+                    <span class="s1">},</span>
+                    <span class="s0">busse</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Lkw&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">lkw</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">Triple</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">, </span><span class="s0">Pair</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s2">false</span><span class="s1">)) },</span>
+                    <span class="s0">lkw</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Spezialisten&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">spezialisten</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">Triple</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">, </span><span class="s0">Pair</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s2">false</span><span class="s1">)) },</span>
+                    <span class="s0">spezialisten</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Blaulicht&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">blaulicht</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">Triple</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">, </span><span class="s0">Pair</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s2">false</span><span class="s1">)) },</span>
+                    <span class="s0">blaulicht</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Weltraum&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">weltraum</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">Triple</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">, </span><span class="s0">Pair</span><span class="s1">(</span><span class="s2">false</span><span class="s1">, </span><span class="s2">false</span><span class="s1">)) },</span>
+                    <span class="s0">weltraum</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">),</span>
+                <span class="s5">&quot;Anderes&quot; </span><span class="s0">to Pair</span><span class="s1">(</span>
+                    <span class="s0">anderes</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{</span>
+                        <span class="s0">Triple</span><span class="s1">(</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">mitgefahren</span><span class="s1">,</span>
+                            <span class="s0">it</span><span class="s1">.</span><span class="s0">favorit</span><span class="s1">,</span>
+                            <span class="s0">Pair</span><span class="s1">(</span><span class="s0">it</span><span class="s1">.</span><span class="s0">experimentell</span><span class="s1">, </span><span class="s0">it</span><span class="s1">.</span><span class="s0">historisch</span><span class="s1">),</span>
+                        <span class="s1">)</span>
+                    <span class="s1">},</span>
+                    <span class="s0">anderes</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">gattung </span><span class="s1">}</span>
+                <span class="s1">)</span>
+            <span class="s1">)</span>
+
+            <span class="s2">val </span><span class="s0">gesamt </span><span class="s1">= </span><span class="s0">daten</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">second</span><span class="s1">.</span><span class="s0">second</span><span class="s1">.</span><span class="s0">size </span><span class="s1">}.</span><span class="s0">coerceAtLeast</span><span class="s1">(</span><span class="s4">1</span><span class="s1">)</span>
+
+            <span class="s2">val </span><span class="s0">ergebnis </span><span class="s1">= </span><span class="s0">daten</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ (</span><span class="s0">name</span><span class="s1">, </span><span class="s0">tripleAndGattung</span><span class="s1">) -&gt;</span>
+                <span class="s2">val </span><span class="s0">tripel </span><span class="s1">= </span><span class="s0">tripleAndGattung</span><span class="s1">.</span><span class="s0">first</span>
+                <span class="s2">val </span><span class="s0">gattungen </span><span class="s1">= </span><span class="s0">tripleAndGattung</span><span class="s1">.</span><span class="s0">second</span><span class="s1">.</span><span class="s0">groupingBy </span><span class="s1">{ </span><span class="s0">it </span><span class="s1">}.</span><span class="s0">eachCount</span><span class="s1">()</span>
+                <span class="s2">val </span><span class="s0">anzahl </span><span class="s1">= </span><span class="s0">tripel</span><span class="s1">.</span><span class="s0">size</span>
+                <span class="s2">val </span><span class="s0">hatMitgefahren </span><span class="s1">= </span><span class="s0">name </span><span class="s2">!in </span><span class="s0">listOf</span><span class="s1">(</span><span class="s5">&quot;Spezialisten&quot;</span><span class="s1">, </span><span class="s5">&quot;Blaulicht&quot;</span><span class="s1">)</span>
+                <span class="s2">val </span><span class="s0">mitgefahren </span><span class="s1">= </span><span class="s0">tripel</span><span class="s1">.</span><span class="s0">count </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">first </span><span class="s1">}</span>
+                <span class="s2">val </span><span class="s0">favorit </span><span class="s1">= </span><span class="s0">tripel</span><span class="s1">.</span><span class="s0">count </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">second </span><span class="s1">}</span>
+                <span class="s2">val </span><span class="s0">experimentell </span><span class="s1">= </span><span class="s0">tripel</span><span class="s1">.</span><span class="s0">count </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">third</span><span class="s1">.</span><span class="s0">first </span><span class="s1">}</span>
+                <span class="s2">val </span><span class="s0">historisch </span><span class="s1">= </span><span class="s0">tripel</span><span class="s1">.</span><span class="s0">count </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">third</span><span class="s1">.</span><span class="s0">second </span><span class="s1">}</span>
+
+                <span class="s0">KategorieStatistik</span><span class="s1">(</span>
+                    <span class="s0">name </span><span class="s1">= </span><span class="s0">name</span><span class="s1">,</span>
+                    <span class="s0">anzahl </span><span class="s1">= </span><span class="s0">anzahl</span><span class="s1">,</span>
+                    <span class="s0">prozentGesamt </span><span class="s1">= </span><span class="s0">anzahl </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamt</span><span class="s1">,</span>
+                    <span class="s0">mitgefahren </span><span class="s1">= </span><span class="s0">mitgefahren</span><span class="s1">,</span>
+                    <span class="s0">favorit </span><span class="s1">= </span><span class="s0">favorit</span><span class="s1">,</span>
+                    <span class="s0">mitgefahrenProzent </span><span class="s1">= </span><span class="s2">if </span><span class="s1">(</span><span class="s0">hatMitgefahren </span><span class="s1">&amp;&amp; </span><span class="s0">anzahl </span><span class="s1">&gt; </span><span class="s4">0</span><span class="s1">) </span><span class="s0">mitgefahren </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">anzahl </span><span class="s2">else null</span><span class="s1">,</span>
+                    <span class="s0">favoritProzent </span><span class="s1">= </span><span class="s2">if </span><span class="s1">(</span><span class="s0">anzahl </span><span class="s1">&gt; </span><span class="s4">0</span><span class="s1">) </span><span class="s0">favorit </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">anzahl </span><span class="s2">else null</span><span class="s1">,</span>
+                    <span class="s0">experimentell </span><span class="s1">= </span><span class="s0">experimentell</span><span class="s1">,</span>
+                    <span class="s0">historisch </span><span class="s1">= </span><span class="s0">historisch</span><span class="s1">,</span>
+                    <span class="s0">gattungen </span><span class="s1">= </span><span class="s0">gattungen</span>
+                <span class="s1">)</span>
+            <span class="s1">}</span>
+
+            <span class="s0">withContext</span><span class="s1">(</span><span class="s0">Dispatchers</span><span class="s1">.</span><span class="s0">Main</span><span class="s1">) {</span>
+                <span class="s0">statistik </span><span class="s1">= </span><span class="s0">ergebnis</span>
+                <span class="s0">gesamtEintraege</span><span class="s1">.</span><span class="s0">intValue </span><span class="s1">= </span><span class="s0">gesamt</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+    <span class="s2">if </span><span class="s1">(</span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">isEmpty</span><span class="s1">()) {</span>
+        <span class="s0">Box</span><span class="s1">(</span>
+            <span class="s0">Modifier</span><span class="s1">.</span><span class="s0">fillMaxSize</span><span class="s1">(),</span>
+            <span class="s0">contentAlignment </span><span class="s1">= </span><span class="s0">Alignment</span><span class="s1">.</span><span class="s0">Center</span>
+        <span class="s1">) {</span>
+            <span class="s0">CircularProgressIndicator</span><span class="s1">()</span>
+        <span class="s1">}</span>
+    <span class="s1">} </span><span class="s2">else </span><span class="s1">{</span>
+        <span class="s0">StatistikScreenMitDonut</span><span class="s1">(</span>
+            <span class="s0">statistik </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">,</span>
+            <span class="s0">navController </span><span class="s1">= </span><span class="s0">navController</span><span class="s1">,</span>
+            <span class="s0">gesamtEintraege </span><span class="s1">= </span><span class="s0">gesamtEintraege</span><span class="s1">.</span><span class="s0">intValue</span>
+        <span class="s1">)</span>
+    <span class="s1">}</span>
+<span class="s1">}</span>
+
+<span class="s0">@Composable</span>
+<span class="s2">fun </span><span class="s0">GattungsBalkenChart</span><span class="s1">(</span>
+    <span class="s0">gattungen: Map</span><span class="s1">&lt;</span><span class="s0">String</span><span class="s1">, </span><span class="s0">Int</span><span class="s1">&gt;,</span>
+    <span class="s0">farbe: Color</span>
+<span class="s1">) {</span>
+    <span class="s2">val </span><span class="s0">max </span><span class="s1">= </span><span class="s0">gattungen</span><span class="s1">.</span><span class="s0">values</span><span class="s1">.</span><span class="s0">maxOrNull</span><span class="s1">()</span><span class="s0">?</span><span class="s1">.</span><span class="s0">takeIf </span><span class="s1">{ </span><span class="s0">it </span><span class="s1">&gt; </span><span class="s4">0 </span><span class="s1">} </span><span class="s0">?: </span><span class="s4">1</span>
+    <span class="s2">val </span><span class="s0">total </span><span class="s1">= </span><span class="s0">gattungen</span><span class="s1">.</span><span class="s0">values</span><span class="s1">.</span><span class="s0">sum</span><span class="s1">().</span><span class="s0">takeIf </span><span class="s1">{ </span><span class="s0">it </span><span class="s1">&gt; </span><span class="s4">0 </span><span class="s1">} </span><span class="s0">?: </span><span class="s4">1</span>
+
+    <span class="s0">Column</span><span class="s1">(</span><span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">fillMaxWidth</span><span class="s1">()) {</span>
+        <span class="s0">gattungen</span><span class="s1">.</span><span class="s0">entries</span>
+            <span class="s1">.</span><span class="s0">sortedByDescending </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">value </span><span class="s1">}</span>
+            <span class="s1">.</span><span class="s0">take</span><span class="s1">(</span><span class="s4">20</span><span class="s1">) </span><span class="s3">//Anzahl der angezeigten Gattungen</span>
+            <span class="s1">.</span><span class="s0">forEach </span><span class="s1">{ (</span><span class="s0">gattung</span><span class="s1">, </span><span class="s0">count</span><span class="s1">) -&gt;</span>
+                <span class="s2">val </span><span class="s0">percent </span><span class="s1">= </span><span class="s0">count </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">total</span>
+            <span class="s2">val </span><span class="s0">barWidthDp </span><span class="s1">= (</span><span class="s4">200 </span><span class="s1">* </span><span class="s0">count </span><span class="s1">/ </span><span class="s0">max</span><span class="s1">).</span><span class="s0">dp</span>
+
+            <span class="s0">Row</span><span class="s1">(</span>
+                <span class="s0">verticalAlignment </span><span class="s1">= </span><span class="s0">Alignment</span><span class="s1">.</span><span class="s0">CenterVertically</span><span class="s1">,</span>
+                <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s0">vertical </span><span class="s1">= </span><span class="s4">2</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+            <span class="s1">) {</span>
+                <span class="s0">Text</span><span class="s1">(</span>
+                    <span class="s0">gattung</span><span class="s1">,</span>
+                    <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span>
+                        <span class="s1">.</span><span class="s0">width</span><span class="s1">(</span><span class="s4">180</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">), </span><span class="s3">//Platz für die Gattungsbezeichnungen</span>
+                    <span class="s0">maxLines </span><span class="s1">= </span><span class="s4">1</span><span class="s1">,</span>
+                    <span class="s0">overflow </span><span class="s1">= </span><span class="s0">TextOverflow</span><span class="s1">.</span><span class="s0">Ellipsis</span>
+                <span class="s1">)</span>
+
+                <span class="s0">Box</span><span class="s1">(</span>
+                    <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span>
+                        <span class="s1">.</span><span class="s0">height</span><span class="s1">(</span><span class="s4">18</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+                        <span class="s1">.</span><span class="s0">width</span><span class="s1">(</span><span class="s0">barWidthDp</span><span class="s1">)</span>
+                        <span class="s1">.</span><span class="s0">background</span><span class="s1">(</span><span class="s0">farbe</span><span class="s1">, </span><span class="s0">shape </span><span class="s1">= </span><span class="s0">RoundedCornerShape</span><span class="s1">(</span><span class="s4">4</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)),</span>
+                    <span class="s0">contentAlignment </span><span class="s1">= </span><span class="s0">Alignment</span><span class="s1">.</span><span class="s0">CenterEnd </span><span class="s3">// rechtsbündig</span>
+                <span class="s1">) {</span>
+                    <span class="s2">val </span><span class="s0">label </span><span class="s1">= </span><span class="s5">&quot;</span><span class="s2">$</span><span class="s0">count </span><span class="s5">(</span><span class="s2">${</span><span class="s0">percent</span><span class="s1">.</span><span class="s0">toInt</span><span class="s1">()</span><span class="s2">}</span><span class="s5">%)&quot;</span>
+                    <span class="s2">if </span><span class="s1">(</span><span class="s0">barWidthDp </span><span class="s1">&gt;= </span><span class="s4">100</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">) {</span>
+                        <span class="s0">Text</span><span class="s1">(</span>
+                            <span class="s0">text </span><span class="s1">= </span><span class="s0">label</span><span class="s1">,</span>
+                            <span class="s0">color </span><span class="s1">= </span><span class="s0">Color</span><span class="s1">.</span><span class="s0">White</span><span class="s1">,</span>
+                            <span class="s0">textAlign </span><span class="s1">= </span><span class="s0">TextAlign</span><span class="s1">.</span><span class="s0">End</span><span class="s1">,</span>
+                            <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span>
+                                <span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s0">end </span><span class="s1">= </span><span class="s4">4</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+                                <span class="s1">.</span><span class="s0">fillMaxWidth</span><span class="s1">(), </span><span class="s3">// wichtig für rechtsbündig</span>
+                            <span class="s0">maxLines </span><span class="s1">= </span><span class="s4">1</span><span class="s1">,</span>
+                            <span class="s0">overflow </span><span class="s1">= </span><span class="s0">TextOverflow</span><span class="s1">.</span><span class="s0">Clip</span>
+                        <span class="s1">)</span>
+                    <span class="s1">}</span>
+                <span class="s1">}</span>
+
+                <span class="s2">if </span><span class="s1">(</span><span class="s0">barWidthDp </span><span class="s1">&lt; </span><span class="s4">100</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">) {</span>
+                    <span class="s0">Spacer</span><span class="s1">(</span><span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">width</span><span class="s1">(</span><span class="s4">8</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">))</span>
+                    <span class="s0">Text</span><span class="s1">(</span><span class="s5">&quot;</span><span class="s2">$</span><span class="s0">count </span><span class="s5">(</span><span class="s2">${</span><span class="s0">percent</span><span class="s1">.</span><span class="s0">toInt</span><span class="s1">()</span><span class="s2">}</span><span class="s5">%)&quot;</span><span class="s1">)</span>
+                <span class="s1">}</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+<span class="s1">}</span>
+
+<span class="s0">@Composable</span>
+<span class="s2">fun </span><span class="s0">StatistikScreenMitDonut</span><span class="s1">(</span>
+    <span class="s0">statistik: List</span><span class="s1">&lt;</span><span class="s0">KategorieStatistik</span><span class="s1">&gt;,</span>
+    <span class="s0">navController: NavController</span><span class="s1">,</span>
+    <span class="s0">gesamtEintraege: Int</span>
+<span class="s1">) {</span>
+    <span class="s2">val </span><span class="s0">kategorienFarben </span><span class="s1">= </span><span class="s0">mapOf</span><span class="s1">(</span>
+        <span class="s5">&quot;Starrflügler&quot; </span><span class="s0">to CornflowerBlue</span><span class="s1">,</span>
+        <span class="s5">&quot;Drehflügler&quot; </span><span class="s0">to DarkCornflower</span><span class="s1">,</span>
+        <span class="s5">&quot;Passagierschiffe&quot; </span><span class="s0">to TealLight</span><span class="s1">,</span>
+        <span class="s5">&quot;Frachtschiffe&quot; </span><span class="s0">to Teal</span><span class="s1">,</span>
+        <span class="s5">&quot;Arbeitsschiffe&quot; </span><span class="s0">to TealDark</span><span class="s1">,</span>
+        <span class="s5">&quot;Passagierzüge&quot; </span><span class="s0">to TrainRedLight</span><span class="s1">,</span>
+        <span class="s5">&quot;Güterzüge&quot; </span><span class="s0">to TrainRed</span><span class="s1">,</span>
+        <span class="s5">&quot;Arbeitszüge&quot; </span><span class="s0">to TrainRedDark</span><span class="s1">,</span>
+        <span class="s5">&quot;Städtischer SPNV&quot; </span><span class="s0">to Sand</span><span class="s1">,</span>
+        <span class="s5">&quot;Individualverkehr&quot; </span><span class="s0">to DarkOlive</span><span class="s1">,</span>
+        <span class="s5">&quot;Busse&quot; </span><span class="s0">to Olive</span><span class="s1">,</span>
+        <span class="s5">&quot;Lkw&quot; </span><span class="s0">to Brown</span><span class="s1">,</span>
+        <span class="s5">&quot;Spezialisten&quot; </span><span class="s0">to DarkBrown</span><span class="s1">,</span>
+        <span class="s5">&quot;Weltraum&quot; </span><span class="s0">to Spacepurple</span><span class="s1">,</span>
+        <span class="s5">&quot;Blaulicht&quot; </span><span class="s0">to Orange</span><span class="s1">,</span>
+        <span class="s5">&quot;Anderes&quot; </span><span class="s0">to Lavender</span>
+    <span class="s1">)</span>
+
+    <span class="s2">val </span><span class="s0">colors </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">kategorienFarben</span><span class="s1">[</span><span class="s0">it</span><span class="s1">.</span><span class="s0">name</span><span class="s1">] </span><span class="s0">?: Color</span><span class="s1">.</span><span class="s0">LightGray </span><span class="s1">}</span>
+
+    <span class="s2">val </span><span class="s0">totalFavorit </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">favorit </span><span class="s1">}</span>
+    <span class="s2">val </span><span class="s0">totalMitgefahren </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">mitgefahren </span><span class="s1">}</span>
+    <span class="s2">val </span><span class="s0">totalAutonom </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">autonom </span><span class="s1">}</span>
+    <span class="s2">val </span><span class="s0">totalExperimentell </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">autonom </span><span class="s1">}</span>
+    <span class="s2">val </span><span class="s0">totalHistorisch </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">historisch </span><span class="s1">}</span>
+
+    <span class="s2">val </span><span class="s0">pFavorit </span><span class="s1">= </span><span class="s0">totalFavorit </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamtEintraege</span>
+    <span class="s2">val </span><span class="s0">pMitgefahren </span><span class="s1">= </span><span class="s0">totalMitgefahren </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamtEintraege</span>
+    <span class="s2">val </span><span class="s0">pAutonom </span><span class="s1">= </span><span class="s0">totalAutonom </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamtEintraege</span>
+    <span class="s2">val </span><span class="s0">pExperimentell </span><span class="s1">= </span><span class="s0">totalExperimentell </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamtEintraege</span>
+    <span class="s2">val </span><span class="s0">pHistorisch </span><span class="s1">= </span><span class="s0">totalHistorisch </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamtEintraege</span>
+
+    <span class="s2">val </span><span class="s0">context </span><span class="s1">= </span><span class="s0">LocalContext</span><span class="s1">.</span><span class="s0">current</span>
+
+    <span class="s2">var </span><span class="s0">bitmapToSave by remember </span><span class="s1">{ </span><span class="s0">mutableStateOf</span><span class="s1">&lt;</span><span class="s0">Bitmap?</span><span class="s1">&gt;(</span><span class="s2">null</span><span class="s1">) }</span>
+    <span class="s2">var </span><span class="s0">triggerRender by remember </span><span class="s1">{ </span><span class="s0">mutableStateOf</span><span class="s1">(</span><span class="s2">false</span><span class="s1">) }</span>
+    <span class="s2">var </span><span class="s0">targetUri by remember </span><span class="s1">{ </span><span class="s0">mutableStateOf</span><span class="s1">&lt;</span><span class="s0">Uri?</span><span class="s1">&gt;(</span><span class="s2">null</span><span class="s1">) }</span>
+
+    <span class="s2">val </span><span class="s0">launcher </span><span class="s1">= </span><span class="s0">rememberLauncherForActivityResult</span><span class="s1">(</span>
+        <span class="s0">ActivityResultContracts</span><span class="s1">.</span><span class="s0">CreateDocument</span><span class="s1">(</span><span class="s5">&quot;image/png&quot;</span><span class="s1">)</span>
+    <span class="s1">) { </span><span class="s0">uri </span><span class="s1">-&gt;</span>
+        <span class="s2">if </span><span class="s1">(</span><span class="s0">uri </span><span class="s1">!= </span><span class="s2">null</span><span class="s1">) {</span>
+            <span class="s0">targetUri </span><span class="s1">= </span><span class="s0">uri</span>
+            <span class="s0">triggerRender </span><span class="s1">= </span><span class="s2">true</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+    <span class="s0">Scaffold</span><span class="s1">(</span>
+        <span class="s0">topBar </span><span class="s1">= {</span>
+            <span class="s0">TopAppBar</span><span class="s1">(</span>
+                <span class="s0">title </span><span class="s1">= { </span><span class="s0">Text</span><span class="s1">(</span><span class="s5">&quot;Statistik&quot;</span><span class="s1">, </span><span class="s0">color </span><span class="s1">= </span><span class="s0">Color</span><span class="s1">.</span><span class="s0">White</span><span class="s1">) },</span>
+                <span class="s0">navigationIcon </span><span class="s1">= {</span>
+                    <span class="s0">IconButton</span><span class="s1">(</span><span class="s0">onClick </span><span class="s1">= { </span><span class="s0">navController</span><span class="s1">.</span><span class="s0">popBackStack</span><span class="s1">() }) {</span>
+                        <span class="s0">Icon</span><span class="s1">(</span>
+                            <span class="s0">Icons</span><span class="s1">.</span><span class="s0">AutoMirrored</span><span class="s1">.</span><span class="s0">Filled</span><span class="s1">.</span><span class="s0">ArrowBack</span><span class="s1">,</span>
+                            <span class="s0">contentDescription </span><span class="s1">= </span><span class="s5">&quot;Zurück&quot;</span><span class="s1">,</span>
+                            <span class="s0">tint </span><span class="s1">= </span><span class="s0">Color</span><span class="s1">.</span><span class="s0">White</span>
+                        <span class="s1">)</span>
+                    <span class="s1">}</span>
+                <span class="s1">},</span>
+                <span class="s0">colors </span><span class="s1">= </span><span class="s0">TopAppBarDefaults</span><span class="s1">.</span><span class="s0">topAppBarColors</span><span class="s1">(</span>
+                    <span class="s0">containerColor </span><span class="s1">= </span><span class="s0">Color</span><span class="s1">(</span><span class="s4">0xFF8B7500</span><span class="s1">),</span>
+                    <span class="s0">titleContentColor </span><span class="s1">= </span><span class="s0">Color</span><span class="s1">.</span><span class="s0">White</span><span class="s1">,</span>
+                    <span class="s0">navigationIconContentColor </span><span class="s1">= </span><span class="s0">Color</span><span class="s1">.</span><span class="s0">White</span>
+                <span class="s1">)</span>
+            <span class="s1">)</span>
+        <span class="s1">},</span>
+        <span class="s0">content </span><span class="s1">= { </span><span class="s0">innerPadding </span><span class="s1">-&gt;</span>
+            <span class="s0">Column</span><span class="s1">(</span>
+                <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span>
+                    <span class="s1">.</span><span class="s0">fillMaxSize</span><span class="s1">()</span>
+                    <span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s0">innerPadding</span><span class="s1">)</span>
+                    <span class="s1">.</span><span class="s0">verticalScroll</span><span class="s1">(</span><span class="s0">rememberScrollState</span><span class="s1">())</span>
+                    <span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s4">16</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">),</span>
+                <span class="s0">horizontalAlignment </span><span class="s1">= </span><span class="s0">Alignment</span><span class="s1">.</span><span class="s0">CenterHorizontally</span>
+            <span class="s1">) {</span>
+                <span class="s0">Text</span><span class="s1">(</span>
+                    <span class="s5">&quot;Verteilung der Kategorien&quot;</span><span class="s1">,</span>
+                    <span class="s0">style </span><span class="s1">= </span><span class="s0">MaterialTheme</span><span class="s1">.</span><span class="s0">typography</span><span class="s1">.</span><span class="s0">titleLarge</span><span class="s1">,</span>
+                    <span class="s0">fontWeight </span><span class="s1">= </span><span class="s0">FontWeight</span><span class="s1">.</span><span class="s0">Bold</span><span class="s1">,</span>
+                    <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s0">bottom </span><span class="s1">= </span><span class="s4">16</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+                <span class="s1">)</span>
+
+                <span class="s0">DonutChart</span><span class="s1">(</span>
+                    <span class="s0">data </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">prozentGesamt </span><span class="s1">},</span>
+                    <span class="s0">colors </span><span class="s1">= </span><span class="s0">colors</span><span class="s1">,</span>
+                    <span class="s0">favoritProzent </span><span class="s1">= </span><span class="s0">pFavorit</span><span class="s1">,</span>
+                    <span class="s0">mitgefahrenProzent </span><span class="s1">= </span><span class="s0">pMitgefahren</span><span class="s1">,</span>
+                    <span class="s0">gesamtEintraege </span><span class="s1">= </span><span class="s0">gesamtEintraege</span><span class="s1">,</span>
+                    <span class="s0">autonomProzent </span><span class="s1">= </span><span class="s0">pAutonom</span><span class="s1">,</span>
+                    <span class="s0">experimentellProzent </span><span class="s1">= </span><span class="s0">pExperimentell</span><span class="s1">,</span>
+                    <span class="s0">historischProzent </span><span class="s1">= </span><span class="s0">pHistorisch</span>
+                <span class="s1">)</span>
+
+                <span class="s0">Spacer</span><span class="s1">(</span><span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">height</span><span class="s1">(</span><span class="s4">24</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">))</span>
+
+                <span class="s0">Text</span><span class="s1">(</span>
+                    <span class="s5">&quot;Details nach Kategorie&quot;</span><span class="s1">,</span>
+                    <span class="s0">style </span><span class="s1">= </span><span class="s0">MaterialTheme</span><span class="s1">.</span><span class="s0">typography</span><span class="s1">.</span><span class="s0">titleMedium</span><span class="s1">,</span>
+                    <span class="s0">fontWeight </span><span class="s1">= </span><span class="s0">FontWeight</span><span class="s1">.</span><span class="s0">Bold</span><span class="s1">,</span>
+                    <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s0">top </span><span class="s1">= </span><span class="s4">24</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">, </span><span class="s0">bottom </span><span class="s1">= </span><span class="s4">8</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+                <span class="s1">)</span>
+
+                <span class="s0">statistik</span><span class="s1">.</span><span class="s0">forEachIndexed </span><span class="s1">{ </span><span class="s0">index</span><span class="s1">, </span><span class="s0">item </span><span class="s1">-&gt;</span>
+                    <span class="s0">Column</span><span class="s1">(</span>
+                        <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span>
+                            <span class="s1">.</span><span class="s0">fillMaxWidth</span><span class="s1">()</span>
+                            <span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s0">vertical </span><span class="s1">= </span><span class="s4">8</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+                            <span class="s1">.</span><span class="s0">background</span><span class="s1">(</span><span class="s0">Color</span><span class="s1">(</span><span class="s4">0x10FFFFFF</span><span class="s1">), </span><span class="s0">shape </span><span class="s1">= </span><span class="s0">RoundedCornerShape</span><span class="s1">(</span><span class="s4">8</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">))</span>
+                            <span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s4">12</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+                    <span class="s1">) {</span>
+                        <span class="s0">Row</span><span class="s1">(</span><span class="s0">verticalAlignment </span><span class="s1">= </span><span class="s0">Alignment</span><span class="s1">.</span><span class="s0">CenterVertically</span><span class="s1">) {</span>
+                            <span class="s0">Text</span><span class="s1">(</span>
+                                <span class="s0">item</span><span class="s1">.</span><span class="s0">name</span><span class="s1">,</span>
+                                <span class="s0">fontWeight </span><span class="s1">= </span><span class="s0">FontWeight</span><span class="s1">.</span><span class="s0">Bold</span><span class="s1">,</span>
+                                <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">weight</span><span class="s1">(</span><span class="s4">1f</span><span class="s1">)</span>
+                            <span class="s1">)</span>
+                            <span class="s0">Row </span><span class="s1">{</span>
+                                <span class="s0">item</span><span class="s1">.</span><span class="s0">mitgefahrenProzent?</span><span class="s1">.</span><span class="s0">let </span><span class="s1">{</span>
+                                    <span class="s0">Text</span><span class="s1">(</span>
+                                        <span class="s5">&quot;✅ </span><span class="s2">${</span><span class="s0">item</span><span class="s1">.</span><span class="s0">mitgefahren</span><span class="s2">} </span><span class="s5">(</span><span class="s2">${</span>
+                                            <span class="s0">String</span><span class="s1">.</span><span class="s0">format</span><span class="s1">(</span>
+                                                <span class="s0">Locale</span><span class="s1">.</span><span class="s0">GERMANY</span><span class="s1">,</span>
+                                                <span class="s5">&quot;%.0f&quot;</span><span class="s1">,</span>
+                                                <span class="s0">it</span>
+                                            <span class="s1">)</span>
+                                        <span class="s2">}</span><span class="s5">%)&quot;</span><span class="s1">,</span>
+                                        <span class="s0">color </span><span class="s1">= </span><span class="s2">if </span><span class="s1">(</span><span class="s0">it </span><span class="s1">== </span><span class="s4">0f</span><span class="s1">) </span><span class="s0">Color</span><span class="s1">.</span><span class="s0">Gray </span><span class="s2">else </span><span class="s0">Color</span><span class="s1">.</span><span class="s0">White</span><span class="s1">,</span>
+                                        <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s0">end </span><span class="s1">= </span><span class="s4">8</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+                                    <span class="s1">)</span>
+                                <span class="s1">}</span>
+                                <span class="s0">item</span><span class="s1">.</span><span class="s0">favoritProzent?</span><span class="s1">.</span><span class="s0">let </span><span class="s1">{</span>
+                                    <span class="s0">Text</span><span class="s1">(</span>
+                                        <span class="s5">&quot;🔥 </span><span class="s2">${</span><span class="s0">item</span><span class="s1">.</span><span class="s0">favorit</span><span class="s2">} </span><span class="s5">(</span><span class="s2">${</span>
+                                            <span class="s0">String</span><span class="s1">.</span><span class="s0">format</span><span class="s1">(</span>
+                                                <span class="s0">Locale</span><span class="s1">.</span><span class="s0">GERMANY</span><span class="s1">,</span>
+                                                <span class="s5">&quot;%.0f&quot;</span><span class="s1">,</span>
+                                                <span class="s0">it</span>
+                                            <span class="s1">)</span>
+                                        <span class="s2">}</span><span class="s5">%)&quot;</span><span class="s1">,</span>
+                                        <span class="s0">color </span><span class="s1">= </span><span class="s2">if </span><span class="s1">(</span><span class="s0">it </span><span class="s1">== </span><span class="s4">0f</span><span class="s1">) </span><span class="s0">Color</span><span class="s1">.</span><span class="s0">Gray </span><span class="s2">else </span><span class="s0">Color</span><span class="s1">.</span><span class="s0">White</span>
+                                    <span class="s1">)</span>
+                                <span class="s1">}</span>
+                            <span class="s1">}</span>
+                        <span class="s1">}</span>
+                        <span class="s0">Text</span><span class="s1">(</span>
+                            <span class="s5">&quot;</span><span class="s2">${</span><span class="s0">item</span><span class="s1">.</span><span class="s0">anzahl</span><span class="s2">} </span><span class="s5">Einträge (</span><span class="s2">${</span>
+                                <span class="s0">String</span><span class="s1">.</span><span class="s0">format</span><span class="s1">(</span>
+                                    <span class="s0">Locale</span><span class="s1">.</span><span class="s0">GERMANY</span><span class="s1">,</span>
+                                    <span class="s5">&quot;%.1f&quot;</span><span class="s1">,</span>
+                                    <span class="s0">item</span><span class="s1">.</span><span class="s0">prozentGesamt</span>
+                                <span class="s1">)</span>
+                            <span class="s2">}</span><span class="s5">%)&quot;</span>
+                        <span class="s1">)</span>
+                        <span class="s0">GattungsBalkenChart</span><span class="s1">(</span><span class="s0">gattungen </span><span class="s1">= </span><span class="s0">item</span><span class="s1">.</span><span class="s0">gattungen</span><span class="s1">, </span><span class="s0">farbe </span><span class="s1">= </span><span class="s0">colors</span><span class="s1">[</span><span class="s0">index</span><span class="s1">])</span>
+                    <span class="s1">}</span>
+                <span class="s1">}</span>
+
+                <span class="s0">Button</span><span class="s1">(</span>
+                    <span class="s0">onClick </span><span class="s1">= {</span>
+                        <span class="s2">val </span><span class="s0">formatter </span><span class="s1">= </span><span class="s0">DateTimeFormatter</span><span class="s1">.</span><span class="s0">ofPattern</span><span class="s1">(</span><span class="s5">&quot;dd.MM.yyyy&quot;</span><span class="s1">)</span>
+                        <span class="s2">val </span><span class="s0">date </span><span class="s1">= </span><span class="s0">LocalDate</span><span class="s1">.</span><span class="s0">now</span><span class="s1">().</span><span class="s0">format</span><span class="s1">(</span><span class="s0">formatter</span><span class="s1">)</span>
+                        <span class="s0">launcher</span><span class="s1">.</span><span class="s0">launch</span><span class="s1">(</span><span class="s5">&quot;flottenkiek-</span><span class="s2">$</span><span class="s0">date</span><span class="s5">-statistik.png&quot;</span><span class="s1">)</span>
+                    <span class="s1">},</span>
+                    <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span>
+                        <span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s0">top </span><span class="s1">= </span><span class="s4">32</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+                        <span class="s1">.</span><span class="s0">align</span><span class="s1">(</span><span class="s0">Alignment</span><span class="s1">.</span><span class="s0">CenterHorizontally</span><span class="s1">)</span>
+                <span class="s1">) {</span>
+                    <span class="s0">Text</span><span class="s1">(</span><span class="s5">&quot;Statistik als Bild speichern&quot;</span><span class="s1">)</span>
+                <span class="s1">}</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+    <span class="s1">)</span>
+
+    <span class="s3">// Unsichtbares Rendern zum Erzeugen des Bitmaps</span>
+    <span class="s2">if </span><span class="s1">(</span><span class="s0">triggerRender</span><span class="s1">) {</span>
+        <span class="s0">LaunchedEffect</span><span class="s1">(</span><span class="s0">statistik</span><span class="s1">, </span><span class="s0">gesamtEintraege</span><span class="s1">) {</span>
+            <span class="s0">bitmapToSave </span><span class="s1">= </span><span class="s0">renderComposableToBitmapDynamic</span><span class="s1">(</span>
+                <span class="s0">context </span><span class="s1">= </span><span class="s0">context</span><span class="s1">,</span>
+                <span class="s0">composable </span><span class="s1">= {</span>
+                    <span class="s0">StatistikExportAnsicht</span><span class="s1">(</span><span class="s0">statistik</span><span class="s1">, </span><span class="s0">gesamtEintraege</span><span class="s1">)</span>
+                <span class="s1">},</span>
+                <span class="s0">widthPx </span><span class="s1">= </span><span class="s0">context</span><span class="s1">.</span><span class="s0">resources</span><span class="s1">.</span><span class="s0">displayMetrics</span><span class="s1">.</span><span class="s0">widthPixels</span>
+            <span class="s1">)</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+
+    <span class="s0">bitmapToSave?</span><span class="s1">.</span><span class="s0">let </span><span class="s1">{ </span><span class="s0">bmp </span><span class="s1">-&gt;</span>
+        <span class="s0">targetUri?</span><span class="s1">.</span><span class="s0">let </span><span class="s1">{ </span><span class="s0">uri </span><span class="s1">-&gt;</span>
+            <span class="s0">LaunchedEffect</span><span class="s1">(</span><span class="s0">uri</span><span class="s1">) {</span>
+                <span class="s0">saveBitmapToUri</span><span class="s1">(</span><span class="s0">context</span><span class="s1">, </span><span class="s0">bmp</span><span class="s1">, </span><span class="s0">uri</span><span class="s1">)</span>
+                <span class="s0">bitmapToSave </span><span class="s1">= </span><span class="s2">null</span>
+                <span class="s0">triggerRender </span><span class="s1">= </span><span class="s2">false</span>
+                <span class="s0">targetUri </span><span class="s1">= </span><span class="s2">null</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+<span class="s1">}</span>
+
+<span class="s0">suspend </span><span class="s2">fun </span><span class="s0">renderComposableToBitmapDynamic</span><span class="s1">(</span>
+    <span class="s0">context: Context</span><span class="s1">,</span>
+    <span class="s0">composable: @Composable </span><span class="s1">() -&gt; </span><span class="s0">Unit</span><span class="s1">,</span>
+    <span class="s0">widthPx: Int</span>
+<span class="s1">)</span><span class="s0">: Bitmap </span><span class="s1">= </span><span class="s0">withContext</span><span class="s1">(</span><span class="s0">Dispatchers</span><span class="s1">.</span><span class="s0">Main</span><span class="s1">) {</span>
+    <span class="s2">val </span><span class="s0">composeView </span><span class="s1">= </span><span class="s0">ComposeView</span><span class="s1">(</span><span class="s0">context</span><span class="s1">)</span>
+
+    <span class="s2">val </span><span class="s0">windowManager </span><span class="s1">= </span><span class="s0">context</span><span class="s1">.</span><span class="s0">getSystemService</span><span class="s1">(</span><span class="s0">Context</span><span class="s1">.</span><span class="s0">WINDOW_SERVICE</span><span class="s1">) </span><span class="s2">as </span><span class="s0">WindowManager</span>
+    <span class="s2">val </span><span class="s0">layoutParams </span><span class="s1">= </span><span class="s0">WindowManager</span><span class="s1">.</span><span class="s0">LayoutParams</span><span class="s1">(</span>
+        <span class="s4">1</span><span class="s1">, </span><span class="s4">1</span><span class="s1">,</span>
+        <span class="s0">WindowManager</span><span class="s1">.</span><span class="s0">LayoutParams</span><span class="s1">.</span><span class="s0">TYPE_APPLICATION</span><span class="s1">,</span>
+        <span class="s0">WindowManager</span><span class="s1">.</span><span class="s0">LayoutParams</span><span class="s1">.</span><span class="s0">FLAG_NOT_FOCUSABLE or</span>
+                <span class="s0">WindowManager</span><span class="s1">.</span><span class="s0">LayoutParams</span><span class="s1">.</span><span class="s0">FLAG_NOT_TOUCHABLE or</span>
+                <span class="s0">WindowManager</span><span class="s1">.</span><span class="s0">LayoutParams</span><span class="s1">.</span><span class="s0">FLAG_LAYOUT_NO_LIMITS</span><span class="s1">,</span>
+        <span class="s0">PixelFormat</span><span class="s1">.</span><span class="s0">TRANSLUCENT</span>
+    <span class="s1">)</span>
+
+    <span class="s2">val </span><span class="s0">attachDeferred </span><span class="s1">= </span><span class="s0">CompletableDeferred</span><span class="s1">&lt;</span><span class="s0">Unit</span><span class="s1">&gt;()</span>
+    <span class="s0">composeView</span><span class="s1">.</span><span class="s0">addOnAttachStateChangeListener</span><span class="s1">(</span><span class="s2">object </span><span class="s0">: View</span><span class="s1">.</span><span class="s0">OnAttachStateChangeListener </span><span class="s1">{</span>
+        <span class="s0">override </span><span class="s2">fun </span><span class="s0">onViewAttachedToWindow</span><span class="s1">(</span><span class="s0">v: View</span><span class="s1">) {</span>
+            <span class="s0">composeView</span><span class="s1">.</span><span class="s0">removeOnAttachStateChangeListener</span><span class="s1">(</span><span class="s2">this</span><span class="s1">)</span>
+            <span class="s0">attachDeferred</span><span class="s1">.</span><span class="s0">complete</span><span class="s1">(</span><span class="s0">Unit</span><span class="s1">)</span>
+        <span class="s1">}</span>
+
+        <span class="s0">override </span><span class="s2">fun </span><span class="s0">onViewDetachedFromWindow</span><span class="s1">(</span><span class="s0">v: View</span><span class="s1">) = </span><span class="s0">Unit</span>
+    <span class="s1">})</span>
+
+    <span class="s0">windowManager</span><span class="s1">.</span><span class="s0">addView</span><span class="s1">(</span><span class="s0">composeView</span><span class="s1">, </span><span class="s0">layoutParams</span><span class="s1">)</span>
+
+    <span class="s2">try </span><span class="s1">{</span>
+        <span class="s0">attachDeferred</span><span class="s1">.</span><span class="s0">await</span><span class="s1">()</span>
+
+        <span class="s0">composeView</span><span class="s1">.</span><span class="s0">setContent </span><span class="s1">{</span>
+            <span class="s0">MaterialTheme </span><span class="s1">{</span>
+                <span class="s0">composable</span><span class="s1">()</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+
+        <span class="s0">composeView</span><span class="s1">.</span><span class="s0">measure</span><span class="s1">(</span>
+            <span class="s0">View</span><span class="s1">.</span><span class="s0">MeasureSpec</span><span class="s1">.</span><span class="s0">makeMeasureSpec</span><span class="s1">(</span><span class="s0">widthPx</span><span class="s1">, </span><span class="s0">View</span><span class="s1">.</span><span class="s0">MeasureSpec</span><span class="s1">.</span><span class="s0">EXACTLY</span><span class="s1">),</span>
+            <span class="s0">View</span><span class="s1">.</span><span class="s0">MeasureSpec</span><span class="s1">.</span><span class="s0">makeMeasureSpec</span><span class="s1">(</span><span class="s4">0</span><span class="s1">, </span><span class="s0">View</span><span class="s1">.</span><span class="s0">MeasureSpec</span><span class="s1">.</span><span class="s0">UNSPECIFIED</span><span class="s1">)</span>
+        <span class="s1">)</span>
+        <span class="s0">composeView</span><span class="s1">.</span><span class="s0">layout</span><span class="s1">(</span><span class="s4">0</span><span class="s1">, </span><span class="s4">0</span><span class="s1">, </span><span class="s0">composeView</span><span class="s1">.</span><span class="s0">measuredWidth</span><span class="s1">, </span><span class="s0">composeView</span><span class="s1">.</span><span class="s0">measuredHeight</span><span class="s1">)</span>
+
+        <span class="s2">val </span><span class="s0">bitmap </span><span class="s1">= </span><span class="s0">createBitmap</span><span class="s1">(</span><span class="s0">composeView</span><span class="s1">.</span><span class="s0">measuredWidth</span><span class="s1">, </span><span class="s0">composeView</span><span class="s1">.</span><span class="s0">measuredHeight</span><span class="s1">)</span>
+        <span class="s2">val </span><span class="s0">canvas </span><span class="s1">= </span><span class="s0">android</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">Canvas</span><span class="s1">(</span><span class="s0">bitmap</span><span class="s1">)</span>
+        <span class="s0">composeView</span><span class="s1">.</span><span class="s0">draw</span><span class="s1">(</span><span class="s0">canvas</span><span class="s1">)</span>
+
+        <span class="s0">bitmap</span>
+    <span class="s1">} </span><span class="s0">finally </span><span class="s1">{</span>
+        <span class="s0">windowManager</span><span class="s1">.</span><span class="s0">removeViewImmediate</span><span class="s1">(</span><span class="s0">composeView</span><span class="s1">)</span>
+    <span class="s1">}</span>
+<span class="s1">}</span>
+
+
+<span class="s0">suspend </span><span class="s2">fun </span><span class="s0">saveBitmapToUri</span><span class="s1">(</span><span class="s0">context: Context</span><span class="s1">, </span><span class="s0">bitmap: Bitmap</span><span class="s1">, </span><span class="s0">uri: Uri</span><span class="s1">) =</span>
+    <span class="s0">withContext</span><span class="s1">(</span><span class="s0">Dispatchers</span><span class="s1">.</span><span class="s0">IO</span><span class="s1">) {</span>
+        <span class="s0">context</span><span class="s1">.</span><span class="s0">contentResolver</span><span class="s1">.</span><span class="s0">openOutputStream</span><span class="s1">(</span><span class="s0">uri</span><span class="s1">)</span><span class="s0">?</span><span class="s1">.</span><span class="s0">use </span><span class="s1">{ </span><span class="s0">outStream </span><span class="s1">-&gt;</span>
+            <span class="s0">bitmap</span><span class="s1">.</span><span class="s0">compress</span><span class="s1">(</span><span class="s0">Bitmap</span><span class="s1">.</span><span class="s0">CompressFormat</span><span class="s1">.</span><span class="s0">PNG</span><span class="s1">, </span><span class="s4">100</span><span class="s1">, </span><span class="s0">outStream</span><span class="s1">)</span>
+            <span class="s0">outStream</span><span class="s1">.</span><span class="s0">flush</span><span class="s1">()</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+<span class="s0">@Composable</span>
+<span class="s2">fun </span><span class="s0">DonutChart</span><span class="s1">(</span>
+    <span class="s0">data: List</span><span class="s1">&lt;</span><span class="s0">Float</span><span class="s1">&gt;,</span>
+    <span class="s0">colors: List</span><span class="s1">&lt;</span><span class="s0">Color</span><span class="s1">&gt;,</span>
+    <span class="s0">modifier: Modifier </span><span class="s1">= </span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">size</span><span class="s1">(</span><span class="s4">250</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">),</span>
+    <span class="s0">strokeWidth: Float </span><span class="s1">= </span><span class="s4">40f</span><span class="s1">,</span>
+    <span class="s0">favoritProzent: Float</span><span class="s1">,</span>
+    <span class="s0">mitgefahrenProzent: Float</span><span class="s1">,</span>
+    <span class="s0">gesamtEintraege: Int</span><span class="s1">,</span>
+    <span class="s0">autonomProzent: Float</span><span class="s1">,</span>
+    <span class="s0">experimentellProzent: Float</span><span class="s1">,</span>
+    <span class="s0">historischProzent: Float</span>
+<span class="s1">) {</span>
+    <span class="s0">Canvas</span><span class="s1">(</span><span class="s0">modifier </span><span class="s1">= </span><span class="s0">modifier</span><span class="s1">) {</span>
+        <span class="s2">val </span><span class="s0">total </span><span class="s1">= </span><span class="s0">data</span><span class="s1">.</span><span class="s0">sum</span><span class="s1">().</span><span class="s0">coerceAtLeast</span><span class="s1">(</span><span class="s4">1f</span><span class="s1">)</span>
+        <span class="s2">val </span><span class="s0">center </span><span class="s1">= </span><span class="s0">Offset</span><span class="s1">(</span><span class="s0">size</span><span class="s1">.</span><span class="s0">width </span><span class="s1">/ </span><span class="s4">2</span><span class="s1">, </span><span class="s0">size</span><span class="s1">.</span><span class="s0">height </span><span class="s1">/ </span><span class="s4">2</span><span class="s1">)</span>
+        <span class="s2">val </span><span class="s0">radius </span><span class="s1">= </span><span class="s0">size</span><span class="s1">.</span><span class="s0">minDimension </span><span class="s1">/ </span><span class="s4">2</span>
+
+        <span class="s2">var </span><span class="s0">startAngle </span><span class="s1">= -</span><span class="s4">90f</span>
+        <span class="s0">data</span><span class="s1">.</span><span class="s0">forEachIndexed </span><span class="s1">{ </span><span class="s0">index</span><span class="s1">, </span><span class="s0">value </span><span class="s1">-&gt;</span>
+            <span class="s2">val </span><span class="s0">sweepAngle </span><span class="s1">= (</span><span class="s0">value </span><span class="s1">/ </span><span class="s0">total</span><span class="s1">) * </span><span class="s4">360f</span>
+            <span class="s0">drawArc</span><span class="s1">(</span>
+                <span class="s0">color </span><span class="s1">= </span><span class="s0">colors</span><span class="s1">.</span><span class="s0">getOrNull</span><span class="s1">(</span><span class="s0">index</span><span class="s1">) </span><span class="s0">?: Color</span><span class="s1">.</span><span class="s0">DarkGray</span><span class="s1">,</span>
+                <span class="s0">startAngle </span><span class="s1">= </span><span class="s0">startAngle</span><span class="s1">,</span>
+                <span class="s0">sweepAngle </span><span class="s1">= </span><span class="s0">sweepAngle</span><span class="s1">,</span>
+                <span class="s0">useCenter </span><span class="s1">= </span><span class="s2">false</span><span class="s1">,</span>
+                <span class="s0">topLeft </span><span class="s1">= </span><span class="s0">Offset</span><span class="s1">(</span><span class="s0">center</span><span class="s1">.</span><span class="s0">x </span><span class="s1">- </span><span class="s0">radius</span><span class="s1">, </span><span class="s0">center</span><span class="s1">.</span><span class="s0">y </span><span class="s1">- </span><span class="s0">radius</span><span class="s1">),</span>
+                <span class="s0">size </span><span class="s1">= </span><span class="s0">Size</span><span class="s1">(</span><span class="s0">radius </span><span class="s1">* </span><span class="s4">2</span><span class="s1">, </span><span class="s0">radius </span><span class="s1">* </span><span class="s4">2</span><span class="s1">),</span>
+                <span class="s0">style </span><span class="s1">= </span><span class="s0">Stroke</span><span class="s1">(</span><span class="s0">width </span><span class="s1">= </span><span class="s0">strokeWidth</span><span class="s1">, </span><span class="s0">cap </span><span class="s1">= </span><span class="s0">StrokeCap</span><span class="s1">.</span><span class="s0">Butt</span><span class="s1">)</span>
+            <span class="s1">)</span>
+            <span class="s0">startAngle </span><span class="s1">+= </span><span class="s0">sweepAngle</span>
+        <span class="s1">}</span>
+
+        <span class="s3">// Textblock in der Mitte zeichnen</span>
+        <span class="s0">drawContext</span><span class="s1">.</span><span class="s0">canvas</span><span class="s1">.</span><span class="s0">nativeCanvas</span><span class="s1">.</span><span class="s0">apply </span><span class="s1">{</span>
+            <span class="s2">val </span><span class="s0">paint </span><span class="s1">= </span><span class="s0">android</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">Paint</span><span class="s1">().</span><span class="s0">apply </span><span class="s1">{</span>
+                <span class="s0">color </span><span class="s1">= </span><span class="s0">android</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">Color</span><span class="s1">.</span><span class="s0">WHITE</span>
+                <span class="s0">textAlign </span><span class="s1">= </span><span class="s0">android</span><span class="s1">.</span><span class="s0">graphics</span><span class="s1">.</span><span class="s0">Paint</span><span class="s1">.</span><span class="s0">Align</span><span class="s1">.</span><span class="s0">CENTER</span>
+                <span class="s0">textSize </span><span class="s1">= </span><span class="s0">size</span><span class="s1">.</span><span class="s0">minDimension </span><span class="s1">/ </span><span class="s4">12 </span><span class="s3">//Große Zahl macht kleinere Schrift</span>
+                <span class="s0">isFakeBoldText </span><span class="s1">= </span><span class="s2">true</span>
+                <span class="s0">alpha </span><span class="s1">= </span><span class="s4">255</span>
+            <span class="s1">}</span>
+
+            <span class="s2">val </span><span class="s0">centerY </span><span class="s1">= </span><span class="s0">center</span><span class="s1">.</span><span class="s0">y</span>
+            <span class="s2">val </span><span class="s0">lineHeight </span><span class="s1">= </span><span class="s4">90f </span><span class="s3">// Große Zahl macht abstand zwischen den Werten im Kreis größer</span>
+
+            <span class="s2">val </span><span class="s0">lines </span><span class="s1">= </span><span class="s0">listOf</span><span class="s1">(</span>
+                <span class="s5">&quot;🔥 </span><span class="s2">${</span><span class="s5">&quot;%.1f&quot;</span><span class="s1">.</span><span class="s0">format</span><span class="s1">(</span><span class="s0">favoritProzent</span><span class="s1">)</span><span class="s2">}</span><span class="s5">%&quot;</span><span class="s1">,</span>
+                <span class="s5">&quot;✅ </span><span class="s2">${</span><span class="s5">&quot;%.1f&quot;</span><span class="s1">.</span><span class="s0">format</span><span class="s1">(</span><span class="s0">mitgefahrenProzent</span><span class="s1">)</span><span class="s2">}</span><span class="s5">%&quot;</span><span class="s1">,</span>
+                <span class="s5">&quot;</span><span class="s2">$</span><span class="s0">gesamtEintraege </span><span class="s5">Einträge&quot;</span><span class="s1">,</span>
+                <span class="s5">&quot;</span><span class="s2">\uD83D\uDCD0 ${</span><span class="s5">&quot;%.1f&quot;</span><span class="s1">.</span><span class="s0">format</span><span class="s1">(</span><span class="s0">experimentellProzent</span><span class="s1">)</span><span class="s2">}</span><span class="s5">%&quot;</span><span class="s1">,</span>
+                <span class="s5">&quot;</span><span class="s2">\uD83C\uDFA9 ${</span><span class="s5">&quot;%.1f&quot;</span><span class="s1">.</span><span class="s0">format</span><span class="s1">(</span><span class="s0">historischProzent</span><span class="s1">)</span><span class="s2">}</span><span class="s5">%&quot;</span>
+            <span class="s1">)</span>
+
+            <span class="s2">val </span><span class="s0">totalHeight </span><span class="s1">= </span><span class="s0">lines</span><span class="s1">.</span><span class="s0">size </span><span class="s1">* </span><span class="s0">lineHeight</span>
+            <span class="s2">var </span><span class="s0">yPos </span><span class="s1">= </span><span class="s0">centerY </span><span class="s1">- </span><span class="s0">totalHeight </span><span class="s1">/ </span><span class="s4">2 </span><span class="s1">+ </span><span class="s0">lineHeight </span><span class="s1">/ </span><span class="s4">2</span>
+
+            <span class="s2">for </span><span class="s1">(</span><span class="s0">line </span><span class="s2">in </span><span class="s0">lines</span><span class="s1">) {</span>
+                <span class="s0">drawText</span><span class="s1">(</span><span class="s0">line</span><span class="s1">, </span><span class="s0">center</span><span class="s1">.</span><span class="s0">x</span><span class="s1">, </span><span class="s0">yPos</span><span class="s1">, </span><span class="s0">paint</span><span class="s1">)</span>
+                <span class="s0">yPos </span><span class="s1">+= </span><span class="s0">lineHeight</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+<span class="s1">}</span>
+
+<span class="s0">@Composable</span>
+<span class="s2">fun </span><span class="s0">StatistikExportAnsicht</span><span class="s1">(</span>
+    <span class="s0">statistik: List</span><span class="s1">&lt;</span><span class="s0">KategorieStatistik</span><span class="s1">&gt;,</span>
+    <span class="s0">gesamtEintraege: Int</span>
+<span class="s1">) {</span>
+    <span class="s2">val </span><span class="s0">kategorienFarben </span><span class="s1">= </span><span class="s0">mapOf</span><span class="s1">(</span>
+        <span class="s5">&quot;Starrflügler&quot; </span><span class="s0">to CornflowerBlue</span><span class="s1">,</span>
+        <span class="s5">&quot;Drehflügler&quot; </span><span class="s0">to DarkCornflower</span><span class="s1">,</span>
+        <span class="s5">&quot;Passagierschiffe&quot; </span><span class="s0">to TealLight</span><span class="s1">,</span>
+        <span class="s5">&quot;Frachtschiffe&quot; </span><span class="s0">to Teal</span><span class="s1">,</span>
+        <span class="s5">&quot;Arbeitsschiffe&quot; </span><span class="s0">to TealDark</span><span class="s1">,</span>
+        <span class="s5">&quot;Passagierzüge&quot; </span><span class="s0">to TrainRedLight</span><span class="s1">,</span>
+        <span class="s5">&quot;Güterzüge&quot; </span><span class="s0">to TrainRed</span><span class="s1">,</span>
+        <span class="s5">&quot;Arbeitszüge&quot; </span><span class="s0">to TrainRedDark</span><span class="s1">,</span>
+        <span class="s5">&quot;Städtischer SPNV&quot; </span><span class="s0">to Sand</span><span class="s1">,</span>
+        <span class="s5">&quot;Individualverkehr&quot; </span><span class="s0">to DarkOlive</span><span class="s1">,</span>
+        <span class="s5">&quot;Busse&quot; </span><span class="s0">to Olive</span><span class="s1">,</span>
+        <span class="s5">&quot;Lkw&quot; </span><span class="s0">to Brown</span><span class="s1">,</span>
+        <span class="s5">&quot;Spezialisten&quot; </span><span class="s0">to DarkBrown</span><span class="s1">,</span>
+        <span class="s5">&quot;Weltraum&quot; </span><span class="s0">to Spacepurple</span><span class="s1">,</span>
+        <span class="s5">&quot;Blaulicht&quot; </span><span class="s0">to Orange</span><span class="s1">,</span>
+        <span class="s5">&quot;Anderes&quot; </span><span class="s0">to Lavender</span>
+    <span class="s1">)</span>
+    <span class="s2">val </span><span class="s0">colors </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">kategorienFarben</span><span class="s1">[</span><span class="s0">it</span><span class="s1">.</span><span class="s0">name</span><span class="s1">] </span><span class="s0">?: Color</span><span class="s1">.</span><span class="s0">LightGray </span><span class="s1">}</span>
+
+    <span class="s2">val </span><span class="s0">totalFavorit </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">favorit </span><span class="s1">}</span>
+    <span class="s2">val </span><span class="s0">totalMitgefahren </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">mitgefahren </span><span class="s1">}</span>
+    <span class="s2">val </span><span class="s0">totalAutonom </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">autonom </span><span class="s1">}</span>
+    <span class="s2">val </span><span class="s0">totalExperimentell </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">experimentell </span><span class="s1">}</span>
+    <span class="s2">val </span><span class="s0">totalHistorisch </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">sumOf </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">historisch </span><span class="s1">}</span>
+
+    <span class="s2">val </span><span class="s0">pFavorit </span><span class="s1">= </span><span class="s0">totalFavorit </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamtEintraege</span>
+    <span class="s2">val </span><span class="s0">pMitgefahren </span><span class="s1">= </span><span class="s0">totalMitgefahren </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamtEintraege</span>
+    <span class="s2">val </span><span class="s0">pAutonom </span><span class="s1">= </span><span class="s0">totalAutonom </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamtEintraege</span>
+    <span class="s2">val </span><span class="s0">pExperimentell </span><span class="s1">= </span><span class="s0">totalExperimentell </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamtEintraege</span>
+    <span class="s2">val </span><span class="s0">pHistorisch </span><span class="s1">= </span><span class="s0">totalHistorisch </span><span class="s1">* </span><span class="s4">100f </span><span class="s1">/ </span><span class="s0">gesamtEintraege</span>
+
+    <span class="s0">Column</span><span class="s1">(</span>
+        <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span>
+            <span class="s1">.</span><span class="s0">fillMaxWidth</span><span class="s1">()</span>
+            <span class="s1">.</span><span class="s0">background</span><span class="s1">(</span><span class="s0">Color</span><span class="s1">.</span><span class="s0">White</span><span class="s1">)</span>
+            <span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s4">16</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">),</span>
+        <span class="s0">horizontalAlignment </span><span class="s1">= </span><span class="s0">Alignment</span><span class="s1">.</span><span class="s0">CenterHorizontally</span>
+    <span class="s1">) {</span>
+        <span class="s0">Text</span><span class="s1">(</span><span class="s5">&quot;Statistik&quot;</span><span class="s1">, </span><span class="s0">fontWeight </span><span class="s1">= </span><span class="s0">FontWeight</span><span class="s1">.</span><span class="s0">Bold</span><span class="s1">, </span><span class="s0">fontSize </span><span class="s1">= </span><span class="s4">20</span><span class="s1">.</span><span class="s0">sp</span><span class="s1">)</span>
+        <span class="s0">Spacer</span><span class="s1">(</span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">height</span><span class="s1">(</span><span class="s4">16</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">))</span>
+        <span class="s0">DonutChart</span><span class="s1">(</span>
+            <span class="s0">data </span><span class="s1">= </span><span class="s0">statistik</span><span class="s1">.</span><span class="s0">map </span><span class="s1">{ </span><span class="s0">it</span><span class="s1">.</span><span class="s0">prozentGesamt </span><span class="s1">},</span>
+            <span class="s0">colors </span><span class="s1">= </span><span class="s0">colors</span><span class="s1">,</span>
+            <span class="s0">favoritProzent </span><span class="s1">= </span><span class="s0">pFavorit</span><span class="s1">,</span>
+            <span class="s0">mitgefahrenProzent </span><span class="s1">= </span><span class="s0">pMitgefahren</span><span class="s1">,</span>
+            <span class="s0">gesamtEintraege </span><span class="s1">= </span><span class="s0">gesamtEintraege</span><span class="s1">,</span>
+            <span class="s0">autonomProzent </span><span class="s1">= </span><span class="s0">pAutonom</span><span class="s1">,</span>
+            <span class="s0">experimentellProzent </span><span class="s1">= </span><span class="s0">pExperimentell</span><span class="s1">,</span>
+            <span class="s0">historischProzent </span><span class="s1">= </span><span class="s0">pHistorisch</span>
+        <span class="s1">)</span>
+        <span class="s0">Spacer</span><span class="s1">(</span><span class="s0">Modifier</span><span class="s1">.</span><span class="s0">height</span><span class="s1">(</span><span class="s4">16</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">))</span>
+        <span class="s0">statistik</span><span class="s1">.</span><span class="s0">forEach </span><span class="s1">{ </span><span class="s0">item </span><span class="s1">-&gt;</span>
+            <span class="s0">Column</span><span class="s1">(</span>
+                <span class="s0">modifier </span><span class="s1">= </span><span class="s0">Modifier</span>
+                    <span class="s1">.</span><span class="s0">fillMaxWidth</span><span class="s1">()</span>
+                    <span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s0">vertical </span><span class="s1">= </span><span class="s4">4</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+                    <span class="s1">.</span><span class="s0">background</span><span class="s1">(</span><span class="s0">Color</span><span class="s1">(</span><span class="s4">0x10FFFFFF</span><span class="s1">), </span><span class="s0">shape </span><span class="s1">= </span><span class="s0">RoundedCornerShape</span><span class="s1">(</span><span class="s4">6</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">))</span>
+                    <span class="s1">.</span><span class="s0">padding</span><span class="s1">(</span><span class="s4">8</span><span class="s1">.</span><span class="s0">dp</span><span class="s1">)</span>
+            <span class="s1">) {</span>
+                <span class="s0">Text</span><span class="s1">(</span><span class="s0">item</span><span class="s1">.</span><span class="s0">name</span><span class="s1">, </span><span class="s0">fontWeight </span><span class="s1">= </span><span class="s0">FontWeight</span><span class="s1">.</span><span class="s0">Bold</span><span class="s1">)</span>
+                <span class="s0">Text</span><span class="s1">(</span>
+                    <span class="s5">&quot;</span><span class="s2">${</span><span class="s0">item</span><span class="s1">.</span><span class="s0">anzahl</span><span class="s2">} </span><span class="s5">Einträge (</span><span class="s2">${</span>
+                        <span class="s0">String</span><span class="s1">.</span><span class="s0">format</span><span class="s1">(</span>
+                            <span class="s0">Locale</span><span class="s1">.</span><span class="s0">GERMANY</span><span class="s1">,</span>
+                            <span class="s5">&quot;%.1f&quot;</span><span class="s1">,</span>
+                            <span class="s0">item</span><span class="s1">.</span><span class="s0">prozentGesamt</span>
+                        <span class="s1">)</span>
+                    <span class="s2">}</span><span class="s5">%)&quot;</span>
+                <span class="s1">)</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+<span class="s1">}</span>
+
+
+</pre>
+</body>
+</html>

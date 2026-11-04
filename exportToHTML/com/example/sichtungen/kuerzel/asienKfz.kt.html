@@ -1,0 +1,453 @@
+<html>
+<head>
+<title>asienKfz.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+asienKfz.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">kuerzel</span>
+
+<span class="s0">val </span><span class="s1">rusKfz </span><span class="s2">= </span><span class="s1">mapOf</span><span class="s2">(</span>
+    <span class="s3">&quot;01&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Adygeja, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;02&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Baschkortostan, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;102&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Baschkortostan, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;702&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Baschkortostan, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;03&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Burjatien, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;04&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Altai, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;05&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Dagestan, Nordkaukasus&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;06&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Inguschetien, Nordkaukasus&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;07&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Kabardino‑Balkarien, Nordkaukasus&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;08&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Kalmückien, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;09&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Karatschai‑Tscherkessien, Nordkaukasus&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;10&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Karelien, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;11&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Komi, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;12&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Mari El, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;13&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Mordwinien, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;113&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Mordwinien, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;14&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Sacha (Jakutien), Ferner Osten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;15&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Nordossetien‑Alanien, Nordkaukasus&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;16&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Tatarstan, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;116&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Tatarstan, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;716&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Tatarstan, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;17&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Tuwa, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;18&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Udmurtien, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;19&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Chakassien, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;20&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Tschetschenien, Nordkaukasus&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;95&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Tschetschenien, Nordkaukasus&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;21&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Tschuwaschien, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;121&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Tschuwaschien, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;22&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Altai, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;122&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Altai, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;23&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Krasnodar, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;93&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Krasnodar, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;123&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Krasnodar, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;193&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Krasnodar, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;24&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Krasnojarsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;84&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Krasnojarsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;88&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Krasnojarsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;124&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Krasnojarsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;25&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Primorje, Ferner Osten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;125&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Primorje, Ferner Osten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;26&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Stawropol, Nordkaukasus&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;126&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Stawropol, Nordkaukasus&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;27&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Chabarowsk, Ferner Osten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;28&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Amur, Ferner Osten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;29&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Archangelsk, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;30&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Astrachan, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;31&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Belgorod, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;32&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Brjansk, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;33&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Wladimir, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;34&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Wolgograd, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;134&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Wolgograd, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;35&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Wologda, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;36&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Woronesch, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;136&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Woronesch, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;37&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Iwanowo, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;38&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Irkutsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;85&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Irkutsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;138&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Irkutsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;39&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Kaliningrad, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;91&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Kaliningrad, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;40&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Kaluga, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;41&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Kamtschatka, Ferner Osten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;82&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Kamtschatka, Ferner Osten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;42&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Kemerowo, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;142&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Kemerowo, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;43&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Kirow, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;44&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Kostroma, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;45&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Kurgan, Ural&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;46&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Kursk, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;47&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Leningrad, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;147&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Leningrad, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;48&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Lipezk, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;49&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Magadan, Ferner Osten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;50&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;90&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;150&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;190&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;750&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;790&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;51&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Murmansk, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;52&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Nischni Nowgorod, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;152&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Nischni Nowgorod, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;252&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Nischni Nowgorod, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;53&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Nowgorod, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;54&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Nowosibirsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;154&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Nowosibirsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;55&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Omsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;155&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Omsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;56&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Orenburg, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;156&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Orenburg, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;57&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Orjol, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;58&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Pensa, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;59&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Perm, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;81&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Perm, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;159&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Perm, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;60&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Pskow, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;61&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Rostow, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;161&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Rostow, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;761&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Rostow, Südrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;62&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Rjasan, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;63&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Samara, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;163&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Samara, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;763&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Samara, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;64&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Saratow, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;164&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Saratow, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;65&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Sachalin, Ferner Osten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;66&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Swerdlowsk, Ural&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;96&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Swerdlowsk, Ural&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;196&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Swerdlowsk, Ural&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;67&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Smolensk, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;68&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Tambow, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;69&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Twer, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;70&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Tomsk, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;71&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Tula, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;72&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Tjumen, Ural&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;172&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Tjumen, Ural&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;73&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Uljanowsk, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;173&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Uljanowsk, Wolga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;74&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Tscheljabinsk, Ural&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;174&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Tscheljabinsk, Ural&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;774&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Tscheljabinsk, Ural&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;75&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Transbaikalien, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;80&quot; </span><span class="s1">to </span><span class="s3">&quot;Region Transbaikalien, Sibirien&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;76&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Jaroslawl, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;77&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;97&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;99&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;177&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;197&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;199&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;777&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;797&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;799&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;977&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Moskau, Zentralrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;78&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Sankt Petersburg, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;98&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Sankt Petersburg, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;178&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Sankt Petersburg, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;198&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Sankt Petersburg, Nordwestrussland&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;79&quot; </span><span class="s1">to </span><span class="s3">&quot;Jüdische Autonome Oblast, Ferner Osten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;82&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Krim, Besetztes Gebiet der Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;92&quot; </span><span class="s1">to </span><span class="s3">&quot;Stadt Sewastopol, Besetztes Gebiet der Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;80&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Donezk, Besetztes Gebiet der Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;180&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Donezk, Besetztes Gebiet der Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;81&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Luhansk, Besetztes Gebiet der Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;181&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Luhansk, Besetztes Gebiet der Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;84&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Cherson, Besetztes Gebiet der Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;184&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Cherson, Besetztes Gebiet der Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;85&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Saporoschje, Besetztes Gebiet der Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;185&quot; </span><span class="s1">to </span><span class="s3">&quot;Oblast Saporoschje, Besetztes Gebiet der Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;94&quot; </span><span class="s1">to </span><span class="s3">&quot;Gebiete außerhalb der Russischen Föderation (Baikonur etc.)&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;001&quot; </span><span class="s1">to </span><span class="s3">&quot;Vereinigtes Königreich (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;002&quot; </span><span class="s1">to </span><span class="s3">&quot;Deutschland (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;003&quot; </span><span class="s1">to </span><span class="s3">&quot;Kanada (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;004&quot; </span><span class="s1">to </span><span class="s3">&quot;Vereinigte Staaten (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;005&quot; </span><span class="s1">to </span><span class="s3">&quot;Japan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;006&quot; </span><span class="s1">to </span><span class="s3">&quot;Spanien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;007&quot; </span><span class="s1">to </span><span class="s3">&quot;Frankreich (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;008&quot; </span><span class="s1">to </span><span class="s3">&quot;Belgien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;009&quot; </span><span class="s1">to </span><span class="s3">&quot;Griechenland (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;010&quot; </span><span class="s1">to </span><span class="s3">&quot;Dänemark (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;011&quot; </span><span class="s1">to </span><span class="s3">&quot;Italien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;012&quot; </span><span class="s1">to </span><span class="s3">&quot;Luxemburg (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;013&quot; </span><span class="s1">to </span><span class="s3">&quot;Niederlande (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;014&quot; </span><span class="s1">to </span><span class="s3">&quot;Norwegen (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;015&quot; </span><span class="s1">to </span><span class="s3">&quot;Türkei (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;016&quot; </span><span class="s1">to </span><span class="s3">&quot;Australien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;017&quot; </span><span class="s1">to </span><span class="s3">&quot;Österreich (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;018&quot; </span><span class="s1">to </span><span class="s3">&quot;Algerien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;019&quot; </span><span class="s1">to </span><span class="s3">&quot;Ägypten (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;020&quot; </span><span class="s1">to </span><span class="s3">&quot;Ruanda (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;021&quot; </span><span class="s1">to </span><span class="s3">&quot;Argentinien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;022&quot; </span><span class="s1">to </span><span class="s3">&quot;Afghanistan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;023&quot; </span><span class="s1">to </span><span class="s3">&quot;Myanmar (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;024&quot; </span><span class="s1">to </span><span class="s3">&quot;Bolivien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;025&quot; </span><span class="s1">to </span><span class="s3">&quot;Brasilien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;026&quot; </span><span class="s1">to </span><span class="s3">&quot;Burkina Faso (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;027&quot; </span><span class="s1">to </span><span class="s3">&quot;Ghana (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;028&quot; </span><span class="s1">to </span><span class="s3">&quot;Bangladesch (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;029&quot; </span><span class="s1">to </span><span class="s3">&quot;Guinea (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;030&quot; </span><span class="s1">to </span><span class="s3">&quot;Sambia (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;031&quot; </span><span class="s1">to </span><span class="s3">&quot;Peru (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;032&quot; </span><span class="s1">to </span><span class="s3">&quot;Indien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;033&quot; </span><span class="s1">to </span><span class="s3">&quot;Indonesien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;034&quot; </span><span class="s1">to </span><span class="s3">&quot;Jordanien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;035&quot; </span><span class="s1">to </span><span class="s3">&quot;Irak (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;036&quot; </span><span class="s1">to </span><span class="s3">&quot;Iran (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;037&quot; </span><span class="s1">to </span><span class="s3">&quot;Irland (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;038&quot; </span><span class="s1">to </span><span class="s3">&quot;Island (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;039&quot; </span><span class="s1">to </span><span class="s3">&quot;Kambodscha (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;040&quot; </span><span class="s1">to </span><span class="s3">&quot;Kenia (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;041&quot; </span><span class="s1">to </span><span class="s3">&quot;Zypern (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;042&quot; </span><span class="s1">to </span><span class="s3">&quot;Republik Kongo (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;043&quot; </span><span class="s1">to </span><span class="s3">&quot;Costa Rica (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;044&quot; </span><span class="s1">to </span><span class="s3">&quot;Kuwait (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;045&quot; </span><span class="s1">to </span><span class="s3">&quot;Laos (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;046&quot; </span><span class="s1">to </span><span class="s3">&quot;Liberia (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;047&quot; </span><span class="s1">to </span><span class="s3">&quot;Libanon (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;048&quot; </span><span class="s1">to </span><span class="s3">&quot;Libyen (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;049&quot; </span><span class="s1">to </span><span class="s3">&quot;Mali (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;050&quot; </span><span class="s1">to </span><span class="s3">&quot;Marokko (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;051&quot; </span><span class="s1">to </span><span class="s3">&quot;Mexiko (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;052&quot; </span><span class="s1">to </span><span class="s3">&quot;Nepal (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;053&quot; </span><span class="s1">to </span><span class="s3">&quot;Nigeria (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;054&quot; </span><span class="s1">to </span><span class="s3">&quot;Venezuela (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;055&quot; </span><span class="s1">to </span><span class="s3">&quot;Neuseeland (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;056&quot; </span><span class="s1">to </span><span class="s3">&quot;Pakistan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;057&quot; </span><span class="s1">to </span><span class="s3">&quot;Burkina Faso (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;058&quot; </span><span class="s1">to </span><span class="s3">&quot;Senegal (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;060&quot; </span><span class="s1">to </span><span class="s3">&quot;Somalia (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;061&quot; </span><span class="s1">to </span><span class="s3">&quot;Sudan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;062&quot; </span><span class="s1">to </span><span class="s3">&quot;Sierra Leone (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;063&quot; </span><span class="s1">to </span><span class="s3">&quot;Thailand (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;064&quot; </span><span class="s1">to </span><span class="s3">&quot;Tansania (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;065&quot; </span><span class="s1">to </span><span class="s3">&quot;Tunesien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;066&quot; </span><span class="s1">to </span><span class="s3">&quot;Uganda (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;067&quot; </span><span class="s1">to </span><span class="s3">&quot;Uruguay (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;068&quot; </span><span class="s1">to </span><span class="s3">&quot;Philippinen (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;069&quot; </span><span class="s1">to </span><span class="s3">&quot;Finnland (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;070&quot; </span><span class="s1">to </span><span class="s3">&quot;Sri Lanka (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;071&quot; </span><span class="s1">to </span><span class="s3">&quot;Tschad (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;072&quot; </span><span class="s1">to </span><span class="s3">&quot;Schweiz (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;073&quot; </span><span class="s1">to </span><span class="s3">&quot;Schweden (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;074&quot; </span><span class="s1">to </span><span class="s3">&quot;Ecuador (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;075&quot; </span><span class="s1">to </span><span class="s3">&quot;Äthiopien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;076&quot; </span><span class="s1">to </span><span class="s3">&quot;Angola (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;077&quot; </span><span class="s1">to </span><span class="s3">&quot;Demokratische Republik Kongo (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;078&quot; </span><span class="s1">to </span><span class="s3">&quot;Kolumbien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;079&quot; </span><span class="s1">to </span><span class="s3">&quot;Kamerun (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;080&quot; </span><span class="s1">to </span><span class="s3">&quot;Guinea-Bissau (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;081&quot; </span><span class="s1">to </span><span class="s3">&quot;Portugal (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;082&quot; </span><span class="s1">to </span><span class="s3">&quot;Bulgarien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;083&quot; </span><span class="s1">to </span><span class="s3">&quot;Ungarn (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;084&quot; </span><span class="s1">to </span><span class="s3">&quot;Vietnam (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;086&quot; </span><span class="s1">to </span><span class="s3">&quot;Polen (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;087&quot; </span><span class="s1">to </span><span class="s3">&quot;Nordkorea (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;088&quot; </span><span class="s1">to </span><span class="s3">&quot;Kuba (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;089&quot; </span><span class="s1">to </span><span class="s3">&quot;Mongolei (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;090&quot; </span><span class="s1">to </span><span class="s3">&quot;Volksrepublik China (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;091&quot; </span><span class="s1">to </span><span class="s3">&quot;Rumänien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;093&quot; </span><span class="s1">to </span><span class="s3">&quot;Serbien (ehem. Jugoslawien) (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;094&quot; </span><span class="s1">to </span><span class="s3">&quot;Benin (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;095&quot; </span><span class="s1">to </span><span class="s3">&quot;Gabun (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;096&quot; </span><span class="s1">to </span><span class="s3">&quot;Guyana (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;097&quot; </span><span class="s1">to </span><span class="s3">&quot;Mauretanien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;098&quot; </span><span class="s1">to </span><span class="s3">&quot;Madagaskar (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;099&quot; </span><span class="s1">to </span><span class="s3">&quot;Malaysia (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;100&quot; </span><span class="s1">to </span><span class="s3">&quot;Niger (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;101&quot; </span><span class="s1">to </span><span class="s3">&quot;Singapur (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;102&quot; </span><span class="s1">to </span><span class="s3">&quot;Togo (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;103&quot; </span><span class="s1">to </span><span class="s3">&quot;Zentralafrikanische Republik (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;104&quot; </span><span class="s1">to </span><span class="s3">&quot;Jamaika (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;105&quot; </span><span class="s1">to </span><span class="s3">&quot;Jemen (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;107&quot; </span><span class="s1">to </span><span class="s3">&quot;Palästina (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;108&quot; </span><span class="s1">to </span><span class="s3">&quot;Nicaragua (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;109&quot; </span><span class="s1">to </span><span class="s3">&quot;Mosambik (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;110&quot; </span><span class="s1">to </span><span class="s3">&quot;Äquatorialguinea (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;111&quot; </span><span class="s1">to </span><span class="s3">&quot;Malteserorden (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;112&quot; </span><span class="s1">to </span><span class="s3">&quot;Malta (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;113&quot; </span><span class="s1">to </span><span class="s3">&quot;Kap Verde (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;115&quot; </span><span class="s1">to </span><span class="s3">&quot;Sambia (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;116&quot; </span><span class="s1">to </span><span class="s3">&quot;Vereinigte Arabische Emirate (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;117&quot; </span><span class="s1">to </span><span class="s3">&quot;Elfenbeinküste (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;118&quot; </span><span class="s1">to </span><span class="s3">&quot;Namibia (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;120&quot; </span><span class="s1">to </span><span class="s3">&quot;Oman (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;121&quot; </span><span class="s1">to </span><span class="s3">&quot;Katar (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;124&quot; </span><span class="s1">to </span><span class="s3">&quot;Südkorea (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;125&quot; </span><span class="s1">to </span><span class="s3">&quot;Chile (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;126&quot; </span><span class="s1">to </span><span class="s3">&quot;Panama (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;127&quot; </span><span class="s1">to </span><span class="s3">&quot;Israel (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;128&quot; </span><span class="s1">to </span><span class="s3">&quot;Nordmazedonien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;129&quot; </span><span class="s1">to </span><span class="s3">&quot;Albanien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;131&quot; </span><span class="s1">to </span><span class="s3">&quot;Vatikanstadt (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;132&quot; </span><span class="s1">to </span><span class="s3">&quot;Litauen (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;133&quot; </span><span class="s1">to </span><span class="s3">&quot;Syrien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;134&quot; </span><span class="s1">to </span><span class="s3">&quot;Estland (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;135&quot; </span><span class="s1">to </span><span class="s3">&quot;Lettland (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;136&quot; </span><span class="s1">to </span><span class="s3">&quot;Bahrain (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;137&quot; </span><span class="s1">to </span><span class="s3">&quot;Südafrika (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;138&quot; </span><span class="s1">to </span><span class="s3">&quot;Armenien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;140&quot; </span><span class="s1">to </span><span class="s3">&quot;Saudi-Arabien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;141&quot; </span><span class="s1">to </span><span class="s3">&quot;Slowenien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;142&quot; </span><span class="s1">to </span><span class="s3">&quot;Usbekistan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;143&quot; </span><span class="s1">to </span><span class="s3">&quot;Kirgisistan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;144&quot; </span><span class="s1">to </span><span class="s3">&quot;Kroatien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;145&quot; </span><span class="s1">to </span><span class="s3">&quot;Aserbaidschan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;146&quot; </span><span class="s1">to </span><span class="s3">&quot;Ukraine (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;147&quot; </span><span class="s1">to </span><span class="s3">&quot;Moldau (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;148&quot; </span><span class="s1">to </span><span class="s3">&quot;Tschechien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;149&quot; </span><span class="s1">to </span><span class="s3">&quot;Slowakei (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;150&quot; </span><span class="s1">to </span><span class="s3">&quot;Belarus (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;151&quot; </span><span class="s1">to </span><span class="s3">&quot;Tadschikistan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;152&quot; </span><span class="s1">to </span><span class="s3">&quot;Turkmenistan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;153&quot; </span><span class="s1">to </span><span class="s3">&quot;Kasachstan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;154&quot; </span><span class="s1">to </span><span class="s3">&quot;Guatemala (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;155&quot; </span><span class="s1">to </span><span class="s3">&quot;Bosnien und Herzegowina (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;156&quot; </span><span class="s1">to </span><span class="s3">&quot;Eritrea (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;157&quot; </span><span class="s1">to </span><span class="s3">&quot;Paraguay (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;158&quot; </span><span class="s1">to </span><span class="s3">&quot;Georgien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;159&quot; </span><span class="s1">to </span><span class="s3">&quot;Brunei (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;160&quot; </span><span class="s1">to </span><span class="s3">&quot;Gambia (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;161&quot; </span><span class="s1">to </span><span class="s3">&quot;Vietnam (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;162&quot; </span><span class="s1">to </span><span class="s3">&quot;Mauritius (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;163&quot; </span><span class="s1">to </span><span class="s3">&quot;Dominikanische Republik (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;164&quot; </span><span class="s1">to </span><span class="s3">&quot;Montenegro (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;165&quot; </span><span class="s1">to </span><span class="s3">&quot;Südossetien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;166&quot; </span><span class="s1">to </span><span class="s3">&quot;Abchasien (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;167&quot; </span><span class="s1">to </span><span class="s3">&quot;Dschibuti (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;168&quot; </span><span class="s1">to </span><span class="s3">&quot;Südsudan (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;169&quot; </span><span class="s1">to </span><span class="s3">&quot;El Salvador (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;170&quot; </span><span class="s1">to </span><span class="s3">&quot;Grenada (Diplomatenkennzeichen)&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;499&quot; </span><span class="s1">to </span><span class="s3">&quot;Europäische Union&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;500&quot; </span><span class="s1">to </span><span class="s3">&quot;Europäische Bank für Wiederaufbau und Entwicklung&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;503&quot; </span><span class="s1">to </span><span class="s3">&quot;Arabische Liga&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;504&quot; </span><span class="s1">to </span><span class="s3">&quot;Internationale Bank für Wiederaufbau und Entwicklung&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;505&quot; </span><span class="s1">to </span><span class="s3">&quot;Internationaler Währungsfonds&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;506&quot; </span><span class="s1">to </span><span class="s3">&quot;Internationale Organisation für Migration&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;507&quot; </span><span class="s1">to </span><span class="s3">&quot;Internationale Föderation der Rotkreuz- und Rothalbmond-Gesellschaften&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;508&quot; </span><span class="s1">to </span><span class="s3">&quot;Internationales Komitee vom Roten Kreuz&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;509&quot; </span><span class="s1">to </span><span class="s3">&quot;International Finance Corporation&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;510&quot; </span><span class="s1">to </span><span class="s3">&quot;United Nations Industrial Development Organization&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;511&quot; </span><span class="s1">to </span><span class="s3">&quot;UNO&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;512&quot; </span><span class="s1">to </span><span class="s3">&quot;UNESCO&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;514&quot; </span><span class="s1">to </span><span class="s3">&quot;Internationale Bank für wirtschaftliche Zusammenarbeit&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;515&quot; </span><span class="s1">to </span><span class="s3">&quot;Internationale Investment Bank&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;516&quot; </span><span class="s1">to </span><span class="s3">&quot;Intersputnik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;517&quot; </span><span class="s1">to </span><span class="s3">&quot;Internationales Zentrum für wissenschaftliche und technische Information&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;518&quot; </span><span class="s1">to </span><span class="s3">&quot;Internationales Wissenschafts- und Technik-Zentrum&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;520&quot; </span><span class="s1">to </span><span class="s3">&quot;International Labour Organization&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;521&quot; </span><span class="s1">to </span><span class="s3">&quot;Interelektro&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;522&quot; </span><span class="s1">to </span><span class="s3">&quot;Gemeinschaft Unabhängiger Staaten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;523&quot; </span><span class="s1">to </span><span class="s3">&quot;Gemeinschaft Unabhängiger Staaten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;524&quot; </span><span class="s1">to </span><span class="s3">&quot;Europäische Weltraumorganisation&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;525&quot; </span><span class="s1">to </span><span class="s3">&quot;Eurasische Patentorganisation&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;527&quot; </span><span class="s1">to </span><span class="s3">&quot;Gemeinschaft Unabhängiger Staaten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;528&quot; </span><span class="s1">to </span><span class="s3">&quot;Interstate Bank&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;529&quot; </span><span class="s1">to </span><span class="s3">&quot;Eurasische Wirtschaftsgemeinschaft&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;530&quot; </span><span class="s1">to </span><span class="s3">&quot;Internationales Forschungsinstitut für Verwaltungsprobleme&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;531&quot; </span><span class="s1">to </span><span class="s3">&quot;Organisation des Vertrags über kollektive Sicherheit&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;532&quot; </span><span class="s1">to </span><span class="s3">&quot;Gemeinschaft Unabhängiger Staaten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;533&quot; </span><span class="s1">to </span><span class="s3">&quot;Gemeinschaft Unabhängiger Staaten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;534&quot; </span><span class="s1">to </span><span class="s3">&quot;Eurasische Entwicklungs-Bank&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;535&quot; </span><span class="s1">to </span><span class="s3">&quot;Gemeinschaft Unabhängiger Staaten&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;900&quot; </span><span class="s1">to </span><span class="s3">&quot;Honorarkonsul&quot;</span>
+<span class="s2">)</span>
+
+<span class="s0">val </span><span class="s1">trKfz </span><span class="s2">= </span><span class="s1">mapOf</span><span class="s2">(</span>
+    <span class="s3">&quot;01&quot; </span><span class="s1">to </span><span class="s3">&quot;Adana&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;02&quot; </span><span class="s1">to </span><span class="s3">&quot;Adıyaman&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;03&quot; </span><span class="s1">to </span><span class="s3">&quot;Afyonkarahisar&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;04&quot; </span><span class="s1">to </span><span class="s3">&quot;Ağrı&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;05&quot; </span><span class="s1">to </span><span class="s3">&quot;Amasya&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;06&quot; </span><span class="s1">to </span><span class="s3">&quot;Ankara&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;07&quot; </span><span class="s1">to </span><span class="s3">&quot;Antalya&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;08&quot; </span><span class="s1">to </span><span class="s3">&quot;Artvin&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;09&quot; </span><span class="s1">to </span><span class="s3">&quot;Aydın&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;10&quot; </span><span class="s1">to </span><span class="s3">&quot;Balıkesir&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;11&quot; </span><span class="s1">to </span><span class="s3">&quot;Bilecik&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;12&quot; </span><span class="s1">to </span><span class="s3">&quot;Bingöl&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;13&quot; </span><span class="s1">to </span><span class="s3">&quot;Bitlis&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;14&quot; </span><span class="s1">to </span><span class="s3">&quot;Bolu&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;15&quot; </span><span class="s1">to </span><span class="s3">&quot;Burdur&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;16&quot; </span><span class="s1">to </span><span class="s3">&quot;Bursa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;17&quot; </span><span class="s1">to </span><span class="s3">&quot;Çanakkale&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;18&quot; </span><span class="s1">to </span><span class="s3">&quot;Çankırı&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;19&quot; </span><span class="s1">to </span><span class="s3">&quot;Çorum&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;20&quot; </span><span class="s1">to </span><span class="s3">&quot;Denizli&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;21&quot; </span><span class="s1">to </span><span class="s3">&quot;Diyarbakır&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;22&quot; </span><span class="s1">to </span><span class="s3">&quot;Edirne&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;23&quot; </span><span class="s1">to </span><span class="s3">&quot;Elazığ&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;24&quot; </span><span class="s1">to </span><span class="s3">&quot;Erzincan&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;25&quot; </span><span class="s1">to </span><span class="s3">&quot;Erzurum&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;26&quot; </span><span class="s1">to </span><span class="s3">&quot;Eskişehir&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;27&quot; </span><span class="s1">to </span><span class="s3">&quot;Gaziantep&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;28&quot; </span><span class="s1">to </span><span class="s3">&quot;Giresun&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;29&quot; </span><span class="s1">to </span><span class="s3">&quot;Gümüşhane&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;30&quot; </span><span class="s1">to </span><span class="s3">&quot;Hakkari&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;31&quot; </span><span class="s1">to </span><span class="s3">&quot;Hatay&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;32&quot; </span><span class="s1">to </span><span class="s3">&quot;Isparta&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;33&quot; </span><span class="s1">to </span><span class="s3">&quot;Mersin&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;34&quot; </span><span class="s1">to </span><span class="s3">&quot;İstanbul&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;35&quot; </span><span class="s1">to </span><span class="s3">&quot;İzmir&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;36&quot; </span><span class="s1">to </span><span class="s3">&quot;Kars&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;37&quot; </span><span class="s1">to </span><span class="s3">&quot;Kastamonu&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;38&quot; </span><span class="s1">to </span><span class="s3">&quot;Kayseri&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;39&quot; </span><span class="s1">to </span><span class="s3">&quot;Kırklareli&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;40&quot; </span><span class="s1">to </span><span class="s3">&quot;Kırşehir&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;41&quot; </span><span class="s1">to </span><span class="s3">&quot;Kocaeli&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;42&quot; </span><span class="s1">to </span><span class="s3">&quot;Konya&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;43&quot; </span><span class="s1">to </span><span class="s3">&quot;Kütahya&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;44&quot; </span><span class="s1">to </span><span class="s3">&quot;Malatya&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;45&quot; </span><span class="s1">to </span><span class="s3">&quot;Manisa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;46&quot; </span><span class="s1">to </span><span class="s3">&quot;Kahramanmaraş&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;47&quot; </span><span class="s1">to </span><span class="s3">&quot;Mardin&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;48&quot; </span><span class="s1">to </span><span class="s3">&quot;Muğla&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;49&quot; </span><span class="s1">to </span><span class="s3">&quot;Muş&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;50&quot; </span><span class="s1">to </span><span class="s3">&quot;Nevşehir&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;51&quot; </span><span class="s1">to </span><span class="s3">&quot;Niğde&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;52&quot; </span><span class="s1">to </span><span class="s3">&quot;Ordu&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;53&quot; </span><span class="s1">to </span><span class="s3">&quot;Rize&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;54&quot; </span><span class="s1">to </span><span class="s3">&quot;Sakarya&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;55&quot; </span><span class="s1">to </span><span class="s3">&quot;Samsun&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;56&quot; </span><span class="s1">to </span><span class="s3">&quot;Siirt&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;57&quot; </span><span class="s1">to </span><span class="s3">&quot;Sinop&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;58&quot; </span><span class="s1">to </span><span class="s3">&quot;Sivas&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;59&quot; </span><span class="s1">to </span><span class="s3">&quot;Tekirdağ&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;60&quot; </span><span class="s1">to </span><span class="s3">&quot;Tokat&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;61&quot; </span><span class="s1">to </span><span class="s3">&quot;Trabzon&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;62&quot; </span><span class="s1">to </span><span class="s3">&quot;Tunceli&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;63&quot; </span><span class="s1">to </span><span class="s3">&quot;Şanlıurfa&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;64&quot; </span><span class="s1">to </span><span class="s3">&quot;Uşak&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;65&quot; </span><span class="s1">to </span><span class="s3">&quot;Van&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;66&quot; </span><span class="s1">to </span><span class="s3">&quot;Yozgat&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;67&quot; </span><span class="s1">to </span><span class="s3">&quot;Zonguldak&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;68&quot; </span><span class="s1">to </span><span class="s3">&quot;Aksaray&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;69&quot; </span><span class="s1">to </span><span class="s3">&quot;Bayburt&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;70&quot; </span><span class="s1">to </span><span class="s3">&quot;Karaman&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;71&quot; </span><span class="s1">to </span><span class="s3">&quot;Kırıkkale&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;72&quot; </span><span class="s1">to </span><span class="s3">&quot;Batman&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;73&quot; </span><span class="s1">to </span><span class="s3">&quot;Şırnak&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;74&quot; </span><span class="s1">to </span><span class="s3">&quot;Bartın&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;75&quot; </span><span class="s1">to </span><span class="s3">&quot;Ardahan&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;76&quot; </span><span class="s1">to </span><span class="s3">&quot;Iğdır&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;77&quot; </span><span class="s1">to </span><span class="s3">&quot;Yalova&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;78&quot; </span><span class="s1">to </span><span class="s3">&quot;Karabük&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;79&quot; </span><span class="s1">to </span><span class="s3">&quot;Kilis&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;80&quot; </span><span class="s1">to </span><span class="s3">&quot;Osmaniye&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;81&quot; </span><span class="s1">to </span><span class="s3">&quot;Düzce&quot;</span>
+<span class="s2">)</span>
+</pre>
+</body>
+</html>

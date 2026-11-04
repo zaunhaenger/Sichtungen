@@ -1,0 +1,140 @@
+<html>
+<head>
+<title>uic.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+uic.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">kuerzel</span>
+
+<span class="s0">val </span><span class="s1">uicBauart </span><span class="s2">= </span><span class="s1">mapOf</span><span class="s2">( </span><span class="s3">//https://de.wikipedia.org/wiki/Code_f%C3%BCr_das_Austauschverfahren</span>
+    <span class="s4">&quot;00&quot; </span><span class="s1">to </span><span class="s4">&quot;Fahrzeug ist ausgemustert&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;50&quot; </span><span class="s1">to </span><span class="s4">&quot;Allgemein Reisezugwagen für den Inlandsverkehr&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;51&quot; </span><span class="s1">to </span><span class="s4">&quot;Unklimatisierte Reisezugwagen, feste Spurweite&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;52&quot; </span><span class="s1">to </span><span class="s4">&quot;Unklimatisierte Reisezugwagen, umspurbar (1435/1520 mm)&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;54&quot; </span><span class="s1">to </span><span class="s4">&quot;Unklimatisierte Reisezugwagen, umspurbar (1435/1668 mm)&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;55&quot; </span><span class="s1">to </span><span class="s4">&quot;Private Reisezugwagen für den Inlandsverkehr&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;56&quot; </span><span class="s1">to </span><span class="s4">&quot;Unklimatisierte private Reisezugwagen, feste Spurweite&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;57&quot; </span><span class="s1">to </span><span class="s4">&quot;Allgemein Reisezugwagen für Bahnen der OSShD zugelassen&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;60&quot; </span><span class="s1">to </span><span class="s4">&quot;Bahndienstwagen der Reisezugwagenbauart (früher auch statt heute 70)&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;61&quot; </span><span class="s1">to </span><span class="s4">&quot;Klimatisierte Reisezugwagen, feste Spurweite&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;62&quot; </span><span class="s1">to </span><span class="s4">&quot;Klimatisierte Reisezugwagen, umspurbar (1435/1520 mm)&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;63&quot; </span><span class="s1">to </span><span class="s4">&quot;Bahndienstwagen der Reisezugbauart&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;64&quot; </span><span class="s1">to </span><span class="s4">&quot;Klimatisierte Reisezugwagen, umspurbar (1435/1668 mm)&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;65&quot; </span><span class="s1">to </span><span class="s4">&quot;Autotransportwagen der Güterwagenbauart&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;66&quot; </span><span class="s1">to </span><span class="s4">&quot;Klimatisierte private Reisezugwagen, umspurbar (1435/1668 mm)&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;70&quot; </span><span class="s1">to </span><span class="s4">&quot;Druckdichte und klimatisierte Reisezugwagen&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;71&quot; </span><span class="s1">to </span><span class="s4">&quot;Schlafwagen&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;73&quot; </span><span class="s1">to </span><span class="s4">&quot;Klimatisierte und druckertüchtigte Wagen, feste Spurweite&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;75&quot; </span><span class="s1">to </span><span class="s4">&quot;Reisezugwagen privater Einsteller&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;90&quot; </span><span class="s1">to </span><span class="s4">&quot;Sonstige, z. B. Dampflokomotive&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;91&quot; </span><span class="s1">to </span><span class="s4">&quot;Elektrische Lokomotive&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;92&quot; </span><span class="s1">to </span><span class="s4">&quot;Diesellokomotive&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;93&quot; </span><span class="s1">to </span><span class="s4">&quot;Elektrischer Triebzug (Hochgeschwindigkeitszug) [Triebwagen oder Beiwagen]&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;94&quot; </span><span class="s1">to </span><span class="s4">&quot;Elektrischer Triebzug (außer Hochgeschwindigkeitszug) [Triebwagen oder Beiwagen]&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;95&quot; </span><span class="s1">to </span><span class="s4">&quot;Dieseltriebzug [Triebwagen oder Beiwagen]&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;96&quot; </span><span class="s1">to </span><span class="s4">&quot;Spezieller Beiwagen&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;97&quot; </span><span class="s1">to </span><span class="s4">&quot;Elektrische Rangierlok&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;98&quot; </span><span class="s1">to </span><span class="s4">&quot;Dieselrangierlokomotive&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;99&quot; </span><span class="s1">to </span><span class="s4">&quot;Sonderfahrzeug, z. B. Bahndienstfahrzeuge&quot;</span><span class="s2">,</span>
+
+    <span class="s4">&quot;10&quot; </span><span class="s1">to </span><span class="s4">&quot;Werkswagen und Versuchswagen mit festgelegter Spurweite und Einzelradsätzen oder Drehgestellen&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;40&quot; </span><span class="s1">to </span><span class="s4">&quot;Bahneigene Dienstwagen mit festgelegter Spurweite und Einzelradsätzen&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;41&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die international durch Sondervereinbarungen einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;42&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die nicht international einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;43&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die international durch Sondervereinbarungen einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;44&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die nicht international einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;45&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die international durch Sondervereinbarungen einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;46&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die nicht international einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;80&quot; </span><span class="s1">to </span><span class="s4">&quot;Bahneigene Dienstwagen mit festgelegter Spurweite und Drehgestellen&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;81&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die international durch Sondervereinbarungen einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;82&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die nicht international einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;83&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die international durch Sondervereinbarungen einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;84&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die nicht international einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;85&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die international durch Sondervereinbarungen einsetzbar sind&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;86&quot; </span><span class="s1">to </span><span class="s4">&quot;Wagen mit variabler oder festgelegter Spurweite, die nicht international einsetzbar sind&quot;</span>
+
+<span class="s2">)</span>
+
+
+<span class="s0">val </span><span class="s1">uicLand </span><span class="s2">= </span><span class="s1">mapOf</span><span class="s2">(</span>
+    <span class="s4">&quot;10&quot; </span><span class="s1">to </span><span class="s4">&quot;Finnland&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;20&quot; </span><span class="s1">to </span><span class="s4">&quot;Russland&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;21&quot; </span><span class="s1">to </span><span class="s4">&quot;Belarus&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;22&quot; </span><span class="s1">to </span><span class="s4">&quot;Ukraine&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;23&quot; </span><span class="s1">to </span><span class="s4">&quot;Moldau&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;24&quot; </span><span class="s1">to </span><span class="s4">&quot;Litauen&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;25&quot; </span><span class="s1">to </span><span class="s4">&quot;Lettland&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;26&quot; </span><span class="s1">to </span><span class="s4">&quot;Estland&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;27&quot; </span><span class="s1">to </span><span class="s4">&quot;Kasachstan&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;28&quot; </span><span class="s1">to </span><span class="s4">&quot;Georgien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;29&quot; </span><span class="s1">to </span><span class="s4">&quot;Usbekistan&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;30&quot; </span><span class="s1">to </span><span class="s4">&quot;Nordkorea&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;31&quot; </span><span class="s1">to </span><span class="s4">&quot;Mongolei&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;32&quot; </span><span class="s1">to </span><span class="s4">&quot;Vietnam&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;33&quot; </span><span class="s1">to </span><span class="s4">&quot;China&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;40&quot; </span><span class="s1">to </span><span class="s4">&quot;Kuba&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;41&quot; </span><span class="s1">to </span><span class="s4">&quot;Albanien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;42&quot; </span><span class="s1">to </span><span class="s4">&quot;Japan&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;44&quot; </span><span class="s1">to </span><span class="s4">&quot;Bosnien und Herzegowina&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;49&quot; </span><span class="s1">to </span><span class="s4">&quot;Bosnien und Herzegowina&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;50&quot; </span><span class="s1">to </span><span class="s4">&quot;Bosnien und Herzegowina&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;51&quot; </span><span class="s1">to </span><span class="s4">&quot;Polen&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;52&quot; </span><span class="s1">to </span><span class="s4">&quot;Bulgarien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;53&quot; </span><span class="s1">to </span><span class="s4">&quot;Rumänien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;54&quot; </span><span class="s1">to </span><span class="s4">&quot;Tschechien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;55&quot; </span><span class="s1">to </span><span class="s4">&quot;Ungarn&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;56&quot; </span><span class="s1">to </span><span class="s4">&quot;Slowakei&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;57&quot; </span><span class="s1">to </span><span class="s4">&quot;Aserbaidschan&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;58&quot; </span><span class="s1">to </span><span class="s4">&quot;Armenien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;59&quot; </span><span class="s1">to </span><span class="s4">&quot;Kirgisistan&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;60&quot; </span><span class="s1">to </span><span class="s4">&quot;Irland&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;61&quot; </span><span class="s1">to </span><span class="s4">&quot;Südkorea&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;62&quot; </span><span class="s1">to </span><span class="s4">&quot;Montenegro&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;65&quot; </span><span class="s1">to </span><span class="s4">&quot;Nordmazedonien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;66&quot; </span><span class="s1">to </span><span class="s4">&quot;Tadschikistan&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;67&quot; </span><span class="s1">to </span><span class="s4">&quot;Turkmenistan&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;68&quot; </span><span class="s1">to </span><span class="s4">&quot;Afghanistan&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;70&quot; </span><span class="s1">to </span><span class="s4">&quot;Vereinigtes Königreich&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;71&quot; </span><span class="s1">to </span><span class="s4">&quot;Spanien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;72&quot; </span><span class="s1">to </span><span class="s4">&quot;Serbien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;73&quot; </span><span class="s1">to </span><span class="s4">&quot;Griechenland&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;74&quot; </span><span class="s1">to </span><span class="s4">&quot;Schweden&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;75&quot; </span><span class="s1">to </span><span class="s4">&quot;Türkei&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;76&quot; </span><span class="s1">to </span><span class="s4">&quot;Norwegen&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;78&quot; </span><span class="s1">to </span><span class="s4">&quot;Kroatien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;79&quot; </span><span class="s1">to </span><span class="s4">&quot;Slowenien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;80&quot; </span><span class="s1">to </span><span class="s4">&quot;Deutschland&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;81&quot; </span><span class="s1">to </span><span class="s4">&quot;Österreich&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;82&quot; </span><span class="s1">to </span><span class="s4">&quot;Luxemburg&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;83&quot; </span><span class="s1">to </span><span class="s4">&quot;Italien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;84&quot; </span><span class="s1">to </span><span class="s4">&quot;Niederlande&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;85&quot; </span><span class="s1">to </span><span class="s4">&quot;Schweiz&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;86&quot; </span><span class="s1">to </span><span class="s4">&quot;Dänemark&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;87&quot; </span><span class="s1">to </span><span class="s4">&quot;Frankreich&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;88&quot; </span><span class="s1">to </span><span class="s4">&quot;Belgien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;90&quot; </span><span class="s1">to </span><span class="s4">&quot;Ägypten&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;91&quot; </span><span class="s1">to </span><span class="s4">&quot;Tunesien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;92&quot; </span><span class="s1">to </span><span class="s4">&quot;Algerien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;93&quot; </span><span class="s1">to </span><span class="s4">&quot;Marokko&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;94&quot; </span><span class="s1">to </span><span class="s4">&quot;Portugal&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;95&quot; </span><span class="s1">to </span><span class="s4">&quot;Israel&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;96&quot; </span><span class="s1">to </span><span class="s4">&quot;Iran&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;97&quot; </span><span class="s1">to </span><span class="s4">&quot;Syrien&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;98&quot; </span><span class="s1">to </span><span class="s4">&quot;Libanon&quot;</span><span class="s2">,</span>
+    <span class="s4">&quot;99&quot; </span><span class="s1">to </span><span class="s4">&quot;Irak&quot;</span><span class="s2">,</span>
+<span class="s2">)</span>
+</pre>
+</body>
+</html>

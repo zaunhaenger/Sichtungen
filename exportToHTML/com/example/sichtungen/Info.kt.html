@@ -1,0 +1,382 @@
+<html>
+<head>
+<title>Info.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Info.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span>
+
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">background</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Column</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Spacer</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">fillMaxSize</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">fillMaxWidth</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">height</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">padding</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">lazy</span><span class="s2">.</span><span class="s1">LazyColumn</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">lazy</span><span class="s2">.</span><span class="s1">items</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">shape</span><span class="s2">.</span><span class="s1">RoundedCornerShape</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material</span><span class="s2">.</span><span class="s1">icons</span><span class="s2">.</span><span class="s1">Icons</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material</span><span class="s2">.</span><span class="s1">icons</span><span class="s2">.</span><span class="s1">automirrored</span><span class="s2">.</span><span class="s1">filled</span><span class="s2">.</span><span class="s1">ArrowBack</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material</span><span class="s2">.</span><span class="s1">icons</span><span class="s2">.</span><span class="s1">filled</span><span class="s2">.</span><span class="s1">Search</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Button</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">ExperimentalMaterial3Api</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Icon</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">IconButton</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">MaterialTheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">OutlinedTextField</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Scaffold</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Text</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">TopAppBar</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">TopAppBarDefaults</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">Composable</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">getValue</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">mutableStateOf</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">remember</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">setValue</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">Modifier</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">graphics</span><span class="s2">.</span><span class="s1">Color</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">dp</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">navigation</span><span class="s2">.</span><span class="s1">NavController</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">Gold</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">ClickableText</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">remember</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">platform</span><span class="s2">.</span><span class="s1">LocalUriHandler</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">AnnotatedString</span>
+
+<span class="s1">@OptIn</span><span class="s2">(</span><span class="s1">ExperimentalMaterial3Api::</span><span class="s0">class</span><span class="s2">)</span>
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">InfoScreen</span><span class="s2">(</span><span class="s1">navController: NavController</span><span class="s2">) {</span>
+    <span class="s1">Scaffold</span><span class="s2">(</span>
+        <span class="s1">topBar </span><span class="s2">= {</span>
+            <span class="s1">TopAppBar</span><span class="s2">(</span>
+                <span class="s1">title </span><span class="s2">= { </span><span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;Info&quot;</span><span class="s2">, </span><span class="s1">color </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span><span class="s2">) },</span>
+                <span class="s1">navigationIcon </span><span class="s2">= {</span>
+                    <span class="s1">IconButton</span><span class="s2">(</span><span class="s1">onClick </span><span class="s2">= { </span><span class="s1">navController</span><span class="s2">.</span><span class="s1">popBackStack</span><span class="s2">() }) {</span>
+                        <span class="s1">Icon</span><span class="s2">(</span>
+                            <span class="s1">Icons</span><span class="s2">.</span><span class="s1">AutoMirrored</span><span class="s2">.</span><span class="s1">Filled</span><span class="s2">.</span><span class="s1">ArrowBack</span><span class="s2">,</span>
+                            <span class="s1">contentDescription </span><span class="s2">= </span><span class="s3">&quot;Zurück&quot;</span><span class="s2">,</span>
+                            <span class="s1">tint </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span>
+                        <span class="s2">)</span>
+                    <span class="s2">}</span>
+                <span class="s2">},</span>
+                <span class="s1">colors </span><span class="s2">= </span><span class="s1">TopAppBarDefaults</span><span class="s2">.</span><span class="s1">topAppBarColors</span><span class="s2">(</span>
+                    <span class="s1">containerColor </span><span class="s2">= </span><span class="s1">Gold</span><span class="s2">,</span>
+                    <span class="s1">titleContentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span><span class="s2">,</span>
+                    <span class="s1">navigationIconContentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span>
+                <span class="s2">)</span>
+            <span class="s2">)</span>
+        <span class="s2">},</span>
+        <span class="s1">content </span><span class="s2">= { </span><span class="s1">innerPadding </span><span class="s2">-&gt;</span>
+            <span class="s1">LazyColumn</span><span class="s2">(</span>
+                <span class="s1">contentPadding </span><span class="s2">= </span><span class="s1">innerPadding</span><span class="s2">,</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                    <span class="s2">.</span><span class="s1">fillMaxSize</span><span class="s2">()</span>
+                    <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s4">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">) {</span>
+                <span class="s1">item </span><span class="s2">{</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;Über die App&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">titleLarge</span><span class="s2">)</span>
+                    <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                    <span class="s1">Text</span><span class="s2">(</span>
+                        <span class="s3">&quot;Diese App dient der Notierung von allem, was vom Menschen bewegt wird. Hergestellt in NI.&quot;</span><span class="s2">,</span>
+                        <span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span>
+                    <span class="s2">)</span>
+                    <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                    <span class="s1">Text</span><span class="s2">(</span>
+                        <span class="s3">&quot;Keine Gewährleistung auf Richtigkeit. Nutzung auf eigene Gefahr! Schützt eure Daten.&quot;</span><span class="s2">,</span>
+                        <span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span>
+                    <span class="s2">)</span>
+                    <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                    <span class="s1">Text</span><span class="s2">(</span>
+                        <span class="s3">&quot;© 2025 Zaunhänger&quot;</span><span class="s2">,</span>
+                        <span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">,</span>
+                        <span class="s1">color </span><span class="s2">= </span><span class="s1">Gold</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">item </span><span class="s2">{</span>
+                    <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s4">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;Kontakt&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">titleLarge</span><span class="s2">)</span>
+                    <span class="s0">val </span><span class="s1">uriHandler </span><span class="s2">= </span><span class="s1">LocalUriHandler</span><span class="s2">.</span><span class="s1">current</span>
+                    <span class="s1">ClickableText</span><span class="s2">(</span>
+                        <span class="s1">text </span><span class="s2">= </span><span class="s1">AnnotatedString</span><span class="s2">(</span><span class="s3">&quot;bauwagenkanal@web.de&quot;</span><span class="s2">),</span>
+                        <span class="s1">onClick </span><span class="s2">= {</span>
+                            <span class="s1">uriHandler</span><span class="s2">.</span><span class="s1">openUri</span><span class="s2">(</span><span class="s3">&quot;mailto:bauwagenkanal@web.de&quot;</span><span class="s2">)</span>
+                        <span class="s2">},</span>
+                        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">vertical </span><span class="s2">= </span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">),</span>
+                        <span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">color </span><span class="s2">= </span><span class="s1">Gold</span><span class="s2">)</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">item </span><span class="s2">{</span>
+                    <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s4">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;Funktionen und  Emojis&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">titleLarge</span><span class="s2">)</span>
+                    <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;Wische auf der Startseite nach rechts und du kommst zu den Notizen. &quot; </span><span class="s2">+</span>
+                            <span class="s3">&quot;Wische nach links und du kannst die Statistiken einsehen.&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">)</span>
+                    <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\uD83D\uDD25 </span><span class="s3">= Favorit&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">)</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;✅ = Mitgefahren&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">)</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\uD83E\uDD16 </span><span class="s3">= Autonomes Fahrzeug&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">)</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\uD83C\uDFA9 </span><span class="s3">= Historisches Fahrzeug&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">)</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\uD83D\uDCD0 </span><span class="s3">= Experimentell/Prototyp&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">)</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\uD83D\uDC85 </span><span class="s3">= Lackierung&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">)</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\uD83C\uDF10 </span><span class="s3">= Weblink&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">)</span>
+                    <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;❗</span><span class="s0">\uFE0F </span><span class="s3">= Vermerk&quot;</span><span class="s2">, </span><span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyLarge</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">item </span><span class="s2">{</span>
+                    <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s4">24</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                    <span class="s1">Button</span><span class="s2">(</span>
+                        <span class="s1">onClick </span><span class="s2">= { </span><span class="s1">navController</span><span class="s2">.</span><span class="s1">navigate</span><span class="s2">(</span><span class="s3">&quot;glossar&quot;</span><span class="s2">) },</span>
+                        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+                    <span class="s2">) {</span>
+                        <span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;Glossar&quot;</span><span class="s2">)</span>
+                    <span class="s2">}</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">)</span>
+<span class="s2">}</span>
+
+<span class="s1">@OptIn</span><span class="s2">(</span><span class="s1">ExperimentalMaterial3Api::</span><span class="s0">class</span><span class="s2">)</span>
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">GlossarScreen</span><span class="s2">(</span><span class="s1">navController: NavController</span><span class="s2">) {</span>
+    <span class="s0">var </span><span class="s1">searchQuery by remember </span><span class="s2">{ </span><span class="s1">mutableStateOf</span><span class="s2">(</span><span class="s3">&quot;&quot;</span><span class="s2">) }</span>
+
+    <span class="s0">val </span><span class="s1">filteredTerms </span><span class="s2">= </span><span class="s1">remember</span><span class="s2">(</span><span class="s1">searchQuery</span><span class="s2">) {</span>
+        <span class="s1">glossaryTerms</span><span class="s2">.</span><span class="s1">filter </span><span class="s2">{</span>
+            <span class="s1">it</span><span class="s2">.</span><span class="s1">title</span><span class="s2">.</span><span class="s1">contains</span><span class="s2">(</span><span class="s1">searchQuery</span><span class="s2">, </span><span class="s1">ignoreCase </span><span class="s2">= </span><span class="s0">true</span><span class="s2">) ||</span>
+                    <span class="s1">it</span><span class="s2">.</span><span class="s1">definition</span><span class="s2">.</span><span class="s1">contains</span><span class="s2">(</span><span class="s1">searchQuery</span><span class="s2">, </span><span class="s1">ignoreCase </span><span class="s2">= </span><span class="s0">true</span><span class="s2">)</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s1">Scaffold</span><span class="s2">(</span>
+        <span class="s1">topBar </span><span class="s2">= {</span>
+            <span class="s1">TopAppBar</span><span class="s2">(</span>
+                <span class="s1">title </span><span class="s2">= { </span><span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;Glossar&quot;</span><span class="s2">, </span><span class="s1">color </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span><span class="s2">) },</span>
+                <span class="s1">navigationIcon </span><span class="s2">= {</span>
+                    <span class="s1">IconButton</span><span class="s2">(</span><span class="s1">onClick </span><span class="s2">= { </span><span class="s1">navController</span><span class="s2">.</span><span class="s1">popBackStack</span><span class="s2">() }) {</span>
+                        <span class="s1">Icon</span><span class="s2">(</span>
+                            <span class="s1">Icons</span><span class="s2">.</span><span class="s1">AutoMirrored</span><span class="s2">.</span><span class="s1">Filled</span><span class="s2">.</span><span class="s1">ArrowBack</span><span class="s2">,</span>
+                            <span class="s1">contentDescription </span><span class="s2">= </span><span class="s3">&quot;Zurück&quot;</span><span class="s2">,</span>
+                            <span class="s1">tint </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span>
+                        <span class="s2">)</span>
+                    <span class="s2">}</span>
+                <span class="s2">},</span>
+                <span class="s1">colors </span><span class="s2">= </span><span class="s1">TopAppBarDefaults</span><span class="s2">.</span><span class="s1">topAppBarColors</span><span class="s2">(</span>
+                    <span class="s1">containerColor </span><span class="s2">= </span><span class="s1">Gold</span><span class="s2">,</span>
+                    <span class="s1">titleContentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span><span class="s2">,</span>
+                    <span class="s1">navigationIconContentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span>
+                <span class="s2">)</span>
+            <span class="s2">)</span>
+        <span class="s2">},</span>
+        <span class="s1">content </span><span class="s2">= { </span><span class="s1">innerPadding </span><span class="s2">-&gt;</span>
+            <span class="s1">LazyColumn</span><span class="s2">(</span>
+                <span class="s1">contentPadding </span><span class="s2">= </span><span class="s1">innerPadding</span><span class="s2">,</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                    <span class="s2">.</span><span class="s1">fillMaxSize</span><span class="s2">()</span>
+                    <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s4">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+            <span class="s2">) {</span>
+                <span class="s1">item </span><span class="s2">{</span>
+                    <span class="s1">OutlinedTextField</span><span class="s2">(</span>
+                        <span class="s1">value </span><span class="s2">= </span><span class="s1">searchQuery</span><span class="s2">,</span>
+                        <span class="s1">onValueChange </span><span class="s2">= { </span><span class="s1">searchQuery </span><span class="s2">= </span><span class="s1">it </span><span class="s2">},</span>
+                        <span class="s1">label </span><span class="s2">= { </span><span class="s1">Text</span><span class="s2">(</span><span class="s3">&quot;Begriff suchen&quot;</span><span class="s2">) },</span>
+                        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                            <span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+                            <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">Color</span><span class="s2">.</span><span class="s1">LightGray</span><span class="s2">, </span><span class="s1">shape </span><span class="s2">= </span><span class="s1">RoundedCornerShape</span><span class="s2">(</span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)),</span>
+                        <span class="s1">leadingIcon </span><span class="s2">= { </span><span class="s1">Icon</span><span class="s2">(</span><span class="s1">Icons</span><span class="s2">.</span><span class="s1">Default</span><span class="s2">.</span><span class="s1">Search</span><span class="s2">, </span><span class="s1">contentDescription </span><span class="s2">= </span><span class="s0">null</span><span class="s2">) },</span>
+                        <span class="s1">singleLine </span><span class="s2">= </span><span class="s0">true</span>
+                    <span class="s2">)</span>
+                    <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+                <span class="s2">}</span>
+
+                <span class="s1">items</span><span class="s2">(</span><span class="s1">filteredTerms</span><span class="s2">) { </span><span class="s1">term </span><span class="s2">-&gt;</span>
+                    <span class="s1">GlossaryItem</span><span class="s2">(</span><span class="s1">term</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">filteredTerms</span><span class="s2">.</span><span class="s1">isEmpty</span><span class="s2">()) {</span>
+                    <span class="s1">item </span><span class="s2">{</span>
+                        <span class="s1">Text</span><span class="s2">(</span>
+                            <span class="s3">&quot;Keine Begriffe gefunden.&quot;</span><span class="s2">,</span>
+                            <span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyMedium</span><span class="s2">,</span>
+                            <span class="s1">color </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Gray</span>
+                        <span class="s2">)</span>
+                    <span class="s2">}</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">)</span>
+<span class="s2">}</span>
+
+<span class="s1">data </span><span class="s0">class </span><span class="s1">GlossaryTerm</span><span class="s2">(</span><span class="s0">val </span><span class="s1">title: String</span><span class="s2">, </span><span class="s0">val </span><span class="s1">definition: String</span><span class="s2">)</span>
+
+<span class="s0">val </span><span class="s1">glossaryTerms </span><span class="s2">= </span><span class="s1">listOf</span><span class="s2">(</span>
+      <span class="s5">// Luftverkehr</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;IATA/ICAO&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;IATA- und ICAO-Codes kennzeichnen Flughäfen und Fluggesellschaften. Spotter nutzen sie, um Herkunft und Betreiber eines Flugzeugs zu identifizieren (z. B. HAJ = Hannover, DLH = Lufthansa als IATA-Codes).&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Luftfahrzeugkennzeichen&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Das amtliche Kennzeichen eines Flugzeugs, vergleichbar mit einem Autokennzeichen (z. B. D-ALXV). Es ist meist am Rumpf sichtbar und identifiziert das einzelne Luftfahrzeug eindeutig.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Callsign&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Das Funkrufzeichen eines Fluges, das Piloten im Funkverkehr nutzen (z. B. Lufthansa 666 = DLH666). Für Spotter wichtig, um Flugbewegungen über Funk oder Tracking-Apps zu verfolgen.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Flugnummer&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Öffentliche Nummer eines Fluges, bestehend aus Airline-Code und Nummer (z. B. LH780). Erlaubt Spottern die Zuordnung zu Flugplan, Route und Typ.&quot;</span>
+    <span class="s2">),</span>
+
+    <span class="s5">// Schiffe</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;IMO&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Die IMO-Nummer ist eine dauerhafte Identifikationsnummer für Schiffe. Sie bleibt auch bei Namens- oder Flaggenwechsel erhalten und ist oft am Rumpf sichtbar.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;ENI&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Die European Number of Identification (ENI) ist eine achtstellige Nummer zur Identifizierung eines Binnenschiffs. Die Nummer ist meist am Heck zu finden.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;HIN&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Die Hull Identification Number ist bei kleineren Wasserfahrzeugen (z. B. Sportboote) relevant. Sie ist meist am Heck zu finden und erlaubt die Identifikation des Bootes.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;MMSI&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Die Maritime Mobile Service Identity ist eine eindeutige neunstellige Nummer für Funkgeräte an Bord von Schiffen. Spotter finden sie auf AIS-Trackingdiensten wie MarineTraffic.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;LoLo-Schiff&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein LoLo-Schiff (Lift-on/Lift-off) lädt Container mit bordeigenen oder Hafenderricks – z. B. klassische Containerschiffe ohne RoRo-Rampen.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;RoRo-Schiff&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein RoRo-Schiff (Roll-on/Roll-off) hat Rampen, über die Fahrzeuge direkt aufs Schiff fahren können. Häufig bei Autotransportern oder Fährschiffen im Einsatz.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;ConRo-Schiff&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein ConRo-Schiff vereint die Funktionen eines RoRo- und eines Containerschiffs. Es kann sowohl Container laden (Con) als auch Fahrzeuge (Ro).&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;RoPax-Schiff&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein RoPax-Schiff (Roll-on/Roll-off Passenger) ist ein Fährschiff, das sowohl Fahrzeuge als auch Passagiere transportieren kann – typische Beispiele sind Ostseefähren.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Gütermotorschiff&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein Gütermotorschiff (GMS) ist ein Binnenschiff mit eigenem Antrieb, das für den Transport von Massengut, Containern oder Stückgut auf Flüssen und Kanälen eingesetzt wird.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Schubverband&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein Schubverband besteht aus einem Schubboot und aus einem oder mehreren motorlosen Leichtern. Sie sind auf Flüssen anzutreffen.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Kabinenfahrgastschiff&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein Kabinenfahrgastschiff ist ein Binnenschiff für den Passagierverkehr mit geschlossener, wettergeschützter Kabine – oft auf Flüssen oder Seen eingesetzt.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Seiner&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein Seiner ist ein Fischereifahrzeug, das mit Ringwaden fischt. Es umkreist Fischschwärme mit einem Netz, das dann von unten zugezogen wird – verbreitet in Hochseefischerei.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Trawler&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein Trawler ist ein Fischereifahrzeug, das mit Schleppnetzen arbeitet. Diese Netze werden hinter dem Schiff durch das Wasser gezogen – typisch für industrielle Fischerei.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Proa&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Eine Proa ist ein asymmetrisches Segelboot mit einem Ausleger auf einer Seite. Sie stammt aus dem pazifischen Raum und ist für ihre hohe Geschwindigkeit bekannt.&quot;</span>
+    <span class="s2">),</span>
+
+    <span class="s5">// Eisenbahn</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;UIC&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Die UIC-Nummer ist eine europaweit standardisierte Fahrzeugnummer bei Schienenfahrzeugen. Sie erlaubt Spottern, genaue Infos zu Typ, Eigentümer und Zulassung abzulesen.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Fahrzeughalterkennzeichnung&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Die Fahrzeughalterkennzeichnung (Vehicle Keeper Marking, VKM) ist ein international standardisiertes Kürzel, das den Halter eines Schienenfahrzeugs angibt. Sie steht meist neben der UIC-Nummer und ist ein wichtiges Erkennungsmerkmal für Eigentümer oder Betreiber.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Zugnummer&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Die Zugnummer wird verwendet, um Zugfahrten, die planmäßig an einem Tag stattfinden, zu unterscheiden.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Hilfszug&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein Hilfszug ist ein speziell ausgerüsteter Zug für den Notfalleinsatz bei Unfällen oder Entgleisungen im Bahnverkehr.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;RIC&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Das Regolamento Internazionale delle Carrozze (RIC) ist ein Abkommen europäischer Bahnen über den grenzüberschreitenden Einsatz von Reisezugwagen. RIC-Codes zeigen, ob ein Wagen internationalen Vorschriften entspricht.&quot;</span>
+    <span class="s2">),</span>
+
+    <span class="s5">// Stadtverkehr</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Leitschienenbahn&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Eine Leitschienenbahn ist ein durch eine mittig im Fahrweg angebrachte Führungsschiene gelenkter Triebwagen. Heutzuztage verkehren sie meist auf Gummireifen.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Translor&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein Translor ist eine Art Straßenbahn mit einer mittleren, ungefähr ebenerdigen Führungsschiene und Gummireifen.&quot;</span>
+    <span class="s2">),</span>
+
+    <span class="s5">// Straße</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Fahrzeug-Identifizierungsnummer&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Die Fahrzeug-Identifizierungsnummer (FIN) ist 17 Stellen lang und einmalig. Im Spotting kann sie bei Sonderfahrzeugen oder Serienvergleichen relevant sein, ist aber selten offen sichtbar.&quot;</span>
+    <span class="s2">),</span>
+
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;TIR&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;TIR steht für </span><span class="s0">\&quot;</span><span class="s3">Transports Internationaux Routiers</span><span class="s0">\&quot; </span><span class="s3">– ein Abkommen zur Zollvereinfachung im internationalen Straßengüterverkehr. Oft auf Lkw zu sehen.&quot;</span>
+    <span class="s2">),</span>
+
+    <span class="s5">// Spezialisten</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Utility Task Vehicle&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein Utility Task Vehicle (UTV) ist ein geländegängiges Nutzfahrzeug mit zwei oder mehr Sitzen nebeneinander, meist mit Ladefläche.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;All-Terrain Vehicle&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein All-Terrain Vehicle (ATV) ist ein geländetaugliches Fahrzeug für eine Person, auch als Quad bekannt.&quot;</span>
+    <span class="s2">),</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;SxS&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;SxS (Side-by-Side) bezeichnet kleine, meist geländegängige Fahrzeuge mit zwei Sitzen nebeneinander, oft als Freizeit- oder Nutzfahrzeuge verwendet.&quot;</span>
+    <span class="s2">),</span>
+
+    <span class="s5">// Blaulicht</span>
+    <span class="s1">GlossaryTerm</span><span class="s2">(</span>
+        <span class="s3">&quot;Rüstwagen&quot;</span><span class="s2">,</span>
+        <span class="s3">&quot;Ein Rüstwagen (RW) ist ein Einsatzfahrzeug der Feuerwehr, das mit technischem Gerät für Hilfeleistungen wie Unfallrettung ausgestattet ist.&quot;</span>
+    <span class="s2">),</span>
+<span class="s2">)</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">GlossaryItem</span><span class="s2">(</span><span class="s1">term: GlossaryTerm</span><span class="s2">) {</span>
+    <span class="s1">Column</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">vertical </span><span class="s2">= </span><span class="s4">8</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)) {</span>
+        <span class="s1">Text</span><span class="s2">(</span>
+            <span class="s1">term</span><span class="s2">.</span><span class="s1">title</span><span class="s2">,</span>
+            <span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">titleMedium</span><span class="s2">,</span>
+            <span class="s1">color </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF8B7500</span><span class="s2">)</span>
+        <span class="s2">)</span>
+        <span class="s1">Text</span><span class="s2">(</span><span class="s1">term</span><span class="s2">.</span><span class="s1">definition</span><span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

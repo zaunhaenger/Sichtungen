@@ -1,0 +1,143 @@
+<html>
+<head>
+<title>schiffkz.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+.ln { color: #4b5059; font-weight: normal; font-style: normal; }
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+schiffkz.kt</font>
+</center></td></tr></table>
+<pre><a name="l1"><span class="ln">1    </span></a><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">kuerzel</span>
+<a name="l2"><span class="ln">2    </span></a>
+<a name="l3"><span class="ln">3    </span></a><span class="s0">val </span><span class="s1">dBoot </span><span class="s2">= </span><span class="s1">mapOf</span><span class="s2">(</span>
+<a name="l4"><span class="ln">4    </span></a>    <span class="s3">&quot;AB&quot; </span><span class="s1">to </span><span class="s3">&quot;Aschaffenburg&quot;</span><span class="s2">,</span>
+<a name="l5"><span class="ln">5    </span></a>    <span class="s3">&quot;B&quot; </span><span class="s1">to </span><span class="s3">&quot;Berlin&quot;</span><span class="s2">,</span>
+<a name="l6"><span class="ln">6    </span></a>    <span class="s3">&quot;MZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Bingen&quot;</span><span class="s2">,</span>
+<a name="l7"><span class="ln">7    </span></a>    <span class="s3">&quot;BRB&quot; </span><span class="s1">to </span><span class="s3">&quot;Brandenburg&quot;</span><span class="s2">,</span>
+<a name="l8"><span class="ln">8    </span></a>    <span class="s3">&quot;BS&quot; </span><span class="s1">to </span><span class="s3">&quot;Braunschweig&quot;</span><span class="s2">,</span>
+<a name="l9"><span class="ln">9    </span></a>    <span class="s3">&quot;HB&quot; </span><span class="s1">to </span><span class="s3">&quot;Bremen&quot;</span><span class="s2">,</span>
+<a name="l10"><span class="ln">10   </span></a>    <span class="s3">&quot;HBH&quot; </span><span class="s1">to </span><span class="s3">&quot;Bremerhaven&quot;</span><span class="s2">,</span>
+<a name="l11"><span class="ln">11   </span></a>    <span class="s3">&quot;HEI&quot; </span><span class="s1">to </span><span class="s3">&quot;Brunsbüttel&quot;</span><span class="s2">,</span>
+<a name="l12"><span class="ln">12   </span></a>    <span class="s3">&quot;CUX&quot; </span><span class="s1">to </span><span class="s3">&quot;Cuxhaven&quot;</span><span class="s2">,</span>
+<a name="l13"><span class="ln">13   </span></a>    <span class="s3">&quot;DD&quot; </span><span class="s1">to </span><span class="s3">&quot;Dresden&quot;</span><span class="s2">,</span>
+<a name="l14"><span class="ln">14   </span></a>    <span class="s3">&quot;DU&quot; </span><span class="s1">to </span><span class="s3">&quot;Duisburg-Meiderich&quot;</span><span class="s2">,</span>
+<a name="l15"><span class="ln">15   </span></a>    <span class="s3">&quot;DUR&quot; </span><span class="s1">to </span><span class="s3">&quot;Duisburg-Rhein&quot;</span><span class="s2">,</span>
+<a name="l16"><span class="ln">16   </span></a>    <span class="s3">&quot;BAR&quot; </span><span class="s1">to </span><span class="s3">&quot;Eberswalde&quot;</span><span class="s2">,</span>
+<a name="l17"><span class="ln">17   </span></a>    <span class="s3">&quot;EMD&quot; </span><span class="s1">to </span><span class="s3">&quot;Emden&quot;</span><span class="s2">,</span>
+<a name="l18"><span class="ln">18   </span></a>    <span class="s3">&quot;FR&quot; </span><span class="s1">to </span><span class="s3">&quot;Freiburg&quot;</span><span class="s2">,</span>
+<a name="l19"><span class="ln">19   </span></a>    <span class="s3">&quot;HH&quot; </span><span class="s1">to </span><span class="s3">&quot;Hamburg&quot;</span><span class="s2">,</span>
+<a name="l20"><span class="ln">20   </span></a>    <span class="s3">&quot;GÖ&quot; </span><span class="s1">to </span><span class="s3">&quot;Hann.-Münden&quot;</span><span class="s2">,</span>
+<a name="l21"><span class="ln">21   </span></a>    <span class="s3">&quot;HD&quot; </span><span class="s1">to </span><span class="s3">&quot;Heidelberg&quot;</span><span class="s2">,</span>
+<a name="l22"><span class="ln">22   </span></a>    <span class="s3">&quot;KI&quot; </span><span class="s1">to </span><span class="s3">&quot;Kiel-Holtenau&quot;</span><span class="s2">,</span>
+<a name="l23"><span class="ln">23   </span></a>    <span class="s3">&quot;KO&quot; </span><span class="s1">to </span><span class="s3">&quot;Koblenz&quot;</span><span class="s2">,</span>
+<a name="l24"><span class="ln">24   </span></a>    <span class="s3">&quot;K&quot; </span><span class="s1">to </span><span class="s3">&quot;Köln&quot;</span><span class="s2">,</span>
+<a name="l25"><span class="ln">25   </span></a>    <span class="s3">&quot;RZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Lauenburg&quot;</span><span class="s2">,</span>
+<a name="l26"><span class="ln">26   </span></a>    <span class="s3">&quot;HL&quot; </span><span class="s1">to </span><span class="s3">&quot;Lübeck&quot;</span><span class="s2">,</span>
+<a name="l27"><span class="ln">27   </span></a>    <span class="s3">&quot;MD&quot; </span><span class="s1">to </span><span class="s3">&quot;Magdeburg&quot;</span><span class="s2">,</span>
+<a name="l28"><span class="ln">28   </span></a>    <span class="s3">&quot;MA&quot; </span><span class="s1">to </span><span class="s3">&quot;Mannheim&quot;</span><span class="s2">,</span>
+<a name="l29"><span class="ln">29   </span></a>    <span class="s3">&quot;EL&quot; </span><span class="s1">to </span><span class="s3">&quot;Meppen&quot;</span><span class="s2">,</span>
+<a name="l30"><span class="ln">30   </span></a>    <span class="s3">&quot;MI&quot; </span><span class="s1">to </span><span class="s3">&quot;Minden&quot;</span><span class="s2">,</span>
+<a name="l31"><span class="ln">31   </span></a>    <span class="s3">&quot;N&quot; </span><span class="s1">to </span><span class="s3">&quot;Nürnberg&quot;</span><span class="s2">,</span>
+<a name="l32"><span class="ln">32   </span></a>    <span class="s3">&quot;R&quot; </span><span class="s1">to </span><span class="s3">&quot;Regensburg&quot;</span><span class="s2">,</span>
+<a name="l33"><span class="ln">33   </span></a>    <span class="s3">&quot;ST&quot; </span><span class="s1">to </span><span class="s3">&quot;Rheine&quot;</span><span class="s2">,</span>
+<a name="l34"><span class="ln">34   </span></a>    <span class="s3">&quot;SB&quot; </span><span class="s1">to </span><span class="s3">&quot;Saarbrücken&quot;</span><span class="s2">,</span>
+<a name="l35"><span class="ln">35   </span></a>    <span class="s3">&quot;SW&quot; </span><span class="s1">to </span><span class="s3">&quot;Schweinfurt&quot;</span><span class="s2">,</span>
+<a name="l36"><span class="ln">36   </span></a>    <span class="s3">&quot;HST&quot; </span><span class="s1">to </span><span class="s3">&quot;Stralsund&quot;</span><span class="s2">,</span>
+<a name="l37"><span class="ln">37   </span></a>    <span class="s3">&quot;S&quot; </span><span class="s1">to </span><span class="s3">&quot;Stuttgart&quot;</span><span class="s2">,</span>
+<a name="l38"><span class="ln">38   </span></a>    <span class="s3">&quot;NF&quot; </span><span class="s1">to </span><span class="s3">&quot;Tönning&quot;</span><span class="s2">,</span>
+<a name="l39"><span class="ln">39   </span></a>    <span class="s3">&quot;TR&quot; </span><span class="s1">to </span><span class="s3">&quot;Trier&quot;</span><span class="s2">,</span>
+<a name="l40"><span class="ln">40   </span></a>    <span class="s3">&quot;UE&quot; </span><span class="s1">to </span><span class="s3">&quot;Uelzen&quot;</span><span class="s2">,</span>
+<a name="l41"><span class="ln">41   </span></a>    <span class="s3">&quot;VER&quot; </span><span class="s1">to </span><span class="s3">&quot;Verden&quot;</span><span class="s2">,</span>
+<a name="l42"><span class="ln">42   </span></a>    <span class="s3">&quot;WHV&quot; </span><span class="s1">to </span><span class="s3">&quot;Wilhelmshaven&quot;</span>
+<a name="l43"><span class="ln">43   </span></a><span class="s2">)</span>
+<a name="l44"><span class="ln">44   </span></a><span class="s4">// https://de.wikipedia.org/wiki/Schiffskennzeichen</span>
+<a name="l45"><span class="ln">45   </span></a>
+<a name="l46"><span class="ln">46   </span></a><span class="s0">val </span><span class="s1">hrBoot </span><span class="s2">= </span><span class="s1">mapOf</span><span class="s2">(</span>
+<a name="l47"><span class="ln">47   </span></a>    <span class="s3">&quot;BA&quot; </span><span class="s1">to </span><span class="s3">&quot;Bakar&quot;</span><span class="s2">,</span>
+<a name="l48"><span class="ln">48   </span></a>    <span class="s3">&quot;BS&quot; </span><span class="s1">to </span><span class="s3">&quot;Baška&quot;</span><span class="s2">,</span>
+<a name="l49"><span class="ln">49   </span></a>    <span class="s3">&quot;BG&quot; </span><span class="s1">to </span><span class="s3">&quot;Biograd na Moru&quot;</span><span class="s2">,</span>
+<a name="l50"><span class="ln">50   </span></a>    <span class="s3">&quot;BO&quot; </span><span class="s1">to </span><span class="s3">&quot;Bol&quot;</span><span class="s2">,</span>
+<a name="l51"><span class="ln">51   </span></a>    <span class="s3">&quot;BZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Božava&quot;</span><span class="s2">,</span>
+<a name="l52"><span class="ln">52   </span></a>    <span class="s3">&quot;CT&quot; </span><span class="s1">to </span><span class="s3">&quot;Cavtat&quot;</span><span class="s2">,</span>
+<a name="l53"><span class="ln">53   </span></a>    <span class="s3">&quot;CS&quot; </span><span class="s1">to </span><span class="s3">&quot;Cres&quot;</span><span class="s2">,</span>
+<a name="l54"><span class="ln">54   </span></a>    <span class="s3">&quot;CK&quot; </span><span class="s1">to </span><span class="s3">&quot;Crikvenica&quot;</span><span class="s2">,</span>
+<a name="l55"><span class="ln">55   </span></a>    <span class="s3">&quot;DB&quot; </span><span class="s1">to </span><span class="s3">&quot;Dubrovnik&quot;</span><span class="s2">,</span>
+<a name="l56"><span class="ln">56   </span></a>    <span class="s3">&quot;HV&quot; </span><span class="s1">to </span><span class="s3">&quot;Hvar&quot;</span><span class="s2">,</span>
+<a name="l57"><span class="ln">57   </span></a>    <span class="s3">&quot;IT&quot; </span><span class="s1">to </span><span class="s3">&quot;Ist&quot;</span><span class="s2">,</span>
+<a name="l58"><span class="ln">58   </span></a>    <span class="s3">&quot;JB&quot; </span><span class="s1">to </span><span class="s3">&quot;Jablanac&quot;</span><span class="s2">,</span>
+<a name="l59"><span class="ln">59   </span></a>    <span class="s3">&quot;JL&quot; </span><span class="s1">to </span><span class="s3">&quot;Jelsa&quot;</span><span class="s2">,</span>
+<a name="l60"><span class="ln">60   </span></a>    <span class="s3">&quot;KB&quot; </span><span class="s1">to </span><span class="s3">&quot;Karlobag&quot;</span><span class="s2">,</span>
+<a name="l61"><span class="ln">61   </span></a>    <span class="s3">&quot;KZ&quot; </span><span class="s1">to </span><span class="s3">&quot;Komiža&quot;</span><span class="s2">,</span>
+<a name="l62"><span class="ln">62   </span></a>    <span class="s3">&quot;KO&quot; </span><span class="s1">to </span><span class="s3">&quot;Korčula&quot;</span><span class="s2">,</span>
+<a name="l63"><span class="ln">63   </span></a>    <span class="s3">&quot;KR&quot; </span><span class="s1">to </span><span class="s3">&quot;Kraljevica&quot;</span><span class="s2">,</span>
+<a name="l64"><span class="ln">64   </span></a>    <span class="s3">&quot;KK&quot; </span><span class="s1">to </span><span class="s3">&quot;Krk&quot;</span><span class="s2">,</span>
+<a name="l65"><span class="ln">65   </span></a>    <span class="s3">&quot;ML&quot; </span><span class="s1">to </span><span class="s3">&quot;Mali Lošinj&quot;</span><span class="s2">,</span>
+<a name="l66"><span class="ln">66   </span></a>    <span class="s3">&quot;MK&quot; </span><span class="s1">to </span><span class="s3">&quot;Malinska&quot;</span><span class="s2">,</span>
+<a name="l67"><span class="ln">67   </span></a>    <span class="s3">&quot;MA&quot; </span><span class="s1">to </span><span class="s3">&quot;Makarska&quot;</span><span class="s2">,</span>
+<a name="l68"><span class="ln">68   </span></a>    <span class="s3">&quot;MC&quot; </span><span class="s1">to </span><span class="s3">&quot;Maslenica&quot;</span><span class="s2">,</span>
+<a name="l69"><span class="ln">69   </span></a>    <span class="s3">&quot;MT&quot; </span><span class="s1">to </span><span class="s3">&quot;Metković&quot;</span><span class="s2">,</span>
+<a name="l70"><span class="ln">70   </span></a>    <span class="s3">&quot;MN&quot; </span><span class="s1">to </span><span class="s3">&quot;Milna&quot;</span><span class="s2">,</span>
+<a name="l71"><span class="ln">71   </span></a>    <span class="s3">&quot;MD&quot; </span><span class="s1">to </span><span class="s3">&quot;Mošćenička Draga&quot;</span><span class="s2">,</span>
+<a name="l72"><span class="ln">72   </span></a>    <span class="s3">&quot;MU&quot; </span><span class="s1">to </span><span class="s3">&quot;Murter&quot;</span><span class="s2">,</span>
+<a name="l73"><span class="ln">73   </span></a>    <span class="s3">&quot;NV&quot; </span><span class="s1">to </span><span class="s3">&quot;Novalja&quot;</span><span class="s2">,</span>
+<a name="l74"><span class="ln">74   </span></a>    <span class="s3">&quot;NO&quot; </span><span class="s1">to </span><span class="s3">&quot;Novi Vinodolski&quot;</span><span class="s2">,</span>
+<a name="l75"><span class="ln">75   </span></a>    <span class="s3">&quot;NG&quot; </span><span class="s1">to </span><span class="s3">&quot;Novigrad (Dalmatien)&quot;</span><span class="s2">,</span>
+<a name="l76"><span class="ln">76   </span></a>    <span class="s3">&quot;ND&quot; </span><span class="s1">to </span><span class="s3">&quot;Novigrad (Istrien)&quot;</span><span class="s2">,</span>
+<a name="l77"><span class="ln">77   </span></a>    <span class="s3">&quot;OS&quot; </span><span class="s1">to </span><span class="s3">&quot;Omiš&quot;</span><span class="s2">,</span>
+<a name="l78"><span class="ln">78   </span></a>    <span class="s3">&quot;OM&quot; </span><span class="s1">to </span><span class="s3">&quot;Omišalj&quot;</span><span class="s2">,</span>
+<a name="l79"><span class="ln">79   </span></a>    <span class="s3">&quot;OP&quot; </span><span class="s1">to </span><span class="s3">&quot;Opatija&quot;</span><span class="s2">,</span>
+<a name="l80"><span class="ln">80   </span></a>    <span class="s3">&quot;PG&quot; </span><span class="s1">to </span><span class="s3">&quot;Pag&quot;</span><span class="s2">,</span>
+<a name="l81"><span class="ln">81   </span></a>    <span class="s3">&quot;PL&quot; </span><span class="s1">to </span><span class="s3">&quot;Ploče&quot;</span><span class="s2">,</span>
+<a name="l82"><span class="ln">82   </span></a>    <span class="s3">&quot;PO&quot; </span><span class="s1">to </span><span class="s3">&quot;Poreč&quot;</span><span class="s2">,</span>
+<a name="l83"><span class="ln">83   </span></a>    <span class="s3">&quot;PR&quot; </span><span class="s1">to </span><span class="s3">&quot;Preko&quot;</span><span class="s2">,</span>
+<a name="l84"><span class="ln">84   </span></a>    <span class="s3">&quot;PS&quot; </span><span class="s1">to </span><span class="s3">&quot;Primošten&quot;</span><span class="s2">,</span>
+<a name="l85"><span class="ln">85   </span></a>    <span class="s3">&quot;PU&quot; </span><span class="s1">to </span><span class="s3">&quot;Pula&quot;</span><span class="s2">,</span>
+<a name="l86"><span class="ln">86   </span></a>    <span class="s3">&quot;PN&quot; </span><span class="s1">to </span><span class="s3">&quot;Punat&quot;</span><span class="s2">,</span>
+<a name="l87"><span class="ln">87   </span></a>    <span class="s3">&quot;RB&quot; </span><span class="s1">to </span><span class="s3">&quot;Rab&quot;</span><span class="s2">,</span>
+<a name="l88"><span class="ln">88   </span></a>    <span class="s3">&quot;RC&quot; </span><span class="s1">to </span><span class="s3">&quot;Rabac&quot;</span><span class="s2">,</span>
+<a name="l89"><span class="ln">89   </span></a>    <span class="s3">&quot;RS&quot; </span><span class="s1">to </span><span class="s3">&quot;Raša-Trget&quot;</span><span class="s2">,</span>
+<a name="l90"><span class="ln">90   </span></a>    <span class="s3">&quot;RK&quot; </span><span class="s1">to </span><span class="s3">&quot;Rijeka&quot;</span><span class="s2">,</span>
+<a name="l91"><span class="ln">91   </span></a>    <span class="s3">&quot;RO&quot; </span><span class="s1">to </span><span class="s3">&quot;Rogač&quot;</span><span class="s2">,</span>
+<a name="l92"><span class="ln">92   </span></a>    <span class="s3">&quot;RG&quot; </span><span class="s1">to </span><span class="s3">&quot;Rogoznica&quot;</span><span class="s2">,</span>
+<a name="l93"><span class="ln">93   </span></a>    <span class="s3">&quot;RV&quot; </span><span class="s1">to </span><span class="s3">&quot;Rovinj&quot;</span><span class="s2">,</span>
+<a name="l94"><span class="ln">94   </span></a>    <span class="s3">&quot;SA&quot; </span><span class="s1">to </span><span class="s3">&quot;Sali&quot;</span><span class="s2">,</span>
+<a name="l95"><span class="ln">95   </span></a>    <span class="s3">&quot;SE&quot; </span><span class="s1">to </span><span class="s3">&quot;Senj&quot;</span><span class="s2">,</span>
+<a name="l96"><span class="ln">96   </span></a>    <span class="s3">&quot;SL&quot; </span><span class="s1">to </span><span class="s3">&quot;Silba&quot;</span><span class="s2">,</span>
+<a name="l97"><span class="ln">97   </span></a>    <span class="s3">&quot;SO&quot; </span><span class="s1">to </span><span class="s3">&quot;Slano&quot;</span><span class="s2">,</span>
+<a name="l98"><span class="ln">98   </span></a>    <span class="s3">&quot;SR&quot; </span><span class="s1">to </span><span class="s3">&quot;Sobra&quot;</span><span class="s2">,</span>
+<a name="l99"><span class="ln">99   </span></a>    <span class="s3">&quot;ST&quot; </span><span class="s1">to </span><span class="s3">&quot;Split&quot;</span><span class="s2">,</span>
+<a name="l100"><span class="ln">100  </span></a>    <span class="s3">&quot;SG&quot; </span><span class="s1">to </span><span class="s3">&quot;Stari Grad (Hvar)&quot;</span><span class="s2">,</span>
+<a name="l101"><span class="ln">101  </span></a>    <span class="s3">&quot;SD&quot; </span><span class="s1">to </span><span class="s3">&quot;Starigrad-Paklenica&quot;</span><span class="s2">,</span>
+<a name="l102"><span class="ln">102  </span></a>    <span class="s3">&quot;SN&quot; </span><span class="s1">to </span><span class="s3">&quot;Ston&quot;</span><span class="s2">,</span>
+<a name="l103"><span class="ln">103  </span></a>    <span class="s3">&quot;SC&quot; </span><span class="s1">to </span><span class="s3">&quot;Sućuraj&quot;</span><span class="s2">,</span>
+<a name="l104"><span class="ln">104  </span></a>    <span class="s3">&quot;SM&quot; </span><span class="s1">to </span><span class="s3">&quot;Sumartin&quot;</span><span class="s2">,</span>
+<a name="l105"><span class="ln">105  </span></a>    <span class="s3">&quot;SU&quot; </span><span class="s1">to </span><span class="s3">&quot;Supetar&quot;</span><span class="s2">,</span>
+<a name="l106"><span class="ln">106  </span></a>    <span class="s3">&quot;SS&quot; </span><span class="s1">to </span><span class="s3">&quot;Susak&quot;</span><span class="s2">,</span>
+<a name="l107"><span class="ln">107  </span></a>    <span class="s3">&quot;SJ&quot; </span><span class="s1">to </span><span class="s3">&quot;Sveti Juraj&quot;</span><span class="s2">,</span>
+<a name="l108"><span class="ln">108  </span></a>    <span class="s3">&quot;SB&quot; </span><span class="s1">to </span><span class="s3">&quot;Šibenik&quot;</span><span class="s2">,</span>
+<a name="l109"><span class="ln">109  </span></a>    <span class="s3">&quot;ŠL&quot; </span><span class="s1">to </span><span class="s3">&quot;Šilo&quot;</span><span class="s2">,</span>
+<a name="l110"><span class="ln">110  </span></a>    <span class="s3">&quot;SL&quot; </span><span class="s1">to </span><span class="s3">&quot;Šilo&quot;</span><span class="s2">,</span>
+<a name="l111"><span class="ln">111  </span></a>    <span class="s3">&quot;TI&quot; </span><span class="s1">to </span><span class="s3">&quot;Tisno&quot;</span><span class="s2">,</span>
+<a name="l112"><span class="ln">112  </span></a>    <span class="s3">&quot;TG&quot; </span><span class="s1">to </span><span class="s3">&quot;Trogir&quot;</span><span class="s2">,</span>
+<a name="l113"><span class="ln">113  </span></a>    <span class="s3">&quot;TP&quot; </span><span class="s1">to </span><span class="s3">&quot;Trapanj&quot;</span><span class="s2">,</span>
+<a name="l114"><span class="ln">114  </span></a>    <span class="s3">&quot;TT&quot; </span><span class="s1">to </span><span class="s3">&quot;Trstenik (Split)&quot;</span><span class="s2">,</span>
+<a name="l115"><span class="ln">115  </span></a>    <span class="s3">&quot;UB&quot; </span><span class="s1">to </span><span class="s3">&quot;Ubli-Lastovo&quot;</span><span class="s2">,</span>
+<a name="l116"><span class="ln">116  </span></a>    <span class="s3">&quot;UM&quot; </span><span class="s1">to </span><span class="s3">&quot;Umag&quot;</span><span class="s2">,</span>
+<a name="l117"><span class="ln">117  </span></a>    <span class="s3">&quot;VL&quot; </span><span class="s1">to </span><span class="s3">&quot;Vela Luka&quot;</span><span class="s2">,</span>
+<a name="l118"><span class="ln">118  </span></a>    <span class="s3">&quot;VS&quot; </span><span class="s1">to </span><span class="s3">&quot;Vis&quot;</span><span class="s2">,</span>
+<a name="l119"><span class="ln">119  </span></a>    <span class="s3">&quot;VD&quot; </span><span class="s1">to </span><span class="s3">&quot;Vodice&quot;</span><span class="s2">,</span>
+<a name="l120"><span class="ln">120  </span></a>    <span class="s3">&quot;ZD&quot; </span><span class="s1">to </span><span class="s3">&quot;Zadar&quot;</span>
+<a name="l121"><span class="ln">121  </span></a><span class="s2">)</span>
+<a name="l122"><span class="ln">122  </span></a></pre>
+</body>
+</html>

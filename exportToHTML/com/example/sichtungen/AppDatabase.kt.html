@@ -1,0 +1,81 @@
+<html>
+<head>
+<title>AppDatabase.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+AppDatabase.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span>
+
+<span class="s1">import android</span><span class="s2">.</span><span class="s1">content</span><span class="s2">.</span><span class="s1">Context</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.</span><span class="s1">Database</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.</span><span class="s1">RoomDatabase</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.</span><span class="s1">TypeConverters</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">utils</span><span class="s2">.</span><span class="s1">DatabaseProvider</span>
+
+<span class="s1">@Database</span><span class="s2">(</span>
+    <span class="s1">entities </span><span class="s2">= [</span>
+        <span class="s1">Luftverkehr::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Drehfluegler::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Eisenbahn::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Gueterzuege::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Arbeitszuege::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Schiffe::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Frachtschiffe::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Arbeitsschiffe::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Stadtverkehr::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Strasse::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Busse::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Lkw::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Spezialisten::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Blaulicht::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Weltraum::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">Anderes::</span><span class="s0">class</span><span class="s2">,</span>
+        <span class="s1">CounterDaten::</span><span class="s0">class</span>
+    <span class="s2">],</span>
+    <span class="s1">version </span><span class="s2">= </span><span class="s3">4</span><span class="s2">,</span>
+    <span class="s1">exportSchema </span><span class="s2">= </span><span class="s0">false</span>
+<span class="s2">)</span>
+<span class="s1">@TypeConverters</span><span class="s2">(</span><span class="s1">Converters::</span><span class="s0">class</span><span class="s2">)</span>
+<span class="s1">abstract </span><span class="s0">class </span><span class="s1">AppDatabase : RoomDatabase</span><span class="s2">() {</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">luftverkehrDao</span><span class="s2">()</span><span class="s1">: LuftverkehrDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">drehflueglerDao</span><span class="s2">()</span><span class="s1">: DrehflueglerDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">eisenbahnDao</span><span class="s2">()</span><span class="s1">: EisenbahnDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">gueterzuegeDao</span><span class="s2">()</span><span class="s1">: GueterzuegeDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">arbeitszuegeDao</span><span class="s2">()</span><span class="s1">: ArbeitszuegeDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">schiffeDao</span><span class="s2">()</span><span class="s1">: SchiffeDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">frachtschiffeDao</span><span class="s2">()</span><span class="s1">: FrachtschiffeDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">arbeitsschiffeDao</span><span class="s2">()</span><span class="s1">: ArbeitsschiffeDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">stadtverkehrDao</span><span class="s2">()</span><span class="s1">: StadtverkehrDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">strasseDao</span><span class="s2">()</span><span class="s1">: StrasseDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">busseDao</span><span class="s2">()</span><span class="s1">: BusseDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">lkwDao</span><span class="s2">()</span><span class="s1">: LkwDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">spezialistenDao</span><span class="s2">()</span><span class="s1">: SpezialistenDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">blaulichtDao</span><span class="s2">()</span><span class="s1">: BlaulichtDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">weltraumDao</span><span class="s2">()</span><span class="s1">: WeltraumDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">anderesDao</span><span class="s2">()</span><span class="s1">: AnderesDao</span>
+    <span class="s1">abstract </span><span class="s0">fun </span><span class="s1">counterDao</span><span class="s2">()</span><span class="s1">: CounterDao</span>
+
+    <span class="s1">companion </span><span class="s0">object </span><span class="s2">{</span>
+        <span class="s0">fun </span><span class="s1">getInstance</span><span class="s2">(</span><span class="s1">context: Context</span><span class="s2">)</span><span class="s1">: AppDatabase </span><span class="s2">{</span>
+            <span class="s0">return </span><span class="s1">DatabaseProvider</span><span class="s2">.</span><span class="s1">getInstance</span><span class="s2">(</span><span class="s1">context</span><span class="s2">)</span>
+        <span class="s2">}</span>
+
+        <span class="s0">fun </span><span class="s1">closeInstance</span><span class="s2">() {</span>
+            <span class="s1">DatabaseProvider</span><span class="s2">.</span><span class="s1">closeInstance</span><span class="s2">()</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

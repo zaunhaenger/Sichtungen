@@ -1,0 +1,73 @@
+<html>
+<head>
+<title>zeigKategorien.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.ln { color: #4b5059; font-weight: normal; font-style: normal; }
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+zeigKategorien.kt</font>
+</center></td></tr></table>
+<pre><a name="l1"><span class="ln">1    </span></a><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span>
+<a name="l2"><span class="ln">2    </span></a>
+<a name="l3"><span class="ln">3    </span></a><span class="s1">import android</span><span class="s2">.</span><span class="s1">content</span><span class="s2">.</span><span class="s1">Context</span>
+<a name="l4"><span class="ln">4    </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Column</span>
+<a name="l5"><span class="ln">5    </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Spacer</span>
+<a name="l6"><span class="ln">6    </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">height</span>
+<a name="l7"><span class="ln">7    </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">ButtonColors</span>
+<a name="l8"><span class="ln">8    </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">Composable</span>
+<a name="l9"><span class="ln">9    </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">Modifier</span>
+<a name="l10"><span class="ln">10   </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">dp</span>
+<a name="l11"><span class="ln">11   </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">datastore</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">DataStore</span>
+<a name="l12"><span class="ln">12   </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">datastore</span><span class="s2">.</span><span class="s1">preferences</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">booleanPreferencesKey</span>
+<a name="l13"><span class="ln">13   </span></a><span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">coroutines</span><span class="s2">.</span><span class="s1">flow</span><span class="s2">.</span><span class="s1">first</span>
+<a name="l14"><span class="ln">14   </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">datastore</span><span class="s2">.</span><span class="s1">preferences</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">Preferences</span>
+<a name="l15"><span class="ln">15   </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">datastore</span><span class="s2">.</span><span class="s1">preferences</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">edit</span>
+<a name="l16"><span class="ln">16   </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">datastore</span><span class="s2">.</span><span class="s1">preferences</span><span class="s2">.</span><span class="s1">preferencesDataStore</span>
+<a name="l17"><span class="ln">17   </span></a><span class="s1">import androidx</span><span class="s2">.</span><span class="s1">navigation</span><span class="s2">.</span><span class="s1">NavController</span>
+<a name="l18"><span class="ln">18   </span></a>
+<a name="l19"><span class="ln">19   </span></a><span class="s0">val </span><span class="s1">allCategories </span><span class="s2">= </span><span class="s1">listOf</span><span class="s2">(</span>
+<a name="l20"><span class="ln">20   </span></a>    <span class="s3">&quot;Starrflügler&quot;</span><span class="s2">,</span>
+<a name="l21"><span class="ln">21   </span></a>    <span class="s3">&quot;Drehflügler&quot;</span><span class="s2">,</span>
+<a name="l22"><span class="ln">22   </span></a>    <span class="s3">&quot;Personenschiffe&quot;</span><span class="s2">,</span>
+<a name="l23"><span class="ln">23   </span></a>    <span class="s3">&quot;Frachtschiffe&quot;</span><span class="s2">,</span>
+<a name="l24"><span class="ln">24   </span></a>    <span class="s3">&quot;Arbeitsschiffe&quot;</span><span class="s2">,</span>
+<a name="l25"><span class="ln">25   </span></a>    <span class="s3">&quot;Eisenbahn&quot;</span><span class="s2">,</span>
+<a name="l26"><span class="ln">26   </span></a>    <span class="s3">&quot;Güterzüge&quot;</span><span class="s2">,</span>
+<a name="l27"><span class="ln">27   </span></a>    <span class="s3">&quot;Arbeitszüge&quot;</span><span class="s2">,</span>
+<a name="l28"><span class="ln">28   </span></a>    <span class="s3">&quot;Städtischer SPNV&quot;</span><span class="s2">,</span>
+<a name="l29"><span class="ln">29   </span></a>    <span class="s3">&quot;Individual&quot;</span><span class="s2">,</span>
+<a name="l30"><span class="ln">30   </span></a>    <span class="s3">&quot;Busse&quot;</span><span class="s2">,</span>
+<a name="l31"><span class="ln">31   </span></a>    <span class="s3">&quot;Lkw&quot;</span><span class="s2">,</span>
+<a name="l32"><span class="ln">32   </span></a>    <span class="s3">&quot;Spezialisten&quot;</span><span class="s2">,</span>
+<a name="l33"><span class="ln">33   </span></a>    <span class="s3">&quot;Blaulicht&quot;</span><span class="s2">,</span>
+<a name="l34"><span class="ln">34   </span></a>    <span class="s3">&quot;Weltraum&quot;</span><span class="s2">,</span>
+<a name="l35"><span class="ln">35   </span></a>    <span class="s3">&quot;Anderes&quot;</span>
+<a name="l36"><span class="ln">36   </span></a><span class="s2">)</span>
+<a name="l37"><span class="ln">37   </span></a>
+<a name="l38"><span class="ln">38   </span></a><span class="s0">val </span><span class="s1">CATEGORY_KEY_PREFIX </span><span class="s2">= </span><span class="s3">&quot;category_visible_&quot;</span>
+<a name="l39"><span class="ln">39   </span></a>
+<a name="l40"><span class="ln">40   </span></a><span class="s0">val </span><span class="s1">Context</span><span class="s2">.</span><span class="s1">dataStore: DataStore</span><span class="s2">&lt;</span><span class="s1">Preferences</span><span class="s2">&gt; </span><span class="s1">by preferencesDataStore</span><span class="s2">(</span><span class="s1">name </span><span class="s2">= </span><span class="s3">&quot;category_prefs&quot;</span><span class="s2">)</span>
+<a name="l41"><span class="ln">41   </span></a>
+<a name="l42"><span class="ln">42   </span></a><span class="s1">suspend </span><span class="s0">fun </span><span class="s1">saveCategoryVisibility</span><span class="s2">(</span><span class="s1">context: Context</span><span class="s2">, </span><span class="s1">category: String</span><span class="s2">, </span><span class="s1">visible: Boolean</span><span class="s2">) {</span>
+<a name="l43"><span class="ln">43   </span></a>    <span class="s1">context</span><span class="s2">.</span><span class="s1">dataStore</span><span class="s2">.</span><span class="s1">edit </span><span class="s2">{ </span><span class="s1">prefs </span><span class="s2">-&gt;</span>
+<a name="l44"><span class="ln">44   </span></a>        <span class="s1">prefs</span><span class="s2">[</span><span class="s1">booleanPreferencesKey</span><span class="s2">(</span><span class="s1">CATEGORY_KEY_PREFIX </span><span class="s2">+ </span><span class="s1">category</span><span class="s2">)] = </span><span class="s1">visible</span>
+<a name="l45"><span class="ln">45   </span></a>    <span class="s2">}</span>
+<a name="l46"><span class="ln">46   </span></a><span class="s2">}</span>
+<a name="l47"><span class="ln">47   </span></a>
+<a name="l48"><span class="ln">48   </span></a><span class="s1">suspend </span><span class="s0">fun </span><span class="s1">loadCategoryVisibility</span><span class="s2">(</span><span class="s1">context: Context</span><span class="s2">)</span><span class="s1">: Map</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">, </span><span class="s1">Boolean</span><span class="s2">&gt; {</span>
+<a name="l49"><span class="ln">49   </span></a>    <span class="s0">val </span><span class="s1">prefs </span><span class="s2">= </span><span class="s1">context</span><span class="s2">.</span><span class="s1">dataStore</span><span class="s2">.</span><span class="s1">data</span><span class="s2">.</span><span class="s1">first</span><span class="s2">()</span>
+<a name="l50"><span class="ln">50   </span></a>    <span class="s0">return </span><span class="s1">allCategories</span><span class="s2">.</span><span class="s1">associateWith </span><span class="s2">{ </span><span class="s1">category </span><span class="s2">-&gt;</span>
+<a name="l51"><span class="ln">51   </span></a>        <span class="s1">prefs</span><span class="s2">[</span><span class="s1">booleanPreferencesKey</span><span class="s2">(</span><span class="s1">CATEGORY_KEY_PREFIX </span><span class="s2">+ </span><span class="s1">category</span><span class="s2">)] </span><span class="s1">?: </span><span class="s0">true</span>
+<a name="l52"><span class="ln">52   </span></a>    <span class="s2">}</span>
+<a name="l53"><span class="ln">53   </span></a><span class="s2">}</span></pre>
+</body>
+</html>

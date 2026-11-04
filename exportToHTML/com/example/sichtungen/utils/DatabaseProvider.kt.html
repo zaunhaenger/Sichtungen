@@ -1,0 +1,47 @@
+<html>
+<head>
+<title>DatabaseProvider.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+DatabaseProvider.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">utils</span>
+
+<span class="s1">import android</span><span class="s2">.</span><span class="s1">content</span><span class="s2">.</span><span class="s1">Context</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.</span><span class="s1">Room</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">AppDatabase</span>
+
+<span class="s0">object </span><span class="s1">DatabaseProvider </span><span class="s2">{</span>
+    <span class="s1">@Volatile</span>
+    <span class="s1">private </span><span class="s0">var </span><span class="s1">database: AppDatabase? </span><span class="s2">= </span><span class="s0">null</span>
+
+    <span class="s0">fun </span><span class="s1">getInstance</span><span class="s2">(</span><span class="s1">context: Context</span><span class="s2">)</span><span class="s1">: AppDatabase </span><span class="s2">{</span>
+        <span class="s0">return </span><span class="s1">database ?: synchronized</span><span class="s2">(</span><span class="s0">this</span><span class="s2">) {</span>
+            <span class="s1">database ?: Room</span><span class="s2">.</span><span class="s1">databaseBuilder</span><span class="s2">(</span>
+                <span class="s1">context</span><span class="s2">.</span><span class="s1">applicationContext</span><span class="s2">,</span>
+                <span class="s1">AppDatabase::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">,</span>
+                <span class="s3">&quot;sichtungen-db&quot;</span>
+            <span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">build</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">also </span><span class="s2">{ </span><span class="s1">database </span><span class="s2">= </span><span class="s1">it </span><span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">fun </span><span class="s1">closeInstance</span><span class="s2">() {</span>
+        <span class="s1">database?</span><span class="s2">.</span><span class="s1">close</span><span class="s2">()</span>
+        <span class="s1">database </span><span class="s2">= </span><span class="s0">null</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

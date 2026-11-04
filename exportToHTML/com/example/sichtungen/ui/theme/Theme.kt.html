@@ -1,0 +1,107 @@
+<html>
+<head>
+<title>Theme.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Theme.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span>
+
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">ColorScheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Typography</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">lightColorScheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">MaterialTheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">Composable</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">graphics</span><span class="s2">.</span><span class="s1">Color</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">font</span><span class="s2">.</span><span class="s1">FontFamily</span>
+
+<span class="s3">// Farbdefinitionen</span>
+<span class="s0">val </span><span class="s1">DarkGray </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF212121</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">White </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFFFFFFF</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">LightGray </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFD3D3D3</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">Gold </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF8B7500</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">Black </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF000000</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">Violet </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF7D008B</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">Blue </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF00768B</span><span class="s2">)</span>
+
+<span class="s0">val </span><span class="s1">CornflowerBlue </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF6495ED</span><span class="s2">) </span><span class="s3">// Starrfluegler</span>
+<span class="s0">val </span><span class="s1">DarkCornflower </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF3B6EC4</span><span class="s2">) </span><span class="s3">// Drehfluegler</span>
+<span class="s0">val </span><span class="s1">TealLight </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF00B3B3</span><span class="s2">) </span><span class="s3">// Passagierschiffe</span>
+<span class="s0">val </span><span class="s1">Teal </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF008080</span><span class="s2">) </span><span class="s3">// Frachtschiffe</span>
+<span class="s0">val </span><span class="s1">TealDark </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF004D4D</span><span class="s2">) </span><span class="s3">// Arbeitsschiffe</span>
+<span class="s0">val </span><span class="s1">Olive </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF556B2F</span><span class="s2">) </span><span class="s3">// Busse</span>
+<span class="s0">val </span><span class="s1">DarkOlive </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF3E4B1C</span><span class="s2">) </span><span class="s3">// Individualverkehr</span>
+<span class="s0">val </span><span class="s1">TrainRedLight </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFBC7660</span><span class="s2">) </span><span class="s3">// Passagierzüge</span>
+<span class="s0">val </span><span class="s1">TrainRed </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFB35C35</span><span class="s2">) </span><span class="s3">// Güterzüge</span>
+<span class="s0">val </span><span class="s1">TrainRedDark </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF8A3C24</span><span class="s2">) </span><span class="s3">// Arbeitszüge</span>
+<span class="s0">val </span><span class="s1">Sand </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFC8A165</span><span class="s2">) </span><span class="s3">// SPNV</span>
+<span class="s0">val </span><span class="s1">Brown </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF8B5C49</span><span class="s2">) </span><span class="s3">// Lkw</span>
+<span class="s0">val </span><span class="s1">DarkBrown </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF64473A</span><span class="s2">) </span><span class="s3">// Spezialisten</span>
+<span class="s0">val </span><span class="s1">Orange </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFF866210</span><span class="s2">) </span><span class="s3">// Blaulicht</span>
+<span class="s0">val </span><span class="s1">Spacepurple </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xE06B5079</span><span class="s2">) </span><span class="s3">// Weltraum</span>
+<span class="s0">val </span><span class="s1">Lavender </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFB4B4E8</span><span class="s2">) </span><span class="s3">// Anderes</span>
+
+<span class="s0">val </span><span class="s1">CornflowerButton </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFE6F0FD</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">TealButton </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFE0F7F7</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">OliveButton </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFE9F0E0</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">TrainRedButton </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFF3E1DB</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">SandButton </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFF6EBDD</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">BrownButton </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFF2E5E0</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">OrangeButton </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFF4E6D0</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">SpacepurpleButton </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFEDE8F1</span><span class="s2">)</span>
+<span class="s0">val </span><span class="s1">LavenderButton </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s4">0xFFF0F0FA</span><span class="s2">)</span>
+
+
+<span class="s0">val </span><span class="s1">customColorScheme: ColorScheme </span><span class="s2">= </span><span class="s1">lightColorScheme</span><span class="s2">(</span>
+    <span class="s1">primary </span><span class="s2">= </span><span class="s1">LightGray</span><span class="s2">,</span>
+    <span class="s1">onPrimary </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">,</span>
+    <span class="s1">background </span><span class="s2">= </span><span class="s1">DarkGray</span><span class="s2">,</span>
+    <span class="s1">onBackground </span><span class="s2">= </span><span class="s1">White</span><span class="s2">,</span>
+    <span class="s1">surface </span><span class="s2">= </span><span class="s1">DarkGray</span><span class="s2">,</span>
+    <span class="s1">onSurface </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span><span class="s2">,</span>
+    <span class="s1">secondary </span><span class="s2">= </span><span class="s1">Gold</span><span class="s2">,</span>
+    <span class="s1">onSecondary </span><span class="s2">= </span><span class="s1">Black</span>
+<span class="s2">)</span>
+
+<span class="s3">// Typografie</span>
+<span class="s0">val </span><span class="s1">AppTypography </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">(</span>
+    <span class="s1">displayLarge </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">displayLarge</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">Serif</span><span class="s2">),</span>
+    <span class="s1">displayMedium </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">displayMedium</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">Serif</span><span class="s2">),</span>
+    <span class="s1">displaySmall </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">displaySmall</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">Serif</span><span class="s2">),</span>
+    <span class="s1">headlineLarge </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">headlineLarge</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">Serif</span><span class="s2">),</span>
+    <span class="s1">headlineMedium </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">headlineMedium</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">Serif</span><span class="s2">),</span>
+    <span class="s1">headlineSmall </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">headlineSmall</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">Serif</span><span class="s2">),</span>
+    <span class="s1">titleLarge </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">titleLarge</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">Serif</span><span class="s2">),</span>
+    <span class="s1">titleMedium </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">titleMedium</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">Serif</span><span class="s2">),</span>
+    <span class="s1">titleSmall </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">titleSmall</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">Serif</span><span class="s2">),</span>
+    <span class="s1">bodyLarge </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">bodyLarge</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">SansSerif</span><span class="s2">),</span>
+    <span class="s1">bodyMedium </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">bodyMedium</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">SansSerif</span><span class="s2">),</span>
+    <span class="s1">bodySmall </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">bodySmall</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">SansSerif</span><span class="s2">),</span>
+    <span class="s1">labelLarge </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">labelLarge</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">SansSerif</span><span class="s2">),</span>
+    <span class="s1">labelMedium </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">labelMedium</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">SansSerif</span><span class="s2">),</span>
+    <span class="s1">labelSmall </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">().</span><span class="s1">labelSmall</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">fontFamily </span><span class="s2">= </span><span class="s1">FontFamily</span><span class="s2">.</span><span class="s1">SansSerif</span><span class="s2">)</span>
+<span class="s2">)</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">MyAppTheme</span><span class="s2">(</span><span class="s1">content: @Composable </span><span class="s2">() -&gt; </span><span class="s1">Unit</span><span class="s2">) {</span>
+    <span class="s1">MaterialTheme</span><span class="s2">(</span>
+        <span class="s1">colorScheme </span><span class="s2">= </span><span class="s1">customColorScheme</span><span class="s2">,  </span><span class="s3">// Benutzerdefiniertes Farbschema</span>
+        <span class="s1">typography </span><span class="s2">= </span><span class="s1">AppTypography</span><span class="s2">,       </span><span class="s3">// Benutzerdefinierte Typografie</span>
+        <span class="s1">content </span><span class="s2">= </span><span class="s1">content</span>
+    <span class="s2">)</span>
+<span class="s2">}</span>
+
+</pre>
+</body>
+</html>

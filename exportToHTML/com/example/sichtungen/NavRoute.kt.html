@@ -1,0 +1,74 @@
+<html>
+<head>
+<title>NavRoute.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+NavRoute.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span>
+
+<span class="s1">sealed </span><span class="s0">class </span><span class="s1">NavRoute</span><span class="s2">(</span><span class="s0">val </span><span class="s1">route: String</span><span class="s2">) {</span>
+    <span class="s0">object </span><span class="s1">Home : NavRoute</span><span class="s2">(</span><span class="s3">&quot;home&quot;</span><span class="s2">)</span>
+    <span class="s0">object </span><span class="s1">Database : NavRoute</span><span class="s2">(</span><span class="s3">&quot;database&quot;</span><span class="s2">)</span>
+    <span class="s0">object </span><span class="s1">Notizen : NavRoute</span><span class="s2">(</span><span class="s3">&quot;notizen&quot;</span><span class="s2">)</span>
+    <span class="s0">object </span><span class="s1">Tools : NavRoute</span><span class="s2">(</span><span class="s3">&quot;tools&quot;</span><span class="s2">)</span>
+    <span class="s0">object </span><span class="s1">Counter : NavRoute</span><span class="s2">(</span><span class="s3">&quot;counter&quot;</span><span class="s2">)</span>
+    <span class="s0">object </span><span class="s1">Einstellungen : NavRoute</span><span class="s2">(</span><span class="s3">&quot;einstellungen&quot;</span><span class="s2">)</span>
+    <span class="s0">object </span><span class="s1">Info : NavRoute</span><span class="s2">(</span><span class="s3">&quot;info&quot;</span><span class="s2">)</span>
+    <span class="s0">object </span><span class="s1">Glossar : NavRoute</span><span class="s2">(</span><span class="s3">&quot;glossar&quot;</span><span class="s2">)</span>
+    <span class="s0">object </span><span class="s1">Statistik : NavRoute</span><span class="s2">(</span><span class="s3">&quot;statistik&quot;</span><span class="s2">)</span>
+
+
+    <span class="s1">sealed </span><span class="s0">class </span><span class="s1">Edit</span><span class="s2">(</span><span class="s1">route: String</span><span class="s2">) </span><span class="s1">: NavRoute</span><span class="s2">(</span><span class="s1">route</span><span class="s2">) {</span>
+        <span class="s0">object </span><span class="s1">Luftverkehr : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/luftverkehr/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Drehfluegler : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/drehfluegler/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Schiffe : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/schiffe/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Frachtschiffe : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/frachtschiffe/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Arbeitsschiffe : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/arbeitsschiffe/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Eisenbahn : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/eisenbahn/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Gueterzuege : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/gueterzuege/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Arbeitszuege : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/arbeitszuege/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Stadtverkehr : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/stadtverkehr/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Strasse : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/strasse/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Busse : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/busse/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Lkw: Edit</span><span class="s2">(</span><span class="s3">&quot;edit/lkw/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Spezialisten : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/spezialisten/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Blaulicht : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/blaulicht/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Weltraum : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/weltraum/{id}&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Anderes : Edit</span><span class="s2">(</span><span class="s3">&quot;edit/anderes/{id}&quot;</span><span class="s2">)</span>
+
+        <span class="s0">fun </span><span class="s1">withId</span><span class="s2">(</span><span class="s1">route: Edit</span><span class="s2">, </span><span class="s1">id: Long</span><span class="s2">)</span><span class="s1">: String </span><span class="s2">= </span><span class="s1">route</span><span class="s2">.</span><span class="s1">route</span><span class="s2">.</span><span class="s1">replace</span><span class="s2">(</span><span class="s3">&quot;{id}&quot;</span><span class="s2">, </span><span class="s1">id</span><span class="s2">.</span><span class="s1">toString</span><span class="s2">())</span>
+    <span class="s2">}</span>
+
+    <span class="s1">sealed </span><span class="s0">class </span><span class="s1">Menu</span><span class="s2">(</span><span class="s1">route: String</span><span class="s2">) </span><span class="s1">: NavRoute</span><span class="s2">(</span><span class="s1">route</span><span class="s2">) {</span>
+        <span class="s0">object </span><span class="s1">Luftverkehr : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/luftverkehr&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Drehfluegler : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/drehfluegler&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Schiffe : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/schiffe&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Frachtschiffe : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/frachtschiffe&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Arbeitsschiffe : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/arbeitsschiffe&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Eisenbahn : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/eisenbahn&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Gueterzuege : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/gueterzuege&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Arbeitszuege : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/arbeitszuege&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Stadtverkehr : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/stadtverkehr&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Strasse : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/strasse&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Busse : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/busse&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Lkw : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/lkw&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Spezialisten : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/spezialisten&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Blaulicht : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/blaulicht&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Weltraum : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/weltraum&quot;</span><span class="s2">)</span>
+        <span class="s0">object </span><span class="s1">Anderes : Menu</span><span class="s2">(</span><span class="s3">&quot;edit/anderes&quot;</span><span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

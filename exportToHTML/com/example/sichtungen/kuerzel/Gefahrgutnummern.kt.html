@@ -1,0 +1,127 @@
+<html>
+<head>
+<title>Gefahrgutnummern.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Gefahrgutnummern.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">kuerzel</span>
+
+<span class="s0">val </span><span class="s1">gefahrgutnummern </span><span class="s2">= </span><span class="s1">mapOf</span><span class="s2">(</span>
+    <span class="s3">&quot;20&quot; </span><span class="s1">to </span><span class="s3">&quot;reaktionsträges Gas&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;22&quot; </span><span class="s1">to </span><span class="s3">&quot;tiefgekühltes Gas&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;223&quot; </span><span class="s1">to </span><span class="s3">&quot;tiefgekühltes brennbares Gas&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;225&quot; </span><span class="s1">to </span><span class="s3">&quot;tiefgekühltes brandförderndes Gas&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;23&quot; </span><span class="s1">to </span><span class="s3">&quot;brennbares Gas&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;236&quot; </span><span class="s1">to </span><span class="s3">&quot;brennbares Gas, giftig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;239&quot; </span><span class="s1">to </span><span class="s3">&quot;brennbares Gas, das spontan zu heftiger Reaktion führen kann&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;25&quot; </span><span class="s1">to </span><span class="s3">&quot;brandförderndes Gas&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;26&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiges Gas&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;265&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiges Gas, brandfördernd&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;268&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiges Gas, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;28&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzendes Gas&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;30&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;323&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff, der mit Wasser reagiert und entzündbare Gase bildet&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X323&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff, der mit Wasser gefährlich reagiert und entzündbare Gase bildet&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;33&quot; </span><span class="s1">to </span><span class="s3">&quot;leicht entzündbarer flüssiger Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;333&quot; </span><span class="s1">to </span><span class="s3">&quot;selbstentzündlicher (pyrophorer) flüssiger Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X333&quot; </span><span class="s1">to </span><span class="s3">&quot;selbstentzündlicher flüssiger Stoff, der mit Wasser gefährlich reagiert&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;336&quot; </span><span class="s1">to </span><span class="s3">&quot;leicht entzündbarer flüssiger Stoff, giftig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;338&quot; </span><span class="s1">to </span><span class="s3">&quot;leicht entzündbarer flüssiger Stoff, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X338&quot; </span><span class="s1">to </span><span class="s3">&quot;leicht entzündbarer flüssiger Stoff, ätzend, wassergefährlich&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;339&quot; </span><span class="s1">to </span><span class="s3">&quot;leicht entzündbarer flüssiger Stoff, der spontan zu heftiger Reaktion führen kann&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;36&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff, giftig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;362&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff, giftig, wasserreaktiv&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X362&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff, giftig, wassergefährlich&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;368&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff, giftig, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;38&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;382&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff, ätzend, wasserreaktiv&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X382&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff, ätzend, wassergefährlich&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;39&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer flüssiger Stoff, der spontan zu heftiger Reaktion führen kann&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;40&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer oder selbsterhitzungsfähiger fester Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;423&quot; </span><span class="s1">to </span><span class="s3">&quot;fester Stoff, wasserreaktiv, entzündbare Gase bildend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X423&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer fester Stoff, wassergefährlich&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;43&quot; </span><span class="s1">to </span><span class="s3">&quot;selbstentzündlicher (pyrophorer) fester Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;44&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer fester Stoff in geschmolzenem Zustand&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;446&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer fester Stoff, giftig, geschmolzen&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;46&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer oder selbsterhitzungsfähiger fester Stoff, giftig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;462&quot; </span><span class="s1">to </span><span class="s3">&quot;fester Stoff, giftig, wasserreaktiv&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X462&quot; </span><span class="s1">to </span><span class="s3">&quot;fester Stoff, giftig, wassergefährlich&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;48&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbarer oder selbsterhitzungsfähiger fester Stoff, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;482&quot; </span><span class="s1">to </span><span class="s3">&quot;fester Stoff, ätzend, wasserreaktiv&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X482&quot; </span><span class="s1">to </span><span class="s3">&quot;fester Stoff, ätzend, wassergefährlich&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;50&quot; </span><span class="s1">to </span><span class="s3">&quot;brandfördernder Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;539&quot; </span><span class="s1">to </span><span class="s3">&quot;entzündbares organisches Peroxid&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;55&quot; </span><span class="s1">to </span><span class="s3">&quot;stark brandfördernder Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;556&quot; </span><span class="s1">to </span><span class="s3">&quot;stark brandfördernder Stoff, giftig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;558&quot; </span><span class="s1">to </span><span class="s3">&quot;stark brandfördernder Stoff, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;559&quot; </span><span class="s1">to </span><span class="s3">&quot;stark brandfördernder Stoff, heftig reagierend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;56&quot; </span><span class="s1">to </span><span class="s3">&quot;brandfördernder Stoff, giftig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;568&quot; </span><span class="s1">to </span><span class="s3">&quot;brandfördernder Stoff, giftig, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;58&quot; </span><span class="s1">to </span><span class="s3">&quot;brandfördernder Stoff, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;59&quot; </span><span class="s1">to </span><span class="s3">&quot;brandfördernder Stoff, heftig reagierend&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;60&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiger oder schwach giftiger Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;606&quot; </span><span class="s1">to </span><span class="s3">&quot;ansteckungsgefährlicher Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;623&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiger flüssiger Stoff, wasserreaktiv&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;63&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiger Stoff, entzündbar&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;638&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiger Stoff, entzündbar, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;639&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiger Stoff, entzündbar, heftig reagierend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;64&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiger fester Stoff, entzündbar oder selbsterhitzungsfähig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;642&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiger fester Stoff, wasserreaktiv&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;65&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiger Stoff, brandfördernd&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;66&quot; </span><span class="s1">to </span><span class="s3">&quot;sehr giftiger Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;663&quot; </span><span class="s1">to </span><span class="s3">&quot;sehr giftiger Stoff, entzündbar&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;664&quot; </span><span class="s1">to </span><span class="s3">&quot;sehr giftiger fester Stoff, entzündbar oder selbsterhitzungsfähig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;665&quot; </span><span class="s1">to </span><span class="s3">&quot;sehr giftiger Stoff, brandfördernd&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;668&quot; </span><span class="s1">to </span><span class="s3">&quot;sehr giftiger Stoff, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;669&quot; </span><span class="s1">to </span><span class="s3">&quot;sehr giftiger Stoff, heftig reagierend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;68&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiger Stoff, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;69&quot; </span><span class="s1">to </span><span class="s3">&quot;giftiger oder schwach giftiger Stoff, heftig reagierend&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;70&quot; </span><span class="s1">to </span><span class="s3">&quot;radioaktiver Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;75&quot; </span><span class="s1">to </span><span class="s3">&quot;radioaktiver Stoff, brandfördernd&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;768&quot; </span><span class="s1">to </span><span class="s3">&quot;radioaktiver Stoff, giftig, ätzend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;77&quot; </span><span class="s1">to </span><span class="s3">&quot;hochradioaktiver Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;78&quot; </span><span class="s1">to </span><span class="s3">&quot;radioaktiver Stoff, ätzend&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;80&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender oder schwach ätzender Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X80&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender oder schwach ätzender Stoff, wassergefährlich&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;823&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender flüssiger Stoff, wasserreaktiv&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;83&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender oder schwach ätzender Stoff, entzündbar&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X83&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender Stoff, entzündbar, wassergefährlich&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;836&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender Stoff, entzündbar, giftig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;839&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender Stoff, entzündbar, heftig reagierend&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X839&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender Stoff, entzündbar, heftig reagierend, wassergefährlich&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;84&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender fester Stoff, entzündbar oder selbsterhitzungsfähig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;842&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender fester Stoff, wasserreaktiv&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;85&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender oder schwach ätzender Stoff, brandfördernd&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;856&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender Stoff, brandfördernd und giftig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;86&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender oder schwach ätzender Stoff, giftig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;88&quot; </span><span class="s1">to </span><span class="s3">&quot;stark ätzender Stoff&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X88&quot; </span><span class="s1">to </span><span class="s3">&quot;stark ätzender Stoff, wassergefährlich&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;883&quot; </span><span class="s1">to </span><span class="s3">&quot;stark ätzender Stoff, entzündbar&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;884&quot; </span><span class="s1">to </span><span class="s3">&quot;stark ätzender fester Stoff, entzündbar oder selbsterhitzungsfähig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;885&quot; </span><span class="s1">to </span><span class="s3">&quot;stark ätzender Stoff, brandfördernd&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;886&quot; </span><span class="s1">to </span><span class="s3">&quot;stark ätzender Stoff, giftig&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;X886&quot; </span><span class="s1">to </span><span class="s3">&quot;stark ätzender Stoff, giftig, wassergefährlich&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;89&quot; </span><span class="s1">to </span><span class="s3">&quot;ätzender oder schwach ätzender Stoff, heftig reagierend&quot;</span><span class="s2">,</span>
+
+    <span class="s3">&quot;90&quot; </span><span class="s1">to </span><span class="s3">&quot;umweltgefährdender Stoff oder verschiedene gefährliche Stoffe&quot;</span><span class="s2">,</span>
+    <span class="s3">&quot;99&quot; </span><span class="s1">to </span><span class="s3">&quot;verschiedene gefährliche Stoffe in erwärmtem Zustand&quot;</span>
+<span class="s2">)</span></pre>
+</body>
+</html>

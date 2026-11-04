@@ -1,0 +1,84 @@
+<html>
+<head>
+<title>Blaulicht.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Blaulicht.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span>
+
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.</span><span class="s1">Entity</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.</span><span class="s1">PrimaryKey</span>
+
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.</span><span class="s1">Dao</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.</span><span class="s1">Delete</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.</span><span class="s1">Upsert</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.</span><span class="s1">Query</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">room</span><span class="s2">.*</span>
+
+<span class="s1">@Entity</span><span class="s2">(</span><span class="s1">tableName </span><span class="s2">= </span><span class="s3">&quot;blaulicht&quot;</span><span class="s2">)</span>
+<span class="s1">data </span><span class="s0">class </span><span class="s1">Blaulicht</span><span class="s2">(</span>
+    <span class="s1">@PrimaryKey</span><span class="s2">(</span><span class="s1">autoGenerate </span><span class="s2">= </span><span class="s0">true</span><span class="s2">) </span><span class="s0">val </span><span class="s1">id: Long? </span><span class="s2">= </span><span class="s0">null</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">gattung: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">autonom: Boolean</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">historisch: Boolean</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">hersteller: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">modell: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">experimentell: Boolean</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">land: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">kennzeichen: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">kfz: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">vin: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">kilometerstand: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">funkrufname: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">fahrzeugkennung: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">lackierung: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">einsatz: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">bundesland: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">betreiber: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">dienststelle: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">ort: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">position: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">status: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">link: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">vermerk: String</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">favorit: Boolean</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">datetime: String</span>
+<span class="s2">)</span>
+
+<span class="s1">@Dao</span>
+<span class="s0">interface </span><span class="s1">BlaulichtDao </span><span class="s2">{</span>
+
+    <span class="s1">@Upsert</span>
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">upsert</span><span class="s2">(</span><span class="s1">eintrag: Blaulicht</span><span class="s2">)</span>
+
+    <span class="s1">@Upsert</span>
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">items: List</span><span class="s2">&lt;</span><span class="s1">Blaulicht</span><span class="s2">&gt;)</span>
+
+    <span class="s1">@Update</span>
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">update</span><span class="s2">(</span><span class="s1">eintrag: Blaulicht</span><span class="s2">)</span>
+
+    <span class="s1">@Delete</span>
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">delete</span><span class="s2">(</span><span class="s1">eintrag: Blaulicht</span><span class="s2">)</span>
+
+    <span class="s1">@Query</span><span class="s2">(</span><span class="s3">&quot;SELECT * FROM Blaulicht ORDER BY datetime DESC&quot;</span><span class="s2">)</span>
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">getAll</span><span class="s2">()</span><span class="s1">: List</span><span class="s2">&lt;</span><span class="s1">Blaulicht</span><span class="s2">&gt;</span>
+
+    <span class="s1">@Query</span><span class="s2">(</span><span class="s3">&quot;SELECT * FROM Blaulicht WHERE id = :id&quot;</span><span class="s2">)</span>
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">getById</span><span class="s2">(</span><span class="s1">id: Long</span><span class="s2">)</span><span class="s1">: Blaulicht?</span>
+
+    <span class="s1">@Query</span><span class="s2">(</span><span class="s3">&quot;SELECT * FROM blaulicht ORDER BY id DESC LIMIT 1&quot;</span><span class="s2">)</span>
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">getLast</span><span class="s2">()</span><span class="s1">: Blaulicht?</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<html>
+<head>
+<title>Startseite.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Startseite.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span>
+
+<span class="s1">import android</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Log</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">background</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">gestures</span><span class="s2">.</span><span class="s1">detectHorizontalDragGestures</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Arrangement</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Box</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">BoxWithConstraints</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Column</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">IntrinsicSize</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Row</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">Spacer</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">WindowInsets</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">asPaddingValues</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">fillMaxSize</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">fillMaxWidth</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">height</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">padding</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">layout</span><span class="s2">.</span><span class="s1">systemBars</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material</span><span class="s2">.</span><span class="s1">icons</span><span class="s2">.</span><span class="s1">Icons</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material</span><span class="s2">.</span><span class="s1">icons</span><span class="s2">.</span><span class="s1">filled</span><span class="s2">.</span><span class="s1">Construction</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material</span><span class="s2">.</span><span class="s1">icons</span><span class="s2">.</span><span class="s1">filled</span><span class="s2">.</span><span class="s1">Info</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material</span><span class="s2">.</span><span class="s1">icons</span><span class="s2">.</span><span class="s1">filled</span><span class="s2">.</span><span class="s1">Settings</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Button</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">ButtonColors</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">ButtonDefaults</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Icon</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">IconButton</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">MaterialTheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">Text</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">Composable</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">LaunchedEffect</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">getValue</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">mutableFloatStateOf</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">mutableIntStateOf</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">mutableStateOf</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">remember</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">rememberCoroutineScope</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">setValue</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">Alignment</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">Modifier</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">graphics</span><span class="s2">.</span><span class="s1">Color</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">input</span><span class="s2">.</span><span class="s1">pointer</span><span class="s2">.</span><span class="s1">pointerInput</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">platform</span><span class="s2">.</span><span class="s1">LocalContext</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">platform</span><span class="s2">.</span><span class="s1">LocalDensity</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">AnnotatedString</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">rememberTextMeasurer</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">style</span><span class="s2">.</span><span class="s1">TextAlign</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">text</span><span class="s2">.</span><span class="s1">style</span><span class="s2">.</span><span class="s1">TextOverflow</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">Dp</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">dp</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">unit</span><span class="s2">.</span><span class="s1">sp</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">navigation</span><span class="s2">.</span><span class="s1">NavController</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span><span class="s2">.</span><span class="s1">Gold</span>
+<span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">coroutines</span><span class="s2">.</span><span class="s1">Dispatchers</span>
+<span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">coroutines</span><span class="s2">.</span><span class="s1">launch</span>
+<span class="s1">import java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">LocalDateTime</span>
+<span class="s1">import java</span><span class="s2">.</span><span class="s1">time</span><span class="s2">.</span><span class="s1">format</span><span class="s2">.</span><span class="s1">DateTimeFormatter</span>
+
+<span class="s0">val </span><span class="s1">ButtonHeight </span><span class="s2">= </span><span class="s3">70</span><span class="s2">.</span><span class="s1">dp</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">StartPage</span><span class="s2">(</span><span class="s1">navController: NavController</span><span class="s2">, </span><span class="s1">db: AppDatabase</span><span class="s2">) {</span>
+    <span class="s0">val </span><span class="s1">context </span><span class="s2">= </span><span class="s1">LocalContext</span><span class="s2">.</span><span class="s1">current</span>
+    <span class="s0">val </span><span class="s1">scope </span><span class="s2">= </span><span class="s1">rememberCoroutineScope</span><span class="s2">()</span>
+
+    <span class="s0">val </span><span class="s1">buttonColors </span><span class="s2">= </span><span class="s1">ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span>
+        <span class="s1">containerColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">LightGray</span><span class="s2">,</span>
+        <span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">Black</span>
+    <span class="s2">)</span>
+
+    <span class="s0">val </span><span class="s1">goldButtonColors </span><span class="s2">= </span><span class="s1">ButtonDefaults</span><span class="s2">.</span><span class="s1">buttonColors</span><span class="s2">(</span>
+        <span class="s1">containerColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0xFF8B7500</span><span class="s2">),</span>
+        <span class="s1">contentColor </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span>
+    <span class="s2">)</span>
+
+    <span class="s0">var </span><span class="s1">totalResults by remember </span><span class="s2">{ </span><span class="s1">mutableIntStateOf</span><span class="s2">(</span><span class="s3">0</span><span class="s2">) }</span>
+    <span class="s0">var </span><span class="s1">last7DaysEntries by remember </span><span class="s2">{ </span><span class="s1">mutableIntStateOf</span><span class="s2">(</span><span class="s3">0</span><span class="s2">) }</span>
+    <span class="s0">var </span><span class="s1">visibilityMap by remember </span><span class="s2">{ </span><span class="s1">mutableStateOf</span><span class="s2">&lt;</span><span class="s1">Map</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">, </span><span class="s1">Boolean</span><span class="s2">&gt;&gt;(</span><span class="s1">emptyMap</span><span class="s2">()) }</span>
+
+    <span class="s1">LaunchedEffect</span><span class="s2">(</span><span class="s1">Unit</span><span class="s2">) {</span>
+        <span class="s1">scope</span><span class="s2">.</span><span class="s1">launch </span><span class="s2">{</span>
+            <span class="s1">visibilityMap </span><span class="s2">= </span><span class="s1">loadCategoryVisibility</span><span class="s2">(</span><span class="s1">context</span><span class="s2">)</span>
+        <span class="s2">}</span>
+
+        <span class="s1">scope</span><span class="s2">.</span><span class="s1">launch</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">IO</span><span class="s2">) {</span>
+            <span class="s0">val </span><span class="s1">all </span><span class="s2">= </span><span class="s1">mutableListOf</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt;()</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">luftverkehrDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">drehflueglerDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">schiffeDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">frachtschiffeDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">arbeitsschiffeDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">eisenbahnDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">gueterzuegeDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">arbeitszuegeDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">stadtverkehrDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">strasseDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">busseDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">lkwDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">spezialistenDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">blaulichtDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">weltraumDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+            <span class="s1">all </span><span class="s2">+= </span><span class="s1">db</span><span class="s2">.</span><span class="s1">anderesDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">().</span><span class="s1">map </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">datetime </span><span class="s2">}</span>
+
+            <span class="s0">val </span><span class="s1">formatter </span><span class="s2">= </span><span class="s1">DateTimeFormatter</span><span class="s2">.</span><span class="s1">ofPattern</span><span class="s2">(</span><span class="s4">&quot;dd.MM.yyyy HH:mm&quot;</span><span class="s2">)</span>
+            <span class="s0">val </span><span class="s1">now </span><span class="s2">= </span><span class="s1">LocalDateTime</span><span class="s2">.</span><span class="s1">now</span><span class="s2">()</span>
+            <span class="s0">val </span><span class="s1">oneWeekAgo </span><span class="s2">= </span><span class="s1">now</span><span class="s2">.</span><span class="s1">minusDays</span><span class="s2">(</span><span class="s3">7</span><span class="s2">)</span>
+
+            <span class="s1">totalResults </span><span class="s2">= </span><span class="s1">all</span><span class="s2">.</span><span class="s1">size</span>
+            <span class="s1">last7DaysEntries </span><span class="s2">= </span><span class="s1">all</span><span class="s2">.</span><span class="s1">mapNotNull </span><span class="s2">{</span>
+                <span class="s0">try </span><span class="s2">{</span>
+                    <span class="s1">LocalDateTime</span><span class="s2">.</span><span class="s1">parse</span><span class="s2">(</span><span class="s1">it</span><span class="s2">, </span><span class="s1">formatter</span><span class="s2">)</span>
+                <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: Exception</span><span class="s2">) {</span>
+                    <span class="s0">null</span>
+                <span class="s2">}</span>
+            <span class="s2">}.</span><span class="s1">count </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">isAfter</span><span class="s2">(</span><span class="s1">oneWeekAgo</span><span class="s2">) }</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">var </span><span class="s1">offsetX by remember </span><span class="s2">{ </span><span class="s1">mutableFloatStateOf</span><span class="s2">(</span><span class="s3">0f</span><span class="s2">) }</span>
+    <span class="s0">val </span><span class="s1">swipeThreshold </span><span class="s2">= </span><span class="s3">100f</span>
+
+    <span class="s1">Box</span><span class="s2">(</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+            <span class="s2">.</span><span class="s1">fillMaxSize</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">colorScheme</span><span class="s2">.</span><span class="s1">background</span><span class="s2">)</span>
+            <span class="s2">.</span><span class="s1">pointerInput</span><span class="s2">(</span><span class="s1">Unit</span><span class="s2">) {</span>
+                <span class="s1">detectHorizontalDragGestures</span><span class="s2">(</span>
+                    <span class="s1">onHorizontalDrag </span><span class="s2">= { </span><span class="s1">_</span><span class="s2">, </span><span class="s1">dragAmount </span><span class="s2">-&gt; </span><span class="s1">offsetX </span><span class="s2">+= </span><span class="s1">dragAmount </span><span class="s2">},</span>
+                    <span class="s1">onDragEnd </span><span class="s2">= {</span>
+                        <span class="s0">when </span><span class="s2">{</span>
+                            <span class="s1">offsetX </span><span class="s2">&gt; </span><span class="s1">swipeThreshold </span><span class="s2">-&gt; </span><span class="s1">navController</span><span class="s2">.</span><span class="s1">navigate</span><span class="s2">(</span><span class="s4">&quot;notizen&quot;</span><span class="s2">)</span>
+                            <span class="s1">offsetX </span><span class="s2">&lt; -</span><span class="s1">swipeThreshold </span><span class="s2">-&gt; </span><span class="s1">navController</span><span class="s2">.</span><span class="s1">navigate</span><span class="s2">(</span><span class="s4">&quot;statistik&quot;</span><span class="s2">)</span>
+                        <span class="s2">}</span>
+                        <span class="s1">offsetX </span><span class="s2">= </span><span class="s3">0f</span>
+                    <span class="s2">}</span>
+                <span class="s2">)</span>
+            <span class="s2">}</span>
+            <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">top </span><span class="s2">= </span><span class="s3">24</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+    <span class="s2">) {</span>
+        <span class="s1">Column</span><span class="s2">(</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">WindowInsets</span><span class="s2">.</span><span class="s1">systemBars</span><span class="s2">.</span><span class="s1">asPaddingValues</span><span class="s2">())</span>
+                <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s3">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+        <span class="s2">) {</span>
+            <span class="s1">Text</span><span class="s2">(</span>
+                <span class="s4">&quot;- Flottenkiek -&quot;</span><span class="s2">,</span>
+                <span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">headlineLarge</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span>
+                    <span class="s1">color </span><span class="s2">= </span><span class="s1">Gold</span><span class="s2">,</span>
+                    <span class="s1">fontSize </span><span class="s2">= </span><span class="s3">40</span><span class="s2">.</span><span class="s1">sp</span>
+                <span class="s2">),</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">align</span><span class="s2">(</span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">CenterHorizontally</span><span class="s2">)</span>
+            <span class="s2">)</span>
+
+            <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s3">18</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">))</span>
+
+            <span class="s0">val </span><span class="s1">visibleCount </span><span class="s2">= </span><span class="s1">allCategories</span><span class="s2">.</span><span class="s1">count </span><span class="s2">{ </span><span class="s1">visibilityMap</span><span class="s2">[</span><span class="s1">it</span><span class="s2">] != </span><span class="s0">false </span><span class="s2">}</span>
+            <span class="s0">val </span><span class="s1">buttonHeight </span><span class="s2">= </span><span class="s0">if </span><span class="s2">(</span><span class="s1">visibleCount </span><span class="s2">+ </span><span class="s3">1 </span><span class="s2">&lt;= </span><span class="s3">9</span><span class="s2">) </span><span class="s3">100</span><span class="s2">.</span><span class="s1">dp </span><span class="s0">else </span><span class="s3">70</span><span class="s2">.</span><span class="s1">dp</span>
+
+            <span class="s1">visibleCategories</span><span class="s2">(</span>
+                <span class="s1">navController </span><span class="s2">= </span><span class="s1">navController</span><span class="s2">,</span>
+                <span class="s1">visibilityMap </span><span class="s2">= </span><span class="s1">visibilityMap</span><span class="s2">,</span>
+                <span class="s1">buttonColors </span><span class="s2">= </span><span class="s1">buttonColors</span><span class="s2">,</span>
+                <span class="s1">goldButtonColors </span><span class="s2">= </span><span class="s1">goldButtonColors</span><span class="s2">,</span>
+                <span class="s1">buttonHeight </span><span class="s2">= </span><span class="s1">buttonHeight            </span><span class="s2">)</span>
+        <span class="s2">}</span>
+        <span class="s1">Box</span><span class="s2">(</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+                <span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">background</span><span class="s2">(</span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">colorScheme</span><span class="s2">.</span><span class="s1">background</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">padding</span><span class="s2">(</span><span class="s1">horizontal </span><span class="s2">= </span><span class="s3">16</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">, </span><span class="s1">vertical </span><span class="s2">= </span><span class="s3">6</span><span class="s2">.</span><span class="s1">dp</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s1">IntrinsicSize</span><span class="s2">.</span><span class="s1">Min</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">align</span><span class="s2">(</span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">BottomCenter</span><span class="s2">)</span>
+        <span class="s2">) {</span>
+            <span class="s1">Row</span><span class="s2">(</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">(),</span>
+                <span class="s1">verticalAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">CenterVertically</span><span class="s2">,</span>
+                <span class="s1">horizontalArrangement </span><span class="s2">= </span><span class="s1">Arrangement</span><span class="s2">.</span><span class="s1">Start</span>
+            <span class="s2">) {</span>
+                <span class="s1">Column</span><span class="s2">(</span><span class="s1">horizontalAlignment </span><span class="s2">= </span><span class="s1">Alignment</span><span class="s2">.</span><span class="s1">Start</span><span class="s2">) {</span>
+                    <span class="s1">Text</span><span class="s2">(</span>
+                        <span class="s4">&quot;Einträge letzte Woche: </span><span class="s0">$</span><span class="s1">last7DaysEntries</span><span class="s4">&quot;</span><span class="s2">,</span>
+                        <span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyMedium</span><span class="s2">,</span>
+                        <span class="s1">color </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span>
+                    <span class="s2">)</span>
+                    <span class="s1">Text</span><span class="s2">(</span>
+                        <span class="s4">&quot;Einträge insgesamt: </span><span class="s0">$</span><span class="s1">totalResults</span><span class="s4">&quot;</span><span class="s2">,</span>
+                        <span class="s1">style </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">bodyMedium</span><span class="s2">,</span>
+                        <span class="s1">color </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">Spacer</span><span class="s2">(</span><span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">weight</span><span class="s2">(</span><span class="s3">1f</span><span class="s2">))</span>
+
+                <span class="s1">IconButton</span><span class="s2">(</span><span class="s1">onClick </span><span class="s2">= { </span><span class="s1">navController</span><span class="s2">.</span><span class="s1">navigate</span><span class="s2">(</span><span class="s4">&quot;tools&quot;</span><span class="s2">) }) {</span>
+                    <span class="s1">Icon</span><span class="s2">(</span>
+                        <span class="s1">Icons</span><span class="s2">.</span><span class="s1">Default</span><span class="s2">.</span><span class="s1">Construction</span><span class="s2">,</span>
+                        <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;Tools&quot;</span><span class="s2">,</span>
+                        <span class="s1">tint </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+                <span class="s1">IconButton</span><span class="s2">(</span><span class="s1">onClick </span><span class="s2">= { </span><span class="s1">navController</span><span class="s2">.</span><span class="s1">navigate</span><span class="s2">(</span><span class="s4">&quot;einstellungen&quot;</span><span class="s2">) }) {</span>
+                    <span class="s1">Icon</span><span class="s2">(</span>
+                        <span class="s1">Icons</span><span class="s2">.</span><span class="s1">Default</span><span class="s2">.</span><span class="s1">Settings</span><span class="s2">,</span>
+                        <span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;Einstellungen&quot;</span><span class="s2">,</span>
+                        <span class="s1">tint </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span>
+                    <span class="s2">)</span>
+                <span class="s2">}</span>
+                <span class="s1">IconButton</span><span class="s2">(</span><span class="s1">onClick </span><span class="s2">= { </span><span class="s1">navController</span><span class="s2">.</span><span class="s1">navigate</span><span class="s2">(</span><span class="s4">&quot;info&quot;</span><span class="s2">) }) {</span>
+                    <span class="s1">Icon</span><span class="s2">(</span><span class="s1">Icons</span><span class="s2">.</span><span class="s1">Default</span><span class="s2">.</span><span class="s1">Info</span><span class="s2">, </span><span class="s1">contentDescription </span><span class="s2">= </span><span class="s4">&quot;Info&quot;</span><span class="s2">, </span><span class="s1">tint </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">.</span><span class="s1">White</span><span class="s2">)</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">CategoryButton</span><span class="s2">(</span>
+    <span class="s1">label: String</span><span class="s2">,</span>
+    <span class="s1">navController: NavController</span><span class="s2">,</span>
+    <span class="s1">route: String</span><span class="s2">,</span>
+    <span class="s1">colors: ButtonColors</span><span class="s2">,</span>
+    <span class="s1">height: Dp</span>
+<span class="s2">) {</span>
+    <span class="s0">val </span><span class="s1">textMeasurer </span><span class="s2">= </span><span class="s1">rememberTextMeasurer</span><span class="s2">()</span>
+    <span class="s0">val </span><span class="s1">largeTextStyle </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">titleLarge</span>
+    <span class="s0">val </span><span class="s1">smallTextStyle </span><span class="s2">= </span><span class="s1">MaterialTheme</span><span class="s2">.</span><span class="s1">typography</span><span class="s2">.</span><span class="s1">titleMedium</span>
+
+    <span class="s1">Button</span><span class="s2">(</span>
+        <span class="s1">onClick </span><span class="s2">= {</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s1">navController</span><span class="s2">.</span><span class="s1">navigate</span><span class="s2">(</span><span class="s1">route</span><span class="s2">)</span>
+            <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: IllegalArgumentException</span><span class="s2">) {</span>
+                <span class="s1">Log</span><span class="s2">.</span><span class="s1">e</span><span class="s2">(</span><span class="s4">&quot;Navigation&quot;</span><span class="s2">, </span><span class="s4">&quot;Fehlerhafte Route: </span><span class="s0">$</span><span class="s1">route</span><span class="s4">&quot;</span><span class="s2">, </span><span class="s1">e</span><span class="s2">)</span>
+            <span class="s2">}</span>
+        <span class="s2">},</span>
+        <span class="s1">colors </span><span class="s2">= </span><span class="s1">colors</span><span class="s2">,</span>
+        <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span>
+            <span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+            <span class="s2">.</span><span class="s1">height</span><span class="s2">(</span><span class="s1">height</span><span class="s2">)</span>
+    <span class="s2">) {</span>
+        <span class="s1">BoxWithConstraints</span><span class="s2">(</span>
+            <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+        <span class="s2">) {</span>
+            <span class="s0">val </span><span class="s1">maxWidthPx </span><span class="s2">= </span><span class="s1">with</span><span class="s2">(</span><span class="s1">LocalDensity</span><span class="s2">.</span><span class="s1">current</span><span class="s2">) { </span><span class="s1">maxWidth</span><span class="s2">.</span><span class="s1">toPx</span><span class="s2">() }</span>
+
+            <span class="s0">val </span><span class="s1">measuredLarge </span><span class="s2">= </span><span class="s1">textMeasurer</span><span class="s2">.</span><span class="s1">measure</span><span class="s2">(</span>
+                <span class="s1">text </span><span class="s2">= </span><span class="s1">AnnotatedString</span><span class="s2">(</span><span class="s1">label</span><span class="s2">),</span>
+                <span class="s1">style </span><span class="s2">= </span><span class="s1">largeTextStyle</span>
+            <span class="s2">)</span>
+
+            <span class="s0">val </span><span class="s1">finalStyle </span><span class="s2">= </span><span class="s0">if </span><span class="s2">(</span><span class="s1">measuredLarge</span><span class="s2">.</span><span class="s1">size</span><span class="s2">.</span><span class="s1">width </span><span class="s2">&gt; </span><span class="s1">maxWidthPx</span><span class="s2">) {</span>
+                <span class="s1">smallTextStyle</span>
+            <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                <span class="s1">largeTextStyle</span>
+            <span class="s2">}</span>
+
+            <span class="s1">Text</span><span class="s2">(</span>
+                <span class="s1">text </span><span class="s2">= </span><span class="s1">label</span><span class="s2">,</span>
+                <span class="s1">style </span><span class="s2">= </span><span class="s1">finalStyle</span><span class="s2">,</span>
+                <span class="s1">textAlign </span><span class="s2">= </span><span class="s1">TextAlign</span><span class="s2">.</span><span class="s1">Center</span><span class="s2">,</span>
+                <span class="s1">maxLines </span><span class="s2">= </span><span class="s3">1</span><span class="s2">,</span>
+                <span class="s1">overflow </span><span class="s2">= </span><span class="s1">TextOverflow</span><span class="s2">.</span><span class="s1">Ellipsis</span><span class="s2">,</span>
+                <span class="s1">modifier </span><span class="s2">= </span><span class="s1">Modifier</span><span class="s2">.</span><span class="s1">fillMaxWidth</span><span class="s2">()</span>
+            <span class="s2">)</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

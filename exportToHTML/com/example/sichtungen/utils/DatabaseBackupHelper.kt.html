@@ -1,0 +1,184 @@
+<html>
+<head>
+<title>DatabaseBackupHelper.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+DatabaseBackupHelper.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.</span><span class="s1">utils</span>
+
+<span class="s1">import android</span><span class="s2">.</span><span class="s1">content</span><span class="s2">.</span><span class="s1">Context</span>
+<span class="s1">import android</span><span class="s2">.</span><span class="s1">net</span><span class="s2">.</span><span class="s1">Uri</span>
+<span class="s1">import android</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Log</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">example</span><span class="s2">.</span><span class="s1">sichtungen</span><span class="s2">.*</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">google</span><span class="s2">.</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">Gson</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">google</span><span class="s2">.</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">GsonBuilder</span>
+<span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">coroutines</span><span class="s2">.</span><span class="s1">Dispatchers</span>
+<span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">coroutines</span><span class="s2">.</span><span class="s1">withContext</span>
+<span class="s1">import java</span><span class="s2">.</span><span class="s1">io</span><span class="s2">.</span><span class="s1">InputStreamReader</span>
+<span class="s1">import java</span><span class="s2">.</span><span class="s1">io</span><span class="s2">.</span><span class="s1">OutputStreamWriter</span>
+
+<span class="s0">object </span><span class="s1">DatabaseBackupHelper </span><span class="s2">{</span>
+
+    <span class="s1">private </span><span class="s0">val </span><span class="s1">gson: Gson </span><span class="s2">= </span><span class="s1">GsonBuilder</span><span class="s2">().</span><span class="s1">setPrettyPrinting</span><span class="s2">().</span><span class="s1">create</span><span class="s2">()</span>
+
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">exportToUri</span><span class="s2">(</span><span class="s1">context: Context</span><span class="s2">, </span><span class="s1">uri: Uri</span><span class="s2">, </span><span class="s1">onDone: </span><span class="s2">(</span><span class="s1">Boolean</span><span class="s2">, </span><span class="s1">String?</span><span class="s2">) -&gt; </span><span class="s1">Unit</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s0">val </span><span class="s1">db </span><span class="s2">= </span><span class="s1">DatabaseProvider</span><span class="s2">.</span><span class="s1">getInstance</span><span class="s2">(</span><span class="s1">context</span><span class="s2">)</span>
+
+            <span class="s0">val </span><span class="s1">exportData </span><span class="s2">= </span><span class="s1">mapOf</span><span class="s2">(</span>
+                <span class="s3">&quot;luftverkehr&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">luftverkehrDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;drehfluegler&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">drehflueglerDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;passagierschiffe&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">schiffeDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;frachtschiffe&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">frachtschiffeDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;arbeitsschiffe&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">arbeitsschiffeDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;passagierzüge&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">eisenbahnDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;güterzüge&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">gueterzuegeDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;arbeitszüge&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">arbeitszuegeDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;stadtverkehr&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">stadtverkehrDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;individual&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">strasseDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;busse&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">busseDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;lkw&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">lkwDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;spezialisten&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">spezialistenDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;blaulicht&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">blaulichtDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;weltraum&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">weltraumDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">(),</span>
+                <span class="s3">&quot;anderes&quot; </span><span class="s1">to db</span><span class="s2">.</span><span class="s1">anderesDao</span><span class="s2">().</span><span class="s1">getAll</span><span class="s2">()</span>
+            <span class="s2">)</span>
+
+            <span class="s0">val </span><span class="s1">jsonString </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">exportData</span><span class="s2">)</span>
+
+            <span class="s1">context</span><span class="s2">.</span><span class="s1">contentResolver</span><span class="s2">.</span><span class="s1">openOutputStream</span><span class="s2">(</span><span class="s1">uri</span><span class="s2">)</span><span class="s1">?</span><span class="s2">.</span><span class="s1">use </span><span class="s2">{ </span><span class="s1">outputStream </span><span class="s2">-&gt;</span>
+                <span class="s1">OutputStreamWriter</span><span class="s2">(</span><span class="s1">outputStream</span><span class="s2">).</span><span class="s1">use </span><span class="s2">{ </span><span class="s1">writer </span><span class="s2">-&gt;</span>
+                    <span class="s1">writer</span><span class="s2">.</span><span class="s1">write</span><span class="s2">(</span><span class="s1">jsonString</span><span class="s2">)</span>
+                    <span class="s1">writer</span><span class="s2">.</span><span class="s1">flush</span><span class="s2">()</span>
+                <span class="s2">}</span>
+            <span class="s2">} </span><span class="s1">?: </span><span class="s0">throw </span><span class="s1">Exception</span><span class="s2">(</span><span class="s3">&quot;Fehler beim Zugriff auf den Ausgabestream&quot;</span><span class="s2">)</span>
+
+            <span class="s1">onDone</span><span class="s2">(</span><span class="s0">true</span><span class="s2">, </span><span class="s0">null</span><span class="s2">)</span>
+        <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: Exception</span><span class="s2">) {</span>
+            <span class="s1">Log</span><span class="s2">.</span><span class="s1">e</span><span class="s2">(</span><span class="s3">&quot;DatabaseBackupHelper&quot;</span><span class="s2">, </span><span class="s3">&quot;Fehler beim Export&quot;</span><span class="s2">, </span><span class="s1">e</span><span class="s2">)</span>
+            <span class="s1">onDone</span><span class="s2">(</span><span class="s0">false</span><span class="s2">, </span><span class="s1">e</span><span class="s2">.</span><span class="s1">localizedMessage ?: </span><span class="s3">&quot;Unbekannter Fehler beim Export&quot;</span><span class="s2">)</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">importFromUri</span><span class="s2">(</span><span class="s1">context: Context</span><span class="s2">, </span><span class="s1">uri: Uri</span><span class="s2">, </span><span class="s1">onDone: </span><span class="s2">(</span><span class="s1">Boolean</span><span class="s2">, </span><span class="s1">String?</span><span class="s2">) -&gt; </span><span class="s1">Unit</span><span class="s2">) {</span>
+        <span class="s1">withContext</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">IO</span><span class="s2">) {</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s0">val </span><span class="s1">db </span><span class="s2">= </span><span class="s1">DatabaseProvider</span><span class="s2">.</span><span class="s1">getInstance</span><span class="s2">(</span><span class="s1">context</span><span class="s2">)</span>
+
+                <span class="s0">val </span><span class="s1">json </span><span class="s2">= </span><span class="s1">context</span><span class="s2">.</span><span class="s1">contentResolver</span><span class="s2">.</span><span class="s1">openInputStream</span><span class="s2">(</span><span class="s1">uri</span><span class="s2">)</span><span class="s1">?</span><span class="s2">.</span><span class="s1">use </span><span class="s2">{ </span><span class="s1">inputStream </span><span class="s2">-&gt;</span>
+                    <span class="s1">InputStreamReader</span><span class="s2">(</span><span class="s1">inputStream</span><span class="s2">).</span><span class="s1">use </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">readText</span><span class="s2">() }</span>
+                <span class="s2">} </span><span class="s1">?: </span><span class="s0">throw </span><span class="s1">Exception</span><span class="s2">(</span><span class="s3">&quot;Fehler beim Zugriff auf den Eingabestream&quot;</span><span class="s2">)</span>
+
+                <span class="s1">@Suppress</span><span class="s2">(</span><span class="s3">&quot;UNCHECKED_CAST&quot;</span><span class="s2">)</span>
+                <span class="s0">val </span><span class="s1">parsed </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">json</span><span class="s2">, </span><span class="s1">Map::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">) </span><span class="s0">as </span><span class="s1">Map</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">, </span><span class="s1">Any</span><span class="s2">&gt;</span>
+
+                <span class="s1">db</span><span class="s2">.</span><span class="s1">clearAllTables</span><span class="s2">()</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;luftverkehr&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">=</span>
+                        <span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Luftverkehr</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">luftverkehrDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;drehfluegler&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">=</span>
+                        <span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Drehfluegler</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">drehflueglerDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;passagierschiffe&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Schiffe</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">schiffeDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;frachtschiffe&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Frachtschiffe</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">frachtschiffeDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;arbeitsschiffe&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Arbeitsschiffe</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">arbeitsschiffeDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;passagierzüge&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Eisenbahn</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">eisenbahnDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;güterzüge&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Gueterzuege</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">gueterzuegeDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;arbeitszüge&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Arbeitszuege</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">arbeitszuegeDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;stadtverkehr&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">=</span>
+                        <span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Stadtverkehr</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">stadtverkehrDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;individual&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Strasse</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">strasseDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;busse&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Busse</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">busseDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;lkw&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Lkw</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">lkwDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;spezialisten&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Spezialisten</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">spezialistenDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;blaulicht&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Blaulicht</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">blaulichtDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;weltraum&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Weltraum</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">weltraumDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">parsed</span><span class="s2">[</span><span class="s3">&quot;anderes&quot;</span><span class="s2">]</span><span class="s1">?</span><span class="s2">.</span><span class="s1">let </span><span class="s2">{</span>
+                    <span class="s0">val </span><span class="s1">list </span><span class="s2">= </span><span class="s1">gson</span><span class="s2">.</span><span class="s1">fromJson</span><span class="s2">(</span><span class="s1">gson</span><span class="s2">.</span><span class="s1">toJson</span><span class="s2">(</span><span class="s1">it</span><span class="s2">), </span><span class="s1">Array</span><span class="s2">&lt;</span><span class="s1">Anderes</span><span class="s2">&gt;</span><span class="s1">::</span><span class="s0">class</span><span class="s2">.</span><span class="s1">java</span><span class="s2">).</span><span class="s1">toList</span><span class="s2">()</span>
+                    <span class="s1">db</span><span class="s2">.</span><span class="s1">anderesDao</span><span class="s2">().</span><span class="s1">upsertAll</span><span class="s2">(</span><span class="s1">list</span><span class="s2">)</span>
+                <span class="s2">}</span>
+
+                <span class="s1">withContext</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">Main</span><span class="s2">) {</span>
+                    <span class="s1">onDone</span><span class="s2">(</span><span class="s0">true</span><span class="s2">, </span><span class="s0">null</span><span class="s2">)</span>
+                <span class="s2">}</span>
+            <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: Exception</span><span class="s2">) {</span>
+                <span class="s1">Log</span><span class="s2">.</span><span class="s1">e</span><span class="s2">(</span><span class="s3">&quot;DatabaseBackupHelper&quot;</span><span class="s2">, </span><span class="s3">&quot;Fehler beim Import&quot;</span><span class="s2">, </span><span class="s1">e</span><span class="s2">)</span>
+                <span class="s1">withContext</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">Main</span><span class="s2">) {</span>
+                    <span class="s1">onDone</span><span class="s2">(</span><span class="s0">false</span><span class="s2">, </span><span class="s1">e</span><span class="s2">.</span><span class="s1">localizedMessage ?: </span><span class="s3">&quot;Unbekannter Fehler beim Import&quot;</span><span class="s2">)</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
